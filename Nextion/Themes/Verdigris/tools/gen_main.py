@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verdigris & Ivory theme for ELFOS pageMain (800x480 Nextion).
 Writes main_base.png, main_normal.png, main_pressed.png, slider_thumb.png (RGB565-exact, dithered),
-plus preview PNGs. Component rectangles are those of RE313c.HMI with the +/- slider buttons added."""
+plus preview PNGs. Component rectangles are those of RE314.HMI (Ed's +/- buttons bPlus_N / bMinus_N)."""
 import math, io, random, json, sys
 import cairosvg
 from PIL import Image, ImageFilter, ImageChops
@@ -33,14 +33,14 @@ STOP = {'bt1', 'bt7'}
 ENABLE = {'bt10': (0, 78, 105, 50), 'bt11': (695, 78, 105, 50)}
 SYNC = (220, 78, 105, 50)          # bt8
 T2 = (110, 78, 105, 50)            # synchro % text
-NUMS = {'n51': (0, 134, 95, 40), 'n53': (705, 134, 95, 40), 'n52': (0, 440, 95, 40), 'n54': (705, 440, 95, 40)}
-SLIDERS = {'h1': (0, 213, 95, 188), 'h0': (705, 213, 95, 188)}
-PM = {'bInc1': (0, 174, 95, 37, '+'), 'bDec1': (0, 403, 95, 37, '-'), 'bInc0': (705, 174, 95, 37, '+'), 'bDec0': (705, 403, 95, 37, '-')}
+NUMS = {'n51': (0, 134, 80, 33), 'n53': (720, 134, 80, 33), 'n52': (0, 447, 80, 33), 'n54': (720, 447, 80, 33)}
+SLIDERS = {'h1': (0, 194, 80, 226), 'h0': (720, 194, 80, 226)}
+PM = {'bPlus_1': (0, 167, 80, 27, '+'), 'bMinus_1': (0, 420, 80, 27, '-'), 'bPlus_0': (720, 167, 80, 27, '+'), 'bMinus_0': (720, 420, 80, 27, '-')}
 LABELS = {'t0': (170, 157, 156, 35, 'Spindle'), 't11': (465, 157, 156, 35, 'Axis')}
 RADIO_LBL = {'t6': (327, 78, 20, 50, 'Z'), 't7': (406, 78, 20, 50, 'X'), 't8': (479, 78, 47, 50, 'M3'), 't15': (573, 78, 47, 50, 'M4')}
 RADIOS = {'r1': (349, 78, 50, 50), 'r2': (428, 78, 50, 50), 'r3': (527, 78, 50, 50), 'r4': (622, 78, 50, 50)}
 STRIP = (323, 75, 353, 56)         # white enamel selector plate (outside the radios' squares)
-THUMB = (95, 22)
+THUMB = (80, 22)
 
 # ---------- icons (24-unit viewBox) ----------
 def gear(cx, cy, r_in, r_out, n, hole=None):

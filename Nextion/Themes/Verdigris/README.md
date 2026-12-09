@@ -16,20 +16,19 @@ component ignores `bco`.
 | Screen | Nextion page | Pictures | Guide | Notes |
 |---|---|---|---|---|
 | Home | pageSplash | `screens/Home` | THEME_HOME_GUIDE.md | Includes the Geo button artwork |
-| Main | pageMain | `screens/Main` | THEME_MAIN_GUIDE.md | |
+| Main | pageMain | `screens/Main` | THEME_MAIN_GUIDE.md | Also deletes Ed's unused debug box n0 |
 | One | pageOne | `screens/One` | THEME_ONE_GUIDE.md | Rosette + Holtzapffel D-profile rosette |
 | Index | pageIndex | `screens/Index` | THEME_INDEX_GUIDE.md | Includes progress-bar pictures |
 | Number pad | pageNumberPad | `screens/NumberPad` | THEME_NUMPAD_GUIDE.md | New layout, adds a Delete key (`bDel`) |
 | Move, MultiSync, More, set-up pages | | | | Not started |
 
-**Important: the pictures and guides were made against RE313c.HMI.** In RE314, Ed made these changes:
-- He added the ± buttons as `bPlus_N` / `bMinus_N` (80 × 27), where our version used `bIncN` / `bDecN` (95 × 37).
-- He narrowed the slider columns from 95 to 80 px.
-- He made the speed boxes 33 px tall instead of 40.
+**Made for Ed's RE314.HMI (ELFOS v314).** The pictures match its layout, including his ± buttons
+(`bPlus_N` / `bMinus_N`, 80 × 27) and the 80 px slider columns. Two things to raise with Ed:
 
-On Main, One and Index everything else is where it was. So those three screens need their slider/± geometry
-updating to RE314 (or RE314 updating to ours) before this theme can go in a pull request. Home and the number pad are
-unaffected.
+- **E-stop grey-out on themed pages:** the firmware greys the big buttons with `bco`, which a picture-backed button
+  can't show. Tinting the glyph (`pco`) instead is a small firmware change, best offered as its own pull request.
+- **% labels:** the `xstr` lines still use the 95 px column positions (x = 23 and 728), so in the 80 px column the
+  labels sit 13 px right of centre. Changing them to x = 10 and 730 centres them, with or without the theme.
 
 ## Folder layout
 
@@ -63,10 +62,8 @@ pip install -r requirements.txt      # also needs the Cairo library (macOS: brew
 Pictures are dithered to exact RGB565 colours, so they show without banding on the Nextion. The radio-button squares
 are kept pure white, and the Home porthole pure black.
 
-The patina's mottling now uses a fixed random seed, so every picture of a page has identical grain and crops
-match the page background exactly. The committed Main, Home and One pictures predate that change, so a rebuild gives
-them very slightly different grain. If you rebuild them, re-import all three pictures of a page together (Picture
-panel > Replace keeps their IDs).
+The patina's mottling uses a fixed random seed, so every picture of a page has identical grain and crops match the
+page background exactly.
 
 ## Fonts
 

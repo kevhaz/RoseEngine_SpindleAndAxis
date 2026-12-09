@@ -10,7 +10,7 @@ def frame(file_mode, running):
     im=B.copy()
     def crop(src,r):
         x,y,w,h=r[:4]; im.paste(src.crop((x,y,x+w,y+h)),(x,y))
-    vis=list(NAV.values())+list(BIG.values())+[ENABLE['bt10'],SYNC,T2,NUMS['n51'],NUMS['n52'],SLIDERS['h1'],PM['bInc1'],PM['bDec1'],HIDE_LBL['t17'],HIDE_LBL['t18']]
+    vis=list(NAV.values())+list(BIG.values())+[ENABLE['bt10'],SYNC,T2,NUMS['n51'],NUMS['n52'],SLIDERS['h1'],PM['bPlus_1'],PM['bMinus_1'],HIDE_LBL['t17'],HIDE_LBL['t18']]
     if file_mode: vis+=[HIDE_LBL['t9'],FILENAME]
     for r in vis: crop(N,r)
     if running: crop(P,BIG['bt0']); crop(P,ENABLE['bt10'])
@@ -27,7 +27,7 @@ def frame(file_mode, running):
     im=Image.alpha_composite(im, Image.open(io.BytesIO(png)).convert('RGBA')); d=ImageDraw.Draw(im)
     ctext(ENABLE['bt10'],'Enabled' if running else 'Disabled',17,(255,248,232))
     ctext(T2,'100%',20,(20,12,4)); ctext(NUMS['n51'],'15000',20,(20,12,4)); ctext(NUMS['n52'],'20000',20,(20,12,4))
-    for k in ('bInc1','bDec1'): ctext(PM[k],'+' if 'Inc' in k else '-',26,(42,26,6))
+    for k in ('bPlus_1','bMinus_1'): ctext(PM[k],'+' if 'Plus' in k else '-',26,(42,26,6))
     ctext(T3,'Divisions',17,(243,215,138))
     ctext(READ['n1'],'3',22,(20,12,4)); ctext(READ['t7'],'24',22,(130,130,130) if file_mode else (20,12,4)); ctext(READ['n0'],'4',22,(20,12,4))
     if file_mode: ctext(FILENAME,'ROSE24.TXT',18,(20,12,4))

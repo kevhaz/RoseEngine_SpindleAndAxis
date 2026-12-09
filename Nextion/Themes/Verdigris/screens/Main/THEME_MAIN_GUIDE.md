@@ -1,8 +1,8 @@
 # Verdigris & Ivory theme: pageMain
 
-For your `RE313c` HMI with the ± slider buttons already added. Only **pageMain** changes.
+For Ed's `RE314.HMI` (ELFOS v314), which has the ± slider buttons. Only **pageMain** changes.
 
-**Before you start: File > Save As a new name.** If anything goes wrong, you still have your working ± version.
+**Before you start: File > Save As a new name.** If anything goes wrong, you still have Ed's original.
 
 ## What's in the folder
 
@@ -11,8 +11,8 @@ For your `RE313c` HMI with the ± slider buttons already added. Only **pageMain*
 | `main_base.png` | Page background: the static artwork, shown wherever a component is hidden (M4, Synchro) |
 | `main_normal.png` | Every button, dial and slot in its normal (unpressed / off) look |
 | `main_pressed.png` | The same, pressed / on: lit green wells, enable plates green, Synchro lit |
-| `slider_thumb.png` | The brass slider lever, 95 × 22 |
-| `preview_runtime.png` | What the finished screen should look like, idle (top) and running (bottom) |
+| `slider_thumb.png` | The brass slider lever, 80 × 22 (shared with the other pages) |
+| `preview_main.png` | What the finished screen should look like, idle (top) and running (bottom) |
 
 The pictures are already converted to the Nextion's 16-bit colours, so the editor's conversion won't alter or band them.
 
@@ -55,13 +55,14 @@ Colour numbers used below:
 | **bt1 bt7** (Stop) | crop image | NORMAL | PRESSED | pco = 65468, pco2 = 65468. Keep txt and font. |
 | **bt10 bt11** (Enable) | crop image | NORMAL | PRESSED | pco = 65468, pco2 = 65468. Keep txt. |
 | **bt8** (Synchro) | crop image | NORMAL | PRESSED | **txt = empty** |
-| **bInc0 bDec0 bInc1 bDec1** (±) | crop image | NORMAL | PRESSED | pco = 10433, pco2 = 10433 |
+| **bPlus_0 bMinus_0 bPlus_1 bMinus_1** (±) | crop image | NORMAL | PRESSED | pco = 10433, pco2 = 10433 |
 | **t2** (Synchro %) | crop image | NORMAL | n/a | pco = 10433 |
 | **n51 n52 n53 n54** (max speed / accel) | crop image | NORMAL | n/a | pco = 10433 |
 | **t0 t11** (Spindle / Axis) | crop image | NORMAL | n/a | **txt = empty** |
 | **t6 t7 t8 t15** (Z / X / M3 / M4 labels) | crop image | NORMAL | n/a | **txt = empty** |
 | **t20** (top bar) and **t1** (divider line) | crop image | NORMAL | n/a | none |
 | **r1 r2 r3 r4** (radios) | *leave as they are* | | | They stay white (65535) on the white enamel plate. |
+| **n0** (new in RE314: a white number box at 111,135 whose code is all commented out) | **delete it** | | | Otherwise it shows as a white box over the artwork. |
 
 On dual-state buttons (bt…), some editor versions name the picture fields **picc0 / picc1** instead of
 picc / picc2. Either way, the first is the normal state and the second the pressed state.
@@ -74,7 +75,7 @@ picc / picc2. Either way, the first is the normal state and the second the press
 | picc | NORMAL |
 | psta (the cursor fill) | image |
 | cursor picture (the picture field that appears when psta = image) | THUMB |
-| wid / hig | 95 / 22 |
+| wid / hig | 80 / 22 |
 
 ## 3. Code changes (pageMain only)
 
@@ -90,12 +91,7 @@ as a signal, it becomes a text colour (pco) instead. Use **Ctrl+F** to find each
 
 bt7's event has `bt7.bco=1048` twice; change both. That's 17 lines altogether.
 
-**b) The red "M3 over its max speed" warning on n51:** the Page Preinitialize Event, slider h1's Touch Release Event, and bt8's Touch Release Event.
-
-| Change | To |
-|---|---|
-| `n51.bco=63488` | `n51.pco=63488` |
-| `n51.bco=65501` | `n51.pco=10433` |
+**b) The red "M3 over its max speed" warning on n51:** nothing to do. In RE314 Ed has commented these lines out.
 
 **c) The Synchro % tint: Page Preinitialize Event.**
 
@@ -120,9 +116,10 @@ Leave all the other `xstr` lines alone; they already draw with a transparent bac
 
 ## 4. Teensy firmware
 
-During an E-stop the Teensy greys out the big buttons. It now does that by tinting their arrow glyph rust-red
-(`pageMain.btN.pco=55715`), because a background colour no longer shows. Upload the updated port
-(`ELFOS-Teensy41` in this package). With the old firmware, everything works except that E-stop tint.
+During an E-stop or limit warning the Teensy greys the big buttons by changing their background colour (`bco`).
+A picture-backed button can't show a background colour, so with Ed's v314 firmware everything works except that
+grey-out. The fix (tint the arrow glyph instead: `btN.pco=55715`) is a small firmware change, to be offered to Ed as
+its own pull request.
 
 ## 5. Compile and check in Debug
 
@@ -137,6 +134,10 @@ During an E-stop the Teensy greys out the big buttons. It now does that by tinti
 Then **File > TFT file output**, copy it to the microSD card, and load it as before.
 
 ## Known quirks
+
+- The "%" labels are a little right of centre. Ed's `xstr` lines still use the RE313c positions (x = 23 and
+  728) for what is now an 80 px column. Changing 23 → 10 and 728 → 730 in every `xstr` on the page centres them;
+  worth suggesting to Ed rather than changing here.
 
 - The "%" label sits in the middle of the slider, as in Ed's design, so the lever partly covers it around 50%.
   Moving the label is a separate change if it bothers you.

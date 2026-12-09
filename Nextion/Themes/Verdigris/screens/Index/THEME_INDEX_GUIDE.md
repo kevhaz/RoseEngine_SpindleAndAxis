@@ -1,7 +1,7 @@
 # Verdigris & Ivory theme: Index page (pageIndex)
 
-**Save As a new name first.** You've already added the ± buttons and their `vis` lines on this page, so this
-guide is only about the look.
+**Save As a new name first.** For Ed's `RE314.HMI` (ELFOS v314), which already has the ± buttons, so this guide
+is only about the look.
 
 ## 1. Import the pictures
 
@@ -26,7 +26,7 @@ The slider lever is the **THUMB** picture you imported for Main.
 | **bt1** (Stop) | crop image | INDEX_NORMAL | INDEX_PRESSED | pco = 65468, pco2 = 65468. Keep txt and font. |
 | **bt10 bt11** (Enable) | crop image | INDEX_NORMAL | INDEX_PRESSED | pco = 65468, pco2 = 65468. Keep txt. |
 | **bt8** (Synchro) | crop image | INDEX_NORMAL | INDEX_PRESSED | **txt = empty** |
-| **bInc0 bDec0 bInc1 bDec1** | crop image | INDEX_NORMAL | INDEX_PRESSED | pco = 10433, pco2 = 10433 |
+| **bPlus_0 bMinus_0 bPlus_1 bMinus_1** | crop image | INDEX_NORMAL | INDEX_PRESSED | pco = 10433, pco2 = 10433 |
 | **t2** (Synchro %) | crop image | INDEX_NORMAL | n/a | pco = 10433 |
 | **n51 n52 n53 n54** | crop image | INDEX_NORMAL | n/a | pco = 10433 |
 | **n1 t7 n0** (Index, Divisions, Next Index read-outs) | crop image | INDEX_NORMAL | n/a | pco = 10433 |
@@ -34,7 +34,7 @@ The slider lever is the **THUMB** picture you imported for Main.
 | **t3** (Divisions / Degrees) | crop image | INDEX_NORMAL | n/a | pco = **63153** (engraved gold). Keep txt; the code changes it. |
 | **t16 t17 t18 t9 t12 t4 t10 t13 t14 t11 t20 t6 t8 t15 t5** (labels) | crop image | INDEX_NORMAL | n/a | **txt = empty** |
 | **t0 t1** (top bar, divider) | crop image | INDEX_NORMAL | n/a | none |
-| **h0 h1** (sliders) | crop image | INDEX_NORMAL | n/a | psta = image, cursor picture = THUMB, wid 95, hig 22 |
+| **h0 h1** (sliders) | crop image | INDEX_NORMAL | n/a | psta = image, cursor picture = THUMB, wid 80, hig 22 |
 | **jProgress** | **image** | n/a | n/a | bpic = PROG_EMPTY, ppic = PROG_FULL |
 | **r0 r3 r4 r11–r15 r20 r21 r31 r32** | *leave as they are* | | | white (65535) on the white enamel plates |
 | **x7** | *leave* | | | always hidden |
@@ -69,8 +69,10 @@ ID) in each. If you made the Osw24 font, also change the 5th number (`6`) to its
 
 ## 4. Teensy firmware
 
-E-stop and limit warnings on this page now tint the arrow glyphs rust-red, as on Main and One. Upload the port from
-this package. It replaces the One package's port; the switch is still `THEME_PICTURE_PAGES` in `5RoseDefines.h`.
+During an E-stop or limit warning the Teensy greys the big buttons by changing their background colour (`bco`).
+A picture-backed button can't show a background colour, so with Ed's v314 firmware everything works except that
+grey-out. The fix (tint the arrow glyph instead: `btN.pco=55715`) is a small firmware change, to be offered to Ed as
+its own pull request.
 
 ## 5. Check in Debug
 
