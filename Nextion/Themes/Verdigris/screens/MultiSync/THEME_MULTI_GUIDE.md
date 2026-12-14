@@ -38,7 +38,7 @@ Reuse THUMB, PROG_EMPTY and PROG_FULL from the other pages.
 | **bt1** (Stop) | crop image | MULTI_NORMAL | MULTI_PRESSED | pco = 65468, pco2 = 65468. Keep txt and font. |
 | **bt2** (Synchronized) | crop image | MULTI_NORMAL | MULTI_PRESSED | **txt = empty** |
 | **bt1001 bt1002 bt1003 bt1004 bt1000** (row axis buttons) | crop image | MULTI_NORMAL | MULTI_PRESSED | **txt = empty** |
-| **bt1201 bt1202 bt1203 bt1204 bt1200** (Dir) | crop image | MULTI_NORMAL | MULTI_PRESSED | Keep txt and font (the arrow glyph changes). pco = 10433, pco2 = 10433. **bco = 63387, bco2 = 53015** (see note) |
+| **bt1201 bt1202 bt1203 bt1204 bt1200** (Dir) | crop image | MULTI_NORMAL | MULTI_PRESSED | Keep txt and font (the arrow glyph changes). pco = 10433, pco2 = 10433. (A crop-image button has no bco/bco2: see the code changes) |
 | **n10 n11 n12 n13 n14** (Waves) | **leave solid** | | | pco = 10433 |
 | **bt1101 bt1102 bt1103 bt1104 bt1100** (Target) | crop image | MULTI_NORMAL | **MULTI_NORMAL** | pco = 10433, pco2 = 10433. Keep txt. |
 | **bt1301 bt1302 bt1303 bt1304 bt1300** (Enable) | crop image | MULTI_NORMAL | MULTI_PRESSED | pco = 65468, pco2 = 65468. Keep txt. |
@@ -57,10 +57,10 @@ Reuse THUMB, PROG_EMPTY and PROG_FULL from the other pages.
 | **m1 m2 m3 m4** (hotspots) | *leave* | | | |
 | **t9 t10 t12 t13 t14 t16 t17 r101 r102 r103 c5 b204** | *leave* | | | Ed hides these as the page opens (unused Recip "Style" controls and a Geo button) |
 
-**Why the Dir buttons get new bco values:** Ed colours each Waves box to match its Dir button's state
-(`n10.bco=bt1201.bco` / `bco2`). A picture-backed Dir button never shows its own bco, but the Waves box still copies
-it. So the Dir button's two colours are set to ivory (63387) and pale sage (53015). The Waves box then turns sage
-when the direction is reversed, matching the theme.
+**Why the Waves-box lines change:** Ed colours each Waves box to match its Dir button's state by copying the
+button's colours (`n10.bco=bt1201.bco` / `bt1201.bco2`). Once a Dir button is a crop-image button it has no bco or
+bco2, so the compiler rejects those lines. Write the colours as numbers instead: ivory (63387) and pale sage
+(53015). The Waves box then turns sage when the direction is reversed, matching the theme.
 
 ## 3. Code changes on pageMulti
 
@@ -69,8 +69,21 @@ when the direction is reversed, matching the theme.
 | **bt1**, Touch Release | `bt0.bco=11825` | `bt0.pco=10433` |
 | | `bt1.bco=11825` | `bt1.pco=65468` |
 
-Leave `bt2.bco=11825` and the `bt1000.bco=50712` … `bt1004.bco=50712` lines as they are. Those buttons are pictures
-now, so bco does nothing.
+**Waves-box colours: 40 lines,** 20 in the page's **Preinitialize** event and 4 in the Touch Release event of each
+Dir button (bt1200 to bt1204):
+
+| Replace | With |
+|---|---|
+| `bt1200.bco2` `bt1201.bco2` `bt1202.bco2` `bt1203.bco2` `bt1204.bco2` | `53015` |
+| `bt1200.bco` `bt1201.bco` `bt1202.bco` `bt1203.bco` `bt1204.bco` | `63387` |
+
+Do the **bco2** ones first: `bco` is the start of `bco2`, so replacing `bco` first leaves `630872`. For example,
+`n10.bco=bt1201.bco2` becomes `n10.bco=53015`, and `n10.bco=bt1201.bco` becomes `n10.bco=63387`.
+
+**Lines that set a picture button's bco** (`bt2.bco=11825`, and `bt1000.bco=50712` … `bt1004.bco=50712`):
+- Leave them if the compiler accepts them; the picture covers the colour anyway.
+- If it reports them as invalid, delete them. They only changed the colour of buttons that are now pictures, so
+  nothing is lost.
 
 **No `xstr` changes** on this page (see above).
 
