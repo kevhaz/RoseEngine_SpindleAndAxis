@@ -6,7 +6,8 @@
 //
 // The monitor is RECEIVE-ONLY: no TX pin is configured, so it cannot send anything to the Teensy or the Nextion.
 //
-// Arduino IDE: Boards Manager "esp32" by Espressif; board "ESP32 Dev Module" (the Heltec V1's ESP32 has 4 MB flash).
+// Arduino IDE: Boards Manager "esp32" by Espressif; board "Heltec Wireless Stick Lite". Not "ESP32 Dev Module":
+// the Heltec V1 has a 26 MHz crystal, and with the wrong board serial output is garbage and Wi-Fi fails.
 // Copy secrets_example.h to secrets.h and fill in your Wi-Fi details first.
 
 #include <WiFi.h>
