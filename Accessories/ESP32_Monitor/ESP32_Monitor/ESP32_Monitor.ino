@@ -4,7 +4,10 @@
 // cut on a web page: mode, progress, and Finished / Stopped. Optionally sends a phone notification through
 // ntfy (https://ntfy.sh) when a cut finishes or an E-stop / limit stops it.
 //
-// The monitor is RECEIVE-ONLY: no TX pin is configured, so it cannot send anything to the Teensy or the Nextion.
+// On the Nextion header the monitor only LISTENS: no TX pin is configured there, so it can't disturb the screen.
+// It also has a two-way link on J20 (the Teensy's Serial1), used for one thing: saving a Program file from the
+// builder page to the Teensy's microSD card, when you press Send. That needs the ELFOS firmware with
+// ElfosFileRx.h; the Teensy only accepts files while it's idle.
 //
 // Arduino IDE: Boards Manager "esp32" by Espressif; board "Heltec Wireless Stick Lite", Tools > CPU Frequency 80 MHz.
 // On the V1 (26 MHz crystal) other CPU speeds give garbage on the Serial Monitor and no Wi-Fi.
@@ -24,14 +27,22 @@
 #endif
 #include "page.h"        // the web page (HTML in a string)
 #include "builder_page.h" // the Program Builder, gzipped (made by web/build.py)
+#include "ElfosLink.h"    // the J20 file link to the Teensy
 
 // ---- pins (Heltec Wireless Stick Lite V1) ----
 // GPIO13 is free on the V1 (the LoRa radio uses 5, 14, 18, 19, 26, 27) and is not a start-up strapping pin.
 const int PIN_TAP_RX = 13;     // <- Teensy TX on the Nextion header (via the Y lead)
 const int PIN_LED = 25;        // white LED on the Heltec board: flickers as commands arrive
 const uint32_t TAP_BAUD = 921600;   // ELFOS runs the Nextion link at 921600
+// J20 file link: GPIO32 and 33 are free on the V1 and aren't strapping pins. Which one is TX depends on how the
+// J20 lead is wired; the sketch tries both and remembers the one that works (each has a 1 k resistor, so the
+// wrong way round is harmless).
+const int PIN_LINK_A = 32, PIN_LINK_B = 33;
 
 HardwareSerial Tap(1);
+HardwareSerial LinkPort(2);
+ElfosLink link(LinkPort);
+int linkWay = 0;   // 0 = not found yet, 1 = TX on A, 2 = TX on B
 elfos::Tap tap;
 WebServer server(80);
 
@@ -63,6 +74,80 @@ static void handleStatus() {
            (unsigned long)(now / 1000), WiFi.RSSI());
   server.sendHeader("Cache-Control", "no-store");
   server.send(200, "application/json", json);
+}
+
+// ---- J20 file link -------------------------------------------------------------------------------------------
+// Nothing is sent on J20 until someone asks (the Teensy decides at power-up whether a Nextion is on Serial1, and
+// must not hear anything during that moment).
+static void linkPins(int way) {
+  LinkPort.end();
+  if (way == 1) LinkPort.begin(TAP_BAUD, SERIAL_8N1, PIN_LINK_B, PIN_LINK_A);   // rx, tx
+  else LinkPort.begin(TAP_BAUD, SERIAL_8N1, PIN_LINK_A, PIN_LINK_B);
+  LinkPort.setTimeout(10);
+}
+
+static bool linkReady(String &err) {
+  if (linkWay) {
+    if (link.ping(err)) return true;
+  }
+  for (int way = 1; way <= 2; way++) {
+    linkPins(way);
+    if (link.ping(err)) {
+      linkWay = way;
+      Serial.printf("J20 link found (TX on GPIO%d)\n", way == 1 ? PIN_LINK_A : PIN_LINK_B);
+      return true;
+    }
+  }
+  linkWay = 0;
+  return false;
+}
+
+static void sendJson(int code, const String &json) {
+  server.sendHeader("Cache-Control", "no-store");
+  server.send(code, "application/json", json);
+}
+
+static String jsonErr(const String &e) {
+  String safe = e;
+  safe.replace("\\", "/");
+  safe.replace("\"", "'");
+  return String("{\"ok\":false,\"error\":\"") + safe + "\"}";
+}
+
+static bool refuseIfRunning() {
+  if (tap.st.state == elfos::RunState::Running) {
+    sendJson(409, jsonErr("busy"));
+    return true;
+  }
+  return false;
+}
+
+static void handleLink() {
+  if (refuseIfRunning()) return;
+  String err;
+  if (!linkReady(err)) return sendJson(503, jsonErr(err));
+  sendJson(200, "{\"ok\":true}");
+}
+
+static void handleExists() {
+  if (refuseIfRunning()) return;
+  String name = server.arg("name"), err;
+  long size = 0;
+  if (!linkReady(err)) return sendJson(503, jsonErr(err));
+  int r = link.exists(name.c_str(), size, err);
+  if (r < 0) return sendJson(502, jsonErr(err));
+  sendJson(200, String("{\"ok\":true,\"exists\":") + (r ? "true" : "false") + ",\"size\":" + size + "}");
+}
+
+static void handleSend() {
+  if (refuseIfRunning()) return;
+  String name = server.arg("name"), err;
+  const String &body = server.arg("plain");
+  if (!body.length()) return sendJson(400, jsonErr("empty"));
+  if (!linkReady(err)) return sendJson(503, jsonErr(err));
+  if (!link.send(name.c_str(), (const uint8_t *)body.c_str(), body.length(), err)) return sendJson(502, jsonErr(err));
+  Serial.printf("Saved %s (%u bytes) to the SD card\n", name.c_str(), body.length());
+  sendJson(200, String("{\"ok\":true,\"size\":") + body.length() + "}");
 }
 
 // The Program Builder: one gzipped page. Every browser in use understands gzip. The ETag lets a phone that
@@ -103,6 +188,9 @@ void setup() {
   server.on("/", [] { server.send(200, "text/html", PAGE_HTML); });
   server.on("/status", handleStatus);
   server.on("/builder", handleBuilder);
+  server.on("/api/link", HTTP_GET, handleLink);
+  server.on("/api/exists", HTTP_GET, handleExists);
+  server.on("/api/send", HTTP_POST, handleSend);
   const char* keep[] = {"If-None-Match"};
   server.collectHeaders(keep, 1);
   server.begin();

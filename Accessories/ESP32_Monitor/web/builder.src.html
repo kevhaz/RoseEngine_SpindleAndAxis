@@ -121,6 +121,7 @@ input[type=range]{width:100%;accent-color:#1d6a5a}
   <button class="btn ghost" id="bOpen">Open…</button>
   <button class="btn ghost" id="bLib">Library</button>
   <button class="btn" id="bDown">⤓ Download</button>
+  <button class="btn hidden" id="bSend" title="Save the file straight to the rose engine's microSD card">⇪ Send to rose engine</button>
  </div>
  <input type="file" id="fileIn" accept=".txt,.TXT,.prg,.PRG,text/plain" class="hidden">
 </header>
@@ -170,11 +171,12 @@ input[type=range]{width:100%;accent-color:#1d6a5a}
    <ul class="probs" id="probs"></ul>
    <div class="file" id="fileView"></div>
    <div class="row" style="margin-top:10px">
+    <button class="btn hidden" id="bSend2">⇪ Send to rose engine</button>
     <button class="btn" id="bDown2">⤓ Download</button>
     <button class="btn ghost" id="bCopy">Copy text</button>
     <button class="btn ghost" id="bEdit">Edit as text…</button>
    </div>
-   <div class="hint">Lines in <i>italics</i> are worked out for you (WS/WA segment counts and the closing E). Copy the file to the microSD card, then choose it from the Program page's file list.</div>
+   <div class="hint">Lines in <i>italics</i> are worked out for you (WS/WA segment counts and the closing E). <span id="sdHint">Copy the file to the microSD card, then choose it from the Program page's file list.</span></div>
   </div>
  </section>
 

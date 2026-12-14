@@ -4,7 +4,7 @@ A web page for making the Program files that ELFOS's **Program** page runs. You 
 or build the program from steps, and see it cut on a preview. It checks the file against the firmware's rules, then
 downloads a ready-to-use `.TXT` for the microSD card.
 
-It runs in two places:
+It runs in two places (only the copy on the monitor can send files straight to the rose engine):
 - **On the cut monitor:** `http://elfos-monitor.local/builder`, or `http://192.168.4.1/builder` on the monitor's own
   network. There's also a link at the bottom of the monitor page.
 - **Anywhere else:** `builder.html` is one self-contained file. Open it in any browser on a phone, tablet or
@@ -33,7 +33,9 @@ It runs in two places:
    On a page card, a blank field leaves that page's setting as it is.
 4. **File.** The file exactly as it will be written, with any problems listed above it. Tap a problem or a line to
    jump to its step. **WS**/**WA** (the segment counts) and the closing **E** are worked out for you.
-5. **Download**, copy the file to the microSD card, and pick it on the Program page.
+5. **Download**, copy the file to the microSD card, and pick it on the Program page. On the monitor, with the J20
+   link fitted, **Send to rose engine** saves it on the card directly. It asks before replacing a file, and it
+   won't send while a cut is running.
 
 **Open…** reads an existing Program file back into steps. **Edit as text** lets you paste or type one. **Library**
 keeps programs in the browser on that device.

@@ -4,8 +4,12 @@ Watch a long cut from your phone. A small ESP32 board listens to the screen upda
 and shows them on a web page: the mode (Rose, Index, Greek Key and so on), a progress bar, and **Running /
 Finished / Stopped**. It can also buzz your phone when a cut finishes or an E-stop or limit switch stops it.
 
-**It's listen-only.** The ESP32 has no transmit pin connected, so it can't send anything to the Teensy or the
-Nextion. **No ELFOS firmware change is needed.**
+**Watching is listen-only.** On the Nextion's cable the ESP32 has no transmit pin connected, so it can't disturb the
+screen, and **monitoring needs no ELFOS firmware change.**
+
+**Optional: send Program files straight to the SD card.** With a second lead to the controller's **J20** header and
+the ELFOS firmware that includes `ElfosFileRx.h`, the Program Builder's **Send to rose engine** button saves a file
+on the Teensy's microSD card over Wi-Fi. See [Sending files to the rose engine](#sending-files-to-the-rose-engine).
 
 Written for the **Heltec Wireless Stick Lite V1** (HTIT-WSL, micro-USB). Any ESP32 board works if you change the
 pin numbers at the top of the sketch.
@@ -28,8 +32,48 @@ a page for drawing Greek keys and building Program files, with a live preview an
 you. It's also a standalone file, `web/builder.html`, that works in any browser without the monitor. See
 `web/README.md`.
 
-The monitor stays listen-only. The builder makes a file you download and copy to the microSD card; nothing is sent
-to the controller.
+Without the J20 link, you download the file and copy it to the microSD card. With it, **Send to rose engine** saves
+it on the card directly.
+
+## Sending files to the rose engine
+
+This is the one thing the monitor sends to the controller, and only when you press **Send to rose engine** in the
+builder. It needs three things:
+
+1. **Firmware:** ELFOS built with `Teensy/ElfosFileRx.h`. That's on the `sd-file-receive` branch, offered to Ed as a
+   pull request. It only listens on Serial1 when the Nextion isn't on Serial1, and it only accepts a file while the
+   Teensy is idle, never during a cut.
+2. **Wiring:** a 4-wire lead from **J20** to the daughter board's **H3**, with R2, R3 and links W3 to W5 fitted
+   (`hardware/BUILD.md`). For a loose-wired test:
+
+   | J20 (Serial 1) | Heltec Wireless Stick Lite V1 |
+   |---|---|
+   | **Rx** (into the Teensy) | **1 kΩ** to **GPIO32** |
+   | **Tx** (out of the Teensy) | **1 kΩ** to **GPIO33** |
+   | **GND** | **GND** |
+   | V | not connected |
+
+   If J20's Tx and Rx turn out to be the other way round, nothing is harmed: the monitor tries both ways and uses
+   the one that answers.
+
+   **With J20 wired but the old firmware still on the Teensy,** Send simply reports that the rose engine didn't
+   answer. The monitor only sends a short "are you there?" made of bytes the old firmware ignores. It sends nothing
+   else until it gets an answer. At worst, the Teensy's screen updates go to J20 until you next touch the screen.
+3. **This sketch,** flashed to the Heltec.
+
+How it works:
+- The builder asks the monitor whether the file already exists, and asks you before replacing it.
+- It then sends the file. The Teensy checks it with a CRC-32, writes it to a temporary file, reads it back, and only
+  then renames it into place. A failed transfer never leaves a half-written file.
+- The file then appears in the Program page's file list.
+
+Things it refuses:
+- files over 48 KB;
+- names that aren't 8.3;
+- `.INI` files, so your settings can't be overwritten from Wi-Fi;
+- anything while a cut is running.
+
+**Checking it on the bench:** see *Testing the file link* in `hardware/BUILD.md`.
 
 ## Wiring
 
@@ -52,7 +96,7 @@ the cable. Move the wire to the other signal pin.
 ## Daughter board
 
 For a permanent install, `hardware/BUILD.md` has a stripboard daughter board. It passes the Nextion's cable
-through, holds the Heltec, and brings J20 on board for later. `hardware/stripboard.png` shows the layout.
+through, holds the Heltec, and brings in J20 for sending files. `hardware/stripboard.png` shows the layout.
 
 ## Software
 
@@ -92,4 +136,18 @@ you're away from the workshop Wi-Fi. This needs the workshop Wi-Fi to reach the 
 ```
 cd test
 g++ -std=c++17 -I../ESP32_Monitor host_test.cpp -o host_test && ./host_test
+```
+
+`test/link_test.cpp` tests the J20 file link end to end. It runs the firmware's receiver (`Teensy/ElfosFileRx.h`)
+against the monitor's sender (`ElfosLink.h`) over a simulated serial line with an in-memory SD card. It checks:
+- normal sends, replacing a file, and a 45 KB file;
+- refused names and sizes (including `.INI` files);
+- a corrupted byte and a transfer cut short (nothing is written);
+- line noise and Teensy status text on the line;
+- that a ping is made only of bytes older ELFOS firmware ignores;
+- no answer while a cut runs, and recovery afterwards;
+- a missing card and a failed rename.
+
+```
+g++ -std=c++17 -pthread -Itest/link_mock -IESP32_Monitor test/link_test.cpp -o link_test && ./link_test
 ```

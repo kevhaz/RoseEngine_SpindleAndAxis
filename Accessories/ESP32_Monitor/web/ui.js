@@ -355,6 +355,64 @@
     toast(`Downloaded ${name}. Copy it to the microSD card.`);
   }
   $('bDown').onclick = $('bDown2').onclick = download;
+
+  // ---- send straight to the rose engine (only when served by the Wi-Fi monitor) -------------------------------
+  const onMonitor = /^\/builder/.test(location.pathname);
+  const SEND_ERRORS = [
+    [/^busy$/, 'A cut is running. Send the file when it has finished.'],
+    [/^no answer$/, 'The rose engine didn’t answer. Check that the controller is switched on, that the J20 lead is connected, and that the Teensy has the firmware with file receiving. It also won’t answer while a cut is running.'],
+    [/^ERR name$/, 'The rose engine won’t accept that file name. Use an 8.3 name (like KEY2A.TXT), and not a .INI file.'],
+    [/^ERR size$/, 'The file is too big for the rose engine to receive (48 KB at most).'],
+    [/^ERR memory$/, 'The rose engine didn’t have enough memory free for the file. Try again; if it keeps happening, restart the controller.'],
+    [/^ERR sd$/, 'The rose engine couldn’t open its microSD card. Is the card in?'],
+    [/^(ERR crc|ERR timeout|no answer after sending)$/, 'The file was damaged on the way, so the rose engine didn’t save it. Nothing on the card was changed. Try again.'],
+    [/^ERR (write|verify|replace|rename)$/, 'The microSD card wouldn’t save the file. Nothing on the card was changed. Check the card isn’t full or locked.'],
+    [/^empty$/, 'There’s nothing to send.'],
+  ];
+  function sendError(code) {
+    for (const [re, msg] of SEND_ERRORS) if (re.test(code || '')) return msg;
+    return `The rose engine reported a problem (${code || 'unknown'}).`;
+  }
+  function showSendProblem(msg) {
+    $('notesTitle').textContent = 'Couldn’t send';
+    $('notesList').innerHTML = `<li class="error">${esc(msg)}</li>`;
+    open('shNotes');
+  }
+  async function api(url, opts) {
+    let res;
+    try { res = await fetch(url, Object.assign({ cache: 'no-store' }, opts || {})); }
+    catch (e) { return { ok: false, error: 'network' }; }
+    try { return await res.json(); } catch (e) { return { ok: false, error: 'HTTP ' + res.status }; }
+  }
+  let sending = false;
+  async function sendToEngine() {
+    if (sending) return;
+    const r = C.emit(normalised());
+    const errs = r.problems.filter(p => p.level === 'error');
+    if (errs.length && !await ask('Send anyway?', `There ${errs.length === 1 ? 'is 1 problem' : `are ${errs.length} problems`} the firmware will stop on:\n\n${errs.map(p => '• ' + p.msg).join('\n')}`, 'Send anyway')) return;
+    const name = st().filename;
+    if (!C.validFilename(name)) { $('setBox').open = true; $('sFile').focus(); return showSendProblem('Give the program an 8.3 file name first (like KEY2A.TXT).'); }
+    sending = true;
+    $('bSend').disabled = $('bSend2').disabled = true;
+    try {
+      toast('Checking the rose engine…');
+      const ex = await api('/api/exists?name=' + encodeURIComponent(name));
+      if (!ex.ok) return showSendProblem(ex.error === 'network' ? 'Lost touch with the monitor. Is your phone still on the same Wi-Fi?' : sendError(ex.error));
+      if (ex.exists && !await ask('Replace the file?', `The rose engine’s card already has ${name} (${ex.size} bytes). Replace it with this one?`, 'Replace')) return;
+      toast(`Sending ${name}…`);
+      const res = await api('/api/send?name=' + encodeURIComponent(name), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: r.text });
+      if (!res.ok) return showSendProblem(res.error === 'network' ? 'Lost touch with the monitor while sending. Check the card before cutting: send again to be sure.' : sendError(res.error));
+      toast(`Saved ${name} on the rose engine’s card. Pick it on the Program page.`);
+    } finally {
+      sending = false;
+      $('bSend').disabled = $('bSend2').disabled = false;
+    }
+  }
+  if (onMonitor) {
+    $('bSend').classList.remove('hidden'); $('bSend2').classList.remove('hidden');
+    $('bSend').onclick = $('bSend2').onclick = sendToEngine;
+    $('sdHint').textContent = 'Send to rose engine saves it straight to the controller’s microSD card (the Teensy must be idle). Or download it and copy it to the card yourself.';
+  }
   $('bCopy').onclick = async () => {
     const t = C.emit(normalised()).text;
     try { await navigator.clipboard.writeText(t); toast('Copied.'); }

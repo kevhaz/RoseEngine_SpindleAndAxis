@@ -20,7 +20,7 @@ COLS, STRIPS = 30, 31
 NEXTION_ORDER = ['TX', 'RX', 'GND', 'V']
 H1 = {'name': 'H1', 'label': 'From J21', 'col': 3, 'top': 2}      # short lead from the controller's J21
 H2 = {'name': 'H2', 'label': 'To Nextion', 'col': 7, 'top': 2}    # the Nextion's own cable plugs on here
-H3 = {'name': 'H3', 'label': 'From J20 (future)', 'col': 3, 'top': 8}   # spare Serial 1 port, not wired yet
+H3 = {'name': 'H3', 'label': 'From J20', 'col': 3, 'top': 8}     # Serial 1: the file link to the Teensy
 
 # Heltec Wireless Stick Lite V1 in two socket strips, long side across the strips. Only the right-hand row is
 # used. Per Heltec's V1 pin table that row reads 5V, 3.3V, GND, 16, 4, 0, 2, 15, 27, 32, 33, 13, 12, RST, ...
@@ -34,10 +34,15 @@ PARTS = [
     ('D1', 'diode', (26, 6), (26, 14), 'D1 1N5819'),         # anode a, cathode (band) b
     ('C1', 'cap', (28, 14), (28, 16), 'C1 470µF 10V'),       # + a, - b
     ('R1', 'resistor', (27, 25), (27, 28), 'R1 1k'),
+    ('R2', 'resistor', (5, 9), (5, 13), 'R2 1k'),      # J20 Rx (Teensy RX1) <- ESP32 GPIO32
+    ('R3', 'resistor', (1, 8), (1, 12), 'R3 1k'),      # J20 Tx (Teensy TX1) -> ESP32 GPIO33
 ]
 LINKS = [  # insulated wire links: (a, b, label)
     ((29, 2), (29, 28), 'W1 Tx'),
     ((30, 4), (30, 16), 'W2 GND'),
+    ((21, 13), (21, 23), 'W3 J20'),   # strip M (R2) -> GPIO32, under the Heltec
+    ((22, 12), (22, 24), 'W4 J20'),   # strip L (R3) -> GPIO33, under the Heltec
+    ((2, 10), (2, 4), 'W5 GND'),      # J20's GND -> the board's GND strip
 ]
 CUTS = []
 CUTS += [(20, y) for y in range(HELTEC_TOP, HELTEC_TOP + HELTEC_PINS)]   # separate the two Heltec rows
@@ -52,11 +57,15 @@ def heltec_hole(label):
 EXPECT = {
     'TX':      [('H1', 'TX'), ('H2', 'TX'), ('W1', 0), ('W1', 1), ('R1', 1)],   # W1 carries Tx down to R1
     'RX':      [('H1', 'RX'), ('H2', 'RX')],
-    'GND':     [('H1', 'GND'), ('H2', 'GND'), ('W2', 0), ('W2', 1), ('HEL', 'GND'), ('C1', 1)],
+    'GND':     [('H1', 'GND'), ('H2', 'GND'), ('W2', 0), ('W2', 1), ('HEL', 'GND'), ('C1', 1), ('H3', 'GND1'), ('W5', 0), ('W5', 1)],
     'V':       [('H1', 'V'), ('H2', 'V'), ('JP1', 0)],
     '5V_SW':   [('JP1', 1), ('D1', 0)],
     '5V_ESP':  [('D1', 1), ('C1', 0), ('HEL', '5V')],
     'GPIO13':  [('R1', 0), ('HEL', '13')],
+    'J20_RX':  [('H3', 'RX1'), ('R2', 0)],
+    'GPIO32':  [('R2', 1), ('W3', 0), ('W3', 1), ('HEL', '32')],
+    'J20_TX':  [('H3', 'TX1'), ('R3', 0)],
+    'GPIO33':  [('R3', 1), ('W4', 0), ('W4', 1), ('HEL', '33')],
 }
 
 
@@ -192,8 +201,12 @@ def draw(path_svg):
             o.append(f'<text x="{X(x)+S*0.6}" y="{Y(top+i)+4}" font-size="10" fill="#222">{n}</text>')
         o.append(f'<text x="{X(x)}" y="{Y(top)-S*0.7}" font-size="11" font-weight="bold" text-anchor="middle">{h["name"]}</text>')
     header(H1, NEXTION_ORDER); header(H2, NEXTION_ORDER); header(H3, ['TX', 'RX', 'GND', 'V'])
-    o.append(f'<text x="{X(5)}" y="{Y(7)-2}" font-size="11" text-anchor="middle" fill="#333">H1 from J21 · H2 to Nextion</text>')
-    o.append(f'<text x="{X(4)}" y="{Y(12)+12}" font-size="11" text-anchor="start" fill="#333">H3 from J20 (future: not wired)</text>')
+    o.append(f'<text x="{X(9)}" y="{Y(3)+4}" font-size="11" text-anchor="start" fill="#333">H1 from J21 · H2 to Nextion</text>')
+    o.append(f'<text x="{X(7)}" y="{Y(13)+4}" font-size="11" text-anchor="start" fill="#333">H3 from J20 (file link)</text>')
+    # links
+    for a, b, lab in LINKS:
+        o.append(f'<path d="M{X(a[0])} {Y(a[1])}L{X(b[0])} {Y(b[1])}" stroke="#1d6f2a" stroke-width="5" stroke-linecap="round" opacity=".85"/>')
+        o.append(f'<circle cx="{X(a[0])}" cy="{Y(a[1])}" r="5" fill="#1d6f2a"/><circle cx="{X(b[0])}" cy="{Y(b[1])}" r="5" fill="#1d6f2a"/>')
     # Heltec outline and socket rows
     t, n = HELTEC_TOP, HELTEC_PINS
     o.append(f'<rect x="{X(HELTEC_LEFT_COL)-S*0.9}" y="{Y(t)-S*1.6}" width="{(HELTEC_RIGHT_COL-HELTEC_LEFT_COL)*S+S*1.8}" height="{(n-1)*S+S*3.2}" rx="6" fill="#1b3f8a" opacity=".12" stroke="#1b3f8a" stroke-dasharray="6 4"/>')
@@ -203,14 +216,10 @@ def draw(path_svg):
         for i in range(n):
             o.append(f'<circle cx="{X(col)}" cy="{Y(t+i)}" r="4" fill="#111" stroke="#e8c860" stroke-width="1.5"/>')
     for i, nm in enumerate(HELTEC_RIGHT[:14]):
-        bold = nm in ('5V', 'GND', '13')
+        bold = nm in ('5V', 'GND', '13', '32', '33')
         o.append(f'<rect x="{X(HELTEC_RIGHT_COL)-S*0.6-len(nm)*7-3}" y="{Y(t+i)-7}" width="{len(nm)*7+4}" height="13" fill="#fff" opacity=".9"/>')
         o.append(f'<text x="{X(HELTEC_RIGHT_COL)-S*0.65}" y="{Y(t+i)+4}" font-size="10" text-anchor="end" fill="{"#c0182a" if bold else "#1b3f8a"}" font-weight="{"bold" if bold else "normal"}">{nm}</text>')
     o.append(f'<text x="{(X(HELTEC_LEFT_COL)+X(HELTEC_RIGHT_COL))/2}" y="{Y(t+n)+8}" font-size="10" text-anchor="middle" fill="#1b3f8a">left row: not connected</text>')
-    # links
-    for a, b, lab in LINKS:
-        o.append(f'<path d="M{X(a[0])} {Y(a[1])}L{X(b[0])} {Y(b[1])}" stroke="#1d6f2a" stroke-width="5" stroke-linecap="round" opacity=".85"/>')
-        o.append(f'<circle cx="{X(a[0])}" cy="{Y(a[1])}" r="5" fill="#1d6f2a"/><circle cx="{X(b[0])}" cy="{Y(b[1])}" r="5" fill="#1d6f2a"/>')
     # parts
     for name, kind, a, b, lab in PARTS:
         ax, ay, bx, by = X(a[0]), Y(a[1]), X(b[0]), Y(b[1])
@@ -233,7 +242,8 @@ def draw(path_svg):
         for (hx, hy) in ((ax, ay), (bx, by)):
             o.append(f'<circle cx="{hx}" cy="{hy}" r="4" fill="#666"/>')
     # reference tags beside the parts, and a legend to the right of the board
-    tags = {'JP1': (22, 5.5, -1), 'D1': (26, 10, 1), 'C1': (28, 13.2, -1), 'R1': (27, 26.5, -1), 'W1': (29, 22, -1), 'W2': (30, 9, -1)}
+    tags = {'JP1': (22, 5.5, -1), 'D1': (26, 10, 1), 'C1': (28, 13.2, -1), 'R1': (27, 26.5, -1), 'W1': (29, 22, -1), 'W2': (30, 9, -1),
+            'R2': (5, 11, 1), 'R3': (1, 10, -1), 'W3': (21, 12.3, -1), 'W4': (22, 11.2, 1), 'W5': (2, 6.5, 1)}
     for ref, (hx, hy, side) in tags.items():
         tx = X(hx) + side * 14
         o.append(f'<rect x="{tx - (30 if side < 0 else 0)}" y="{Y(hy)-9}" width="30" height="16" rx="3" fill="#fff" stroke="#333" stroke-width=".8"/>')
@@ -244,6 +254,11 @@ def draw(path_svg):
               'R1   1 kΩ: Tx tap into GPIO13',
               'W1   insulated link: strip B (Tx) → strip AB',
               'W2   insulated link: strip D (GND) → strip P',
+              'R2   1 kΩ: J20 Rx ← GPIO32 (strip I → M)',
+              'R3   1 kΩ: J20 Tx → GPIO33 (strip H → L)',
+              'W3   insulated link: strip M → strip W (GPIO32)',
+              'W4   insulated link: strip L → strip X (GPIO33)',
+              'W5   insulated link: strip J (J20 GND) → strip D',
               f'✕    track cut ({len(CUTS)} cuts)']
     ly = Y(2)
     for i, line in enumerate(legend):
