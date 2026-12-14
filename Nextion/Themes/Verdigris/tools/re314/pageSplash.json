@@ -1,0 +1,1031 @@
+{
+    "Page pageSplash": {
+        "Attributes": {
+            "id": 0,
+            "vscope": 1,
+            "sendkey": 0,
+            "aph": 127,
+            "w": 800,
+            "effect": 0,
+            "lockobj": 0,
+            "up": 255,
+            "down": 255,
+            "left": 255,
+            "right": 255,
+            "sta": 1,
+            "bco": 0
+        },
+        "Events": {
+            "Preinitialize Event": "// bauds and bkcmd set in Program.s\n//bauds=921600\n//bauds=9600\n//bauds=115200\n//bauds=512000\n//bkcmd=0 // Set Nextion to return NO replies to each\npageNumberPad.vaPageCaller.val=dp\npageNumberPad.vPrimaryPage.val=dp\n//vis b0,0\nvis t2,0\nvis t3,0\nvis n1,0\nvis n2,0\nvis t13,0\nvis t20,0\nvis t1,0\nvis n0,0\nvis b204,0\nrepo sys1,0\nvMotorCount.val=sys1&0xFF000000>>24 // pageSplash: Motor Count\nvaVendor.val=sys1&0x00FF0000>>16  // pageSplash: Vendor Id\n// motor board debug\nvMotorCount.val=5\n//vMotorCount.val=4\n////////////////////////////////////////////////\n//vaVendor.val=3  //MDF_RE2\n//vaVendor.val=4  // Standard\n//vaVendor.val=5 // Mark II\n//print vaVendor.val\nvis p0,0\nvis p1,0\nvis p3,0\nvis p9,0\nvis p10,0\nvis p11,0\nvis p12,0\nvis p13,0\nvis p14,0\nvis p15,0\n// Test output.  Normally not visible\n//vis t13,0\nif(vaPic.val==0)\n{\n  if(vaVendor.val==1)\n  {\n    vis p0,1\n  }else if(vaVendor.val==3) //MDF-RE2\n  {\n    vis p1,1\n  }else if(vaVendor.val==4) // 8020 RE\n  {\n    vis p0,1\n  }else if(vaVendor.val==5) // Mark II\n  {\n    vis p3,1\n  }\n}else if(vaPic.val==9)\n{\n  vis p9,1\n}else if(vaPic.val==10)\n{\n  vis p10,1\n}else if(vaPic.val==11)\n{\n  vis p11,1\n}else if(vaPic.val==12)\n{\n  vis p12,1\n}else if(vaPic.val==13)\n{\n  vis p13,1\n}else if(vaPic.val==14)\n{\n  vis p14,1\n}else if(vaPic.val==15)\n{\n  vis p15,1\n}\n// Set Synchro value variables\nrepo vSynchro_Index.txt,180\nrepo vSynchro_Main.txt,24\n// Initialize M3 Radius\nrepo pageMotor_3.vaBRadius.txt,688 //EEProm 688-697\n// Initialize M3 axis Radial or Linear\nrepo sys0,416\npageMotor_3.vRadialLinear.val=sys0&0x00FF0000>>16\n// Set KeepEnabled variable\n// pageMore: Keep Steppers enabled\nvaKeepEnabled.val=sys0&0xFF000000>>24\n//vaSpEnabled.val=vaKeepEnabled.val\n//vaAxisEnabledZ.val=vaKeepEnabled.val\n//vaAxisEnabledX.val=vaKeepEnabled.val\n//vAxisEnabledM3.val=vaKeepEnabled.val\n//vAxisEnabledM4.val=vaKeepEnabled.val\nn0.val=vaKeepEnabled.val\n// Reset Index direction flag\npageIndex.vaDirection_1.val=5\npageIndex.vaDirection_2.val=5\npageIndex.vaDirection_3.val=5\n// pageMotor_4\nrepo sys0,460\npageMotor_4.vRadialLinear.val=sys0&0x0000FF00>>8\n//repo vSynchroVal_M.val,464\nrepo vSynchroVal_I.val,472\n// Allow time for Teensy Setup function to complete and Loop to start.\ndelay=600\nprint \"\u00ec\"  // ASCII 236\nprint pageNumberPad.vaPageCaller.val\nprinth FF\ndelay=150",
+            "Postinitialize Event": "// Allow time for Teensy Setup function to complete and Loop to start.\n//delay=600\n//print \"\u00ec\"  // ASCII 236\n//print pageNumberPad.vaPageCaller.val\n//printh FF\ndelay=50\nn1.val=gkSpindleEnable\nn2.val=gkM3Enable\nref 53\nref 54\ndelay=250\nref 0",
+            "Page Exit Event": "randset 9,15\nvaPic.val=rand"
+        }
+    },
+    "Variable (int32) vSynchroVal_I": {
+        "Attributes": {
+            "id": 1,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vSynchroVal_Mx": {
+        "Attributes": {
+            "id": 2,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (string) vSynchro_Index": {
+        "Attributes": {
+            "id": 3,
+            "vscope": 1,
+            "txt": "0",
+            "txt_maxl": 10
+        }
+    },
+    "Variable (string) vSynchro_Main": {
+        "Attributes": {
+            "id": 4,
+            "vscope": 1,
+            "txt": "0",
+            "txt_maxl": 10
+        }
+    },
+    "Variable (int32) vaPic": {
+        "Attributes": {
+            "id": 5,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vEnaDis_Id": {
+        "Attributes": {
+            "id": 6,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaPageId": {
+        "Attributes": {
+            "id": 7,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vAxisEnabledM4": {
+        "Attributes": {
+            "id": 8,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaEStop": {
+        "Attributes": {
+            "id": 9,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaKeepEnabled": {
+        "Attributes": {
+            "id": 10,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vAxisEnabledM3": {
+        "Attributes": {
+            "id": 11,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaAxisEnabledX": {
+        "Attributes": {
+            "id": 12,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaAxisEnabledZ": {
+        "Attributes": {
+            "id": 13,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaSpEnabled": {
+        "Attributes": {
+            "id": 14,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaShowPageBE": {
+        "Attributes": {
+            "id": 15,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaConfigPageId": {
+        "Attributes": {
+            "id": 16,
+            "vscope": 1,
+            "val": 14
+        }
+    },
+    "Variable (int32) vaFileIdTemp": {
+        "Attributes": {
+            "id": 17,
+            "vscope": 1,
+            "val": 100
+        }
+    },
+    "Variable (int32) vaLastFile": {
+        "Attributes": {
+            "id": 18,
+            "vscope": 1,
+            "val": 100
+        }
+    },
+    "Variable (int32) vaVendor": {
+        "Attributes": {
+            "id": 19,
+            "vscope": 1,
+            "val": 4
+        }
+    },
+    "Variable (int32) vaFileId": {
+        "Attributes": {
+            "id": 20,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vMotorCount": {
+        "Attributes": {
+            "id": 21,
+            "vscope": 1,
+            "val": 5
+        }
+    },
+    "Variable (int32) vaTemp": {
+        "Attributes": {
+            "id": 22,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Picture p14": {
+        "Attributes": {
+            "id": 23,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 299,
+            "y": 117,
+            "w": 202,
+            "h": 245,
+            "effect": 0,
+            "pic": 14
+        }
+    },
+    "Picture p13": {
+        "Attributes": {
+            "id": 24,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 297,
+            "y": 117,
+            "w": 205,
+            "h": 245,
+            "effect": 0,
+            "pic": 13
+        }
+    },
+    "Picture p12": {
+        "Attributes": {
+            "id": 25,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 302,
+            "y": 117,
+            "w": 196,
+            "h": 245,
+            "effect": 0,
+            "pic": 12
+        }
+    },
+    "Picture p11": {
+        "Attributes": {
+            "id": 26,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 331,
+            "y": 117,
+            "w": 138,
+            "h": 245,
+            "effect": 0,
+            "pic": 11
+        }
+    },
+    "Picture p10": {
+        "Attributes": {
+            "id": 27,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 320,
+            "y": 117,
+            "w": 159,
+            "h": 245,
+            "effect": 0,
+            "pic": 10
+        }
+    },
+    "Picture p9": {
+        "Attributes": {
+            "id": 28,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 230,
+            "y": 114,
+            "w": 341,
+            "h": 251,
+            "effect": 0,
+            "pic": 9
+        }
+    },
+    "Picture p3": {
+        "Attributes": {
+            "id": 29,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 480,
+            "effect": 0,
+            "pic": 2
+        },
+        "Events": {
+            "Touch Release Event": "p3.pic=1"
+        }
+    },
+    "Text t20": {
+        "Attributes": {
+            "id": 30,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 74,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "key": 255,
+            "font": 0,
+            "bco": 491,
+            "pco": 429,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Button b200": {
+        "Attributes": {
+            "id": 31,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 340,
+            "y": 410,
+            "w": 100,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 9563,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Rose",
+            "txt_maxl": 4,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageRose"
+        }
+    },
+    "Button b201": {
+        "Attributes": {
+            "id": 32,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 440,
+            "y": 410,
+            "w": 125,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 9563,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Greek Key",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageGrk"
+        }
+    },
+    "Button b202": {
+        "Attributes": {
+            "id": 33,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 565,
+            "y": 410,
+            "w": 125,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 9563,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Program",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageProgram"
+        }
+    },
+    "Button b203": {
+        "Attributes": {
+            "id": 34,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 540,
+            "y": 2,
+            "w": 125,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 9563,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "MultiSync",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageMulti"
+        }
+    },
+    "Button b100": {
+        "Attributes": {
+            "id": 35,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 140,
+            "y": 2,
+            "w": 100,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 9563,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Main",
+            "txt_maxl": 4,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageMain"
+        }
+    },
+    "Button b101": {
+        "Attributes": {
+            "id": 36,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 240,
+            "y": 2,
+            "w": 100,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 9563,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "One",
+            "txt_maxl": 5,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageOne"
+        }
+    },
+    "Button b102": {
+        "Attributes": {
+            "id": 37,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 340,
+            "y": 2,
+            "w": 100,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 9563,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Index",
+            "txt_maxl": 5,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageIndex"
+        }
+    },
+    "Button b103": {
+        "Attributes": {
+            "id": 38,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 440,
+            "y": 2,
+            "w": 100,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 9563,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Move",
+            "txt_maxl": 4,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageMove"
+        }
+    },
+    "Button b3": {
+        "Attributes": {
+            "id": 39,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 720,
+            "y": 2,
+            "w": 80,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 9563,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "...",
+            "txt_maxl": 6,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "pageSplash.vaPageId.val=dp\npage pageMore"
+        }
+    },
+    "Picture p0": {
+        "Attributes": {
+            "id": 40,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 235,
+            "y": 124,
+            "w": 341,
+            "h": 245,
+            "effect": 0,
+            "pic": 0
+        }
+    },
+    "Text t0": {
+        "Attributes": {
+            "id": 41,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 755,
+            "y": 461,
+            "w": 45,
+            "h": 19,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 3,
+            "bco": 0,
+            "pco": 65501,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "3.1.4",
+            "txt_maxl": 11,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Picture p1": {
+        "Attributes": {
+            "id": 42,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 280,
+            "y": 149,
+            "w": 261,
+            "h": 200,
+            "effect": 0,
+            "pic": 1
+        }
+    },
+    "Text t13": {
+        "Attributes": {
+            "id": 43,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 275,
+            "y": 373,
+            "w": 254,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t1": {
+        "Attributes": {
+            "id": 44,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 100,
+            "y": 364,
+            "w": 100,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "newtxt",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Number n0": {
+        "Attributes": {
+            "id": 45,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 101,
+            "y": 399,
+            "w": 100,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "lenth": 0,
+            "format": 0,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Picture p15": {
+        "Attributes": {
+            "id": 46,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 229,
+            "y": 144,
+            "w": 341,
+            "h": 192,
+            "effect": 0,
+            "pic": 15
+        }
+    },
+    "Variable (int32) vStepRevSpindl": {
+        "Attributes": {
+            "id": 47,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vStepRevM3": {
+        "Attributes": {
+            "id": 48,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Button b204": {
+        "Attributes": {
+            "id": 49,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 626,
+            "y": 210,
+            "w": 100,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 9563,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Geo",
+            "txt_maxl": 4,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageGeo"
+        }
+    },
+    "Text t2": {
+        "Attributes": {
+            "id": 50,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 9,
+            "y": 121,
+            "w": 100,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "newtxt",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t3": {
+        "Attributes": {
+            "id": 51,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 8,
+            "y": 153,
+            "w": 100,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "newtxt",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Number n1": {
+        "Attributes": {
+            "id": 52,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 116,
+            "y": 120,
+            "w": 100,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 3,
+            "lenth": 0,
+            "format": 0,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Number n2": {
+        "Attributes": {
+            "id": 53,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 115,
+            "y": 156,
+            "w": 100,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 3,
+            "lenth": 0,
+            "format": 0,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "n1.val=gkSpindleEnable\nn2.val=gkM3Enable"
+        }
+    },
+    "Button b105": {
+        "Attributes": {
+            "id": 54,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 240,
+            "y": 410,
+            "w": 100,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 9563,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Recip",
+            "txt_maxl": 5,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageRec"
+        }
+    },
+    "Button b104": {
+        "Attributes": {
+            "id": 55,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 140,
+            "y": 410,
+            "w": 100,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 9563,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Sync",
+            "txt_maxl": 4,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageSync"
+        }
+    },
+    "Button b0": {
+        "Attributes": {
+            "id": 56,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 2,
+            "w": 80,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 9563,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Home",
+            "txt_maxl": 4,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageSplash"
+        }
+    }
+}

@@ -1,0 +1,704 @@
+{
+    "Page pageNumberPad": {
+        "Attributes": {
+            "id": 0,
+            "vscope": 1,
+            "sendkey": 0,
+            "aph": 127,
+            "w": 800,
+            "effect": 0,
+            "lockobj": 0,
+            "up": 255,
+            "down": 255,
+            "left": 255,
+            "right": 255,
+            "sta": 1,
+            "bco": 0
+        },
+        "Events": {
+            "Preinitialize Event": "tsw b12,vaDecimal.val // Enable/Disable input\nvis n0,0\nvis n1,0\nif(vaDecimal.val==0)\n{\n  vis b12,0\n}else\n{\n  vis b12,1\n}\ntsw b13,vaMinus.val // Enable/Disable input\nif(vaMinus.val==0)\n{\n  vis b13,0\n}else\n{\n  vis b13,1\n}\nvDecimalFound.val=0"
+        }
+    },
+    "Variable (int32) va0": {
+        "Attributes": {
+            "id": 1,
+            "vscope": 1,
+            "val": 20
+        }
+    },
+    "Variable (int32) vPrimaryPage": {
+        "Attributes": {
+            "id": 2,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaPageCaller": {
+        "Attributes": {
+            "id": 3,
+            "vscope": 1,
+            "val": 20
+        }
+    },
+    "Button b0": {
+        "Attributes": {
+            "id": 4,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 345,
+            "y": 282,
+            "w": 110,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 12,
+            "bco": 64512,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 1,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "0",
+            "txt_maxl": 1,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "strlen t0.txt,vaCurLength.val\nif(vaCurLength.val<vaTxtLength.val)\n{\n  t0.txt=t0.txt+\"0\"\n}"
+        }
+    },
+    "Button b1": {
+        "Attributes": {
+            "id": 5,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 185,
+            "y": 27,
+            "w": 110,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 12,
+            "bco": 64512,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 1,
+            "xcen": 1,
+            "ycen": 0,
+            "val": 0,
+            "txt": "1",
+            "txt_maxl": 1,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "strlen t0.txt,vaCurLength.val\nif(vaCurLength.val<vaTxtLength.val)\n{\n  t0.txt=t0.txt+\"1\"\n}"
+        }
+    },
+    "Button b2": {
+        "Attributes": {
+            "id": 6,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 345,
+            "y": 27,
+            "w": 110,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 12,
+            "bco": 64512,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 1,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "2",
+            "txt_maxl": 1,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "strlen t0.txt,vaCurLength.val\nif(vaCurLength.val<vaTxtLength.val)\n{\n  t0.txt=t0.txt+\"2\"\n}"
+        }
+    },
+    "Button b3": {
+        "Attributes": {
+            "id": 7,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 505,
+            "y": 27,
+            "w": 110,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 12,
+            "bco": 64512,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 1,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "3",
+            "txt_maxl": 1,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "strlen t0.txt,vaCurLength.val\nif(vaCurLength.val<vaTxtLength.val)\n{\n  t0.txt=t0.txt+\"3\"\n}"
+        }
+    },
+    "Button b4": {
+        "Attributes": {
+            "id": 8,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 185,
+            "y": 112,
+            "w": 110,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 12,
+            "bco": 64512,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 1,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "4",
+            "txt_maxl": 1,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "strlen t0.txt,vaCurLength.val\nif(vaCurLength.val<vaTxtLength.val)\n{\n  t0.txt=t0.txt+\"4\"\n}"
+        }
+    },
+    "Button b5": {
+        "Attributes": {
+            "id": 9,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 345,
+            "y": 112,
+            "w": 110,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 12,
+            "bco": 64512,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 1,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "5",
+            "txt_maxl": 1,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "strlen t0.txt,vaCurLength.val\nif(vaCurLength.val<vaTxtLength.val)\n{\n  t0.txt=t0.txt+\"5\"\n}"
+        }
+    },
+    "Button b6": {
+        "Attributes": {
+            "id": 10,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 505,
+            "y": 112,
+            "w": 110,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 12,
+            "bco": 64512,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 1,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "6",
+            "txt_maxl": 1,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "strlen t0.txt,vaCurLength.val\nif(vaCurLength.val<vaTxtLength.val)\n{\n  t0.txt=t0.txt+\"6\"\n}"
+        }
+    },
+    "Button b7": {
+        "Attributes": {
+            "id": 11,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 185,
+            "y": 197,
+            "w": 110,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 12,
+            "bco": 64512,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 1,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "7",
+            "txt_maxl": 1,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "strlen t0.txt,vaCurLength.val\nif(vaCurLength.val<vaTxtLength.val)\n{\n  t0.txt=t0.txt+\"7\"\n}"
+        }
+    },
+    "Button b8": {
+        "Attributes": {
+            "id": 12,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 345,
+            "y": 197,
+            "w": 110,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 12,
+            "bco": 64512,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 1,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "8",
+            "txt_maxl": 1,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "strlen t0.txt,vaCurLength.val\nif(vaCurLength.val<vaTxtLength.val)\n{\n  t0.txt=t0.txt+\"8\"\n}"
+        }
+    },
+    "Button b9": {
+        "Attributes": {
+            "id": 13,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 505,
+            "y": 197,
+            "w": 110,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 12,
+            "bco": 64512,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 1,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "9",
+            "txt_maxl": 1,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "strlen t0.txt,vaCurLength.val\nif(vaCurLength.val<vaTxtLength.val)\n{\n  t0.txt=t0.txt+\"9\"\n}"
+        }
+    },
+    "Button b10": {
+        "Attributes": {
+            "id": 14,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 135,
+            "y": 386,
+            "w": 150,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 1,
+            "bco": 48631,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 38978,
+            "pco2": 64512,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Esc",
+            "txt_maxl": 6,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "t0.txt=\"\"\n//page pageNumberPad.vaPageCaller.val\npage vPrimaryPage.val"
+        }
+    },
+    "Button b11": {
+        "Attributes": {
+            "id": 15,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 515,
+            "y": 386,
+            "w": 150,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 1,
+            "bco": 48631,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 64512,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "OK",
+            "txt_maxl": 2,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==1500)// Sync-xFloat test\n{\n  pageSync.vaFloat.txt=t0.txt\n  covx t0.txt,pageSync.vaFloat.txt,0,0\n  pageSync.x0.vvs0=vDecimalPos.val\n  delay=100\n  page pageSync\n}\n///////////////////>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\nvaTxtLength.val=7 // Reset text length\nif(va0.val==1100) // Move Z1 Count (Runtime only, no EEPROM)\n{\n  cov t0.txt,pageMove.n0.val,0\n  pageMove.vaCount_Z1.val=pageMove.n0.val\n  delay=100\n  page pageMove\n}else if(va0.val==1110)// Move: Z-2 Count\n{\n  cov t0.txt,pageMove.n0.val,0\n  pageMove.vaCount_Z2.val=pageMove.n0.val\n  delay=100\n  page pageMove\n}else if(va0.val==1101)// Move: X-1 Count\n{\n  cov t0.txt,pageMove.n0.val,0\n  pageMove.vaCount_X1.val=pageMove.n0.val\n  delay=100\n  page pageMove\n}else if(va0.val==1111)// Move: X-2 Count\n{\n  cov t0.txt,pageMove.n0.val,0\n  pageMove.vaCount_X2.val=pageMove.n0.val\n  delay=100\n  page pageMove\n}else if(va0.val==1102)// Move: M3-1 Count\n{\n  cov t0.txt,pageMove.n0.val,0\n  pageMove.vaCount_M3_1.val=pageMove.n0.val\n  delay=100\n  page pageMove\n}else if(va0.val==1112)// Move:M3-2 Count\n{\n  cov t0.txt,pageMove.n0.val,0\n  pageMove.vaCount_M3_2.val=pageMove.n0.val\n  delay=100\n  page pageMove\n}else if(va0.val==1103)// Move: M4-1 Count\n{\n  cov t0.txt,pageMove.n0.val,0\n  pageMove.vaCount_M4_1.val=pageMove.n0.val\n  delay=100\n  page pageMove\n}else if(va0.val==1113)// Move:M4-2 Count\n{\n  cov t0.txt,pageMove.n0.val,0\n  pageMove.vaCount_M4_2.val=pageMove.n0.val\n  delay=100\n  page pageMove\n}else if(va0.val==1201)// Index1 Count (Runtime only, no EEPROM)\n{\n  cov t0.txt,pageIndex.n0.val,0\n  pageIndex.vaDirection_1.val=3 // Reset direction flag\n  pageIndex.vaCount_1.val=pageIndex.n0.val\n  delay=100\n  page pageIndex\n}else if(va0.val==1202) // Count index2 (Runtime only, no EEPROM)\n{\n  cov t0.txt,pageIndex.n0.val,0\n  pageIndex.vaDirection_2.val=3 // Reset direction flag\n  pageIndex.vaCount_2.val=pageIndex.n0.val\n  delay=100\n  page pageIndex\n}else if(va0.val==1203) // Count index3 (Runtime only, no EEPROM)\n{\n  cov t0.txt,pageIndex.n0.val,0\n  pageIndex.vaDirection_3.val=3 // Reset direction flag\n  pageIndex.vaCount_3.val=pageIndex.n0.val\n  delay=100\n  page pageIndex\n}else if(va0.val==1204) // Count index4 (Runtime only, no EEPROM)\n{\n  cov t0.txt,pageIndex.n0.val,0\n  pageIndex.vaDirection_4.val=3 // Reset direction flag\n  pageIndex.vaCount_4.val=pageIndex.n0.val\n  delay=100\n  page pageIndex\n}else if(va0.val==1205) // Count index5 (Runtime only, no EEPROM)\n{\n  cov t0.txt,pageIndex.n0.val,0\n  pageIndex.vaDirection_5.val=3 // Reset direction flag\n  pageIndex.vaCount_5.val=pageIndex.n0.val\n  delay=100\n  page pageIndex\n}else if(va0.val==2016)// Rose:n\n{\n  ///////////////////////////////////////////////////////////////////////////////////////////////////\n  repo sys1,100\n  vaShift_24.val=sys1&0xFF000000>>24 // d\n  // vaShift_16.val=sys1&0x00FF0000>>16  //n\n  vaShift_8.val=sys1&0x0000FF00>>8    //  AxisId\n  vaShift_0.val=sys1&0x000000FF  // Spindle speed percentage\n  /////////////////////////////////////////\n  cov t0.txt,vaShift_16.val,0\n  if(vaShift_16.val>255)\n  {\n    vaShift_16.val=254\n    pageError.vaValue.txt=\"254\"\n    pageError.t_Error_255.txt=\"Value must be less than 255.\"\n    page pageError\n  }\n  sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaShift_8.val<<8|vaShift_0.val\n  wepo sys0,100\n  delay=3\n  wepo sys0,100\n  print \"T\" // Ascii:84\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRose\n}else if(va0.val==2024)// Rose:d\n{\n  ////////////////////////////////////////////////////////////////////////////////////////////////\n  repo sys1,100\n  vaShift_24.val=sys1&0xFF000000>>24 // d\n  vaShift_16.val=sys1&0x00FF0000>>16  //n\n  vaShift_8.val=sys1&0x0000FF00>>8    //  AxisId\n  vaShift_0.val=sys1&0x000000FF  // Spindle speed percentage\n  /////////////////////////////////////////\n  cov t0.txt,vaShift_24.val,0\n  if(vaShift_24.val>255)\n  {\n    vaShift_24.val=254\n    pageError.vaValue.txt=\"254\"\n    pageError.t_Error_255.txt=\"Value must be less than 255.\"\n    page pageError\n  }\n  sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaShift_8.val<<8|vaShift_0.val\n  wepo sys0,100\n  delay=3\n  wepo sys0,100\n  print \"Y\" // Ascii:89\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRose\n  ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////\n  // Start id equals eeprom address    //\n  ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////\n}else if(va0.val==12)// Move: M4-1 distance\n{\n  wepo t0.txt,12 // EEProm 12-19\n  delay=3\n  wepo t0.txt,12 // EEProm 12-19\n  print \"\u00b5\" // ascii181\n  print t0.txt\n  printh FF\n  delay=100\n  page pageMove\n}else if(va0.val==24)// Main: Synchronize M3 and Spindle %\n{\n  wepo t0.txt,24 // EEProm 24-31\n  delay=3\n  wepo t0.txt,24 // EEProm 24-31\n  pageSplash.vSynchro_Main.txt=t0.txt\n  //  if(vDecimalFound.val==0)\n  //  {\n  //    covx t0.txt,pageSplash.vSynchroVal_M.val,0,0\n  //    wepo pageSplash.vSynchroVal_M.val,24\n  //    delay=3\n  //    wepo pageSplash.vSynchroVal_M.val,24\n  //  }\n  print \"\u00b3\" // ascii179\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==32)// pageProgram: Pattern Count\n{\n  cov t0.txt,sys2,0\n  wepo sys2,32\n  delay=3\n  wepo sys2,32\n  print \"M\" // Ascii:77\n  //print pageProgram.n1.val\n  print t0.txt\n  printh FF\n  delay=100\n  page pageProgram\n}else if(va0.val==36)// Move: M4-2 distance\n{\n  wepo t0.txt,36 // EEProm 36-43\n  delay=3\n  wepo t0.txt,36 // EEProm 36-43\n  print \"\u00b5\" // ascii181\n  print t0.txt\n  printh FF\n  delay=100\n  page pageMove\n}else if(va0.val==44)// pageMulti: Waves_Z\n{\n  cov t0.txt,sys2,0\n  wepo sys2,44\n  delay=3\n  wepo sys2,44\n  print \"<\" // Ascii:60\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==56)// pageMulti: Waves_X\n{\n  cov t0.txt,sys2,0\n  wepo sys2,56\n  delay=3\n  wepo sys2,56\n  print \"<\" // Ascii:60\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==60)// Rose:M4 Axial Amplitude\n{\n  wepo t0.txt,60 //60-67\n  delay=3\n  wepo t0.txt,60 //60-67\n  print \"\u00e3\" // Ascii:227\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRose\n}else if(va0.val==68)// Rose:M4 Axis Radial Amplitude\n{\n  wepo t0.txt,68 //68-75\n  delay=3\n  wepo t0.txt,68 //68-75\n  print \"\u00e4\" // Ascii:228\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRose\n}else if(va0.val==80)// Spindle Full Steps 360\n{\n  cov t0.txt,vaShift_0.val,0\n  wepo vaShift_0.val,80\n  delay=3\n  wepo vaShift_0.val,80\n  // Update Teensy\n  print \"r\" // Ascii 114\n  print t0.txt\n  printh FF\n  delay=100\n  page pageSpindle\n}else if(va0.val==84)// pageMulti: Waves_M3\n{\n  cov t0.txt,sys2,0\n  wepo sys2,84\n  print \"<\" // Ascii:60\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==92)// Setup:M3 Microsteps\n{\n  cov t0.txt,sys2,92\n  wepo sys2,92\n  delay=3\n  wepo sys2,92\n  // Update Teensy/\n  print \"v\" // Ascii 118\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==96)// Setup:M4 Microsteps\n{\n  cov t0.txt,sys2,96\n  wepo sys2,96\n  delay=3\n  wepo sys2,96\n  print \"q\" // Ascii 113\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n  ///////////////\n  //100 See 2016 above\n  ///////////////\n}else if(va0.val==104)// Setup: Cutter Motor Pin, Index:\n{\n  repo sys1,104\n  vaShift_24.val=sys1&0xFF000000>>24 // pageMore: Cutter Motor Pin\n  vaShift_16.val=sys1&0x00FF0000>>16  //  Index: IndexId\n  vaShift_8.val=sys1&0x0000FF00>>8    // Index: AxisId\n  vaShift_0.val=sys1&0x000000FF  // Index: Spindle Speed %\n  cov t0.txt,sys2,0\n  if(vaShift_Pos.val==0) //Index: Spindle Speed %\n  {\n    cov t0.txt,vaShift_0.val,0\n    print \"n\" // Ascii 110\n    prints vaShift_0.val,0\n  }else if(vaShift_Pos.val==8)// Index: AxisId\n  {\n    cov t0.txt,vaShift_8.val,0\n    print \"\u00f6\" // Ascii 246\n    prints vaShift_8.val,0\n  }else if(vaShift_Pos.val==16)//  Index: IndexId\n  {\n    cov t0.txt,vaShift_16.val,0\n    print \"B\" // Ascii 66\n    prints vaShift_16.val,0\n  }else if(vaShift_Pos.val==24)// pageMore: Cutter Motor Pin\n  {\n    cov t0.txt,vaShift_24.val,0\n    print \"\u00aa\" // Ascii 170\n    prints vaShift_24.val,0\n  }\n  sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaShift_8.val<<8|vaShift_0.val\n  /////////////////////////////\n  wepo sys0,104\n  delay=3\n  wepo sys0,104\n  // Update Teensy\n  //  prints t0.txt,0\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==108)// pageMulti: Waves_M4\n{\n  cov t0.txt,sys2,0\n  wepo sys2,108\n  print \"<\" // Ascii:60\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==140)// pageMulti: X target distance\n{\n  wepo t0.txt,140 // EEProm 140-147\n  delay=3\n  wepo t0.txt,140 // EEProm 140-147\n  print \"h\" // ascii 104\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==148)// pageMulti: Waves_Spindle\n{\n  cov t0.txt,sys2,0\n  wepo sys2,148\n  print \"<\" // Ascii:60\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==168)// Move: Z-1 distance  --168\n{\n  wepo t0.txt,168 // EEProm 168-175\n  delay=3\n  wepo t0.txt,168 // EEProm 168-175\n  print \"\u00b5\" // ascii181\n  print t0.txt\n  printh FF\n  delay=100\n  page pageMove\n}else if(va0.val==180)// Index: Synchronize M3 and Spindle %\n{\n  wepo t0.txt,180 // EEProm 180-187\n  delay=3\n  wepo t0.txt,180 // EEProm 180-187\n  pageSplash.vSynchro_Index.txt=t0.txt\n  if(vDecimalFound.val==0)\n  {\n    covx t0.txt,pageSplash.vSynchroVal_I.val,0,0\n    wepo pageSplash.vSynchroVal_I.val,472\n    delay=3\n    wepo pageSplash.vSynchroVal_I.val,472\n  }\n  print \"\u00d0\" // ascii 208\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==196) // Z Microsteps\n{\n  cov t0.txt,sys2,0\n  wepo sys2,196\n  delay=3\n  wepo sys2,196\n  print \"y\" // Ascii 121\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==200) // Spindle Microsteps\n{\n  cov t0.txt,sys2,0\n  wepo sys2,200\n  delay=3\n  wepo sys2,200\n  print \"p\" // Ascii 112\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==204)// Setup: Alt X Full Steps 360\n{\n  cov t0.txt,vaShift_0.val,0\n  wepo vaShift_0.val,204\n  delay=3\n  wepo vaShift_0.val,204\n  // Update Teensy\n  print \"\u00f0\" // Ascii 240\n  print t0.txt\n  printh FF\n  delay=100\n  page pageAlternateX\n}else if(va0.val==216)// Setup: AltX Distance per revolution\n{\n  // Store full gear ratio\n  wepo t0.txt,216\n  delay=3\n  wepo t0.txt,216\n  // Update Teensy\n  print \"O\" // Ascii:79\n  print t0.txt\n  printh FF\n  delay=100\n  page pageAlternateX\n}else if(va0.val==224)// Rose:X Axial Amplitude\n{\n  wepo t0.txt,264 //224-231\n  delay=3\n  wepo t0.txt,264 //224-231\n  print \"\u00e3\" // Ascii:227\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRose\n}else if(va0.val==232)// Rec: Amplitude Radial\n{\n  wepo t0.txt,232// EEProm 232-239\n  delay=3\n  wepo t0.txt,232// EEProm 232-239\n  // Update Teensy\n  print \"\u00d6\" // Ascii 214\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRec\n}else if(va0.val==244)// pageMulti: M3 target distance\n{\n  wepo t0.txt,244 // EEProm 248-251\n  delay=3\n  wepo t0.txt,244 // EEProm 248-251\n  print \"j\" // ascii 106\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==256)// pageMulti: M4 target distance\n{\n  wepo t0.txt,256 // EEProm 256-263\n  delay=3\n  wepo t0.txt,256 // EEProm 256-263\n  print \"\u00c7\" // ascii 199\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n  //////////////////////////\n}else if(va0.val==548)// Setup: M3 Gear Ratio (Spherical apparatus)\n{\n  // Store full gear ratio\n  wepo t0.txt,548// EEProm 548-567\n  delay=3\n  wepo t0.txt,548// EEProm 548-567\n  vaTemp.val=3\n  // Update Teensy\n  print \"x\" // Ascii 120\n  print t0.txt\n  printh FF\n  delay=100\n  page pageMotor_3\n  /////////////////////////////////////\n}else if(va0.val==268)// Setup: Spindle Gear Ratio\n{\n  //pageSpindle.t4.txt=t0.txt\n  // Store full gear ratio\n  wepo t0.txt,268// EEProm 268-275\n  delay=3\n  //wepo t0.txt,268// EEProm 268-275\n  // Update Teensy\n  print \"s\" // Ascii 115\n  //prints t0.txt,0\n  print t0.txt\n  printh FF\n  delay=100\n  page pageSpindle\n}else if(va0.val==276)// Rose:Z Axis Amplitude\n{\n  wepo t0.txt,276 //276-283\n  delay=3\n  wepo t0.txt,276 //276-283\n  print \"\u00e4\" // Ascii:228\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRose\n}else if(va0.val==284)// Rose:X Axis Radial Amplitude\n{\n  wepo t0.txt,284 //284-291\n  delay=3\n  wepo t0.txt,284 //284-291\n  print \"\u00e4\" // Ascii:228\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRose\n}else if(va0.val==292)// Rose:Spindle Amplitude\n{\n  wepo t0.txt,292 //292-299\n  delay=3\n  wepo t0.txt,292 //292-299\n  print \"\u00e3\" // Ascii:227\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRose\n}else if(va0.val==300)// Greek Key File: Axis Segment Length\n{\n  wepo t0.txt,300//300-307\n  delay=3\n  wepo t0.txt,300//300-307\n  print \"U\" // Ascii: 85\n  print t0.txt\n  printh FF\n  delay=100\n  page pageProgram\n}else if(va0.val==308)// Rec:Degrees Radial\n{\n  wepo t0.txt,308// EEProm 308-315\n  delay=3\n  wepo t0.txt,308// EEProm 308-315\n  // Update Teensy\n  print \"\u00d5\" // Ascii 213\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRec\n}else if(va0.val==316)// Move: X-2 distance\n{\n  wepo t0.txt,316 // EEProm 316-323\n  delay=3\n  wepo t0.txt,316 // EEProm 316-323\n  print \"\u00b5\" //Ascii 181\n  print t0.txt\n  printh FF\n  delay=100\n  page pageMove\n}else if(va0.val==324)// Rec: Distance Axial\n{\n  wepo t0.txt,324// EEProm 324-327\n  delay=3\n  wepo t0.txt,324// EEProm 324-327\n  // Update Teensy\n  print \"\u00cd\" // Ascii 205\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRec\n}else if(va0.val==332)// Move: B-1 distance\n{\n  wepo t0.txt,332 // EEProm  332-339\n  delay=3\n  wepo t0.txt,332 // EEProm  332-339\n  print \"\u00b5\" //Ascii 181\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==340)// Move: X-1 distance\n{\n  wepo t0.txt,340 // EEProm 340-347\n  delay=3\n  wepo t0.txt,340 // EEProm 340-347\n  print \"\u00b5\" //Ascii 181\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==352)// Index1 size (Shared with Sync)\n{\n  wepo t0.txt,352 // EEProm 352-359\n  delay=3\n  wepo t0.txt,352 // EEProm 352-359\n  print \"\u00bf\" // Ascii 191\n  print t0.txt\n  printh FF\n  delay=100\n  page pageIndex\n}else if(va0.val==360) //Index 2 size\n{\n  wepo t0.txt,360 // EEProm 360++\n  delay=3\n  wepo t0.txt,360 // EEProm 360++\n  print \"\u00bf\" // Ascii 191\n  print t0.txt\n  printh FF\n  delay=100\n  page pageIndex\n}else if(va0.val==368)// Setup: Limits M4  Min and Max\n{\n  repo sys1,368\n  vaShift_24.val=sys1&0xFF000000>>24 // pageIndex M4 speed %\n  vaShift_16.val=sys1&0x00FF0000>>16  //  pageIndex M3 speed %\n  vaShift_8.val=sys1&0x0000FF00>>8    // pageLimits: M4 Max\n  vaShift_0.val=sys1&0x000000FF  //// pageLimits: M4 Min\n  cov t0.txt,sys2,0\n  /////////////////////////////////////////////////////////////////\n  if(pageSplash.vMotorCount.val<5)\n  {\n    vaMinVal.val=18\n    pageError.t_Error_255.txt=\"Value must be 18, 19, or between 25 and 39.\"\n  }else\n  {\n    vaMinVal.val=24\n    pageError.t_Error_255.txt=\"Value must be between 24 and 39.\"\n  }\n  if(sys2<vaMinVal.val||sys2>39)\n  {\n    sys2=39\n    pageError.vaValue.txt=\"39\"\n    page pageError\n  }\n  //////////////////////////////////////////////////\n  if(vaShift_Pos.val==0)\n  {\n    cov t0.txt,vaShift_0.val,0\n  }else if(vaShift_Pos.val==8)\n  {\n    cov t0.txt,vaShift_8.val,0\n  }\n  //                                                                     M4 Max                 M4 Min\n  sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaShift_8.val<<8|vaShift_0.val\n  /////////////////////////////\n  wepo sys0,368\n  delay=3\n  wepo sys0,368\n  /////////////////\n  if(vaShift_Pos.val==0)\n  {\n    print \"\u00af\" // Ascii 175\n  }else if(vaShift_Pos.val==8) //  M4 Max\n  {\n    print \"\u00ae\" // Ascii 174\n  }\n  // Update Teensy\n  print t0.txt\n  printh FF\n  delay=100\n  page pageLimits\n  // }else\n  // {\n  // Error msg\n  //   t_Error_255.txt=\"Value must be between 25 and 39.\"\n  //   vis t_Error_25_39,1\n  //  }\n}else if(va0.val==372)// Greek Pattern: Patterns Per 360\n{\n  cov t0.txt,sys2,0\n  wepo sys2,372 // EEProm 372-379\n  delay=3\n  wepo sys2,372 // EEProm 372-379\n  print \"\u00fc\" // Ascii 252\n  print t0.txt\n  printh FF\n  delay=100\n  page pageGrk\n}else if(va0.val==380)// Setup:M4 Gear Ratio (Spherical apparatus)\n{\n  //pageMotor_4.t15.txt=t0.txt\n  // Store full gear ratio\n  wepo t0.txt,380// EEProm 380-387\n  delay=3\n  wepo t0.txt,380// EEProm 380-387\n  vaTemp.val=3\n  // Update Teensy\n  print \"\u00a9\" // Ascii 169\n  print t0.txt\n  printh FF\n  delay=100\n  page pageMotor_4\n}else if(va0.val==388)// pageMulti: Spindle target degrees\n{\n  wepo t0.txt,388 // EEProm 92-99\n  delay=3\n  wepo t0.txt,388 // EEProm 92-99\n  print \"~\" // ascii 126\n  print t0.txt\n  printh FF\n  delay=150\n  page vPrimaryPage.val\n}else if(va0.val==396)// Move: Z-2 distance\n{\n  wepo t0.txt,396 // EEProm 396-403\n  delay=3\n  wepo t0.txt,396 // EEProm 396-403\n  print \"\u00b5\" //Ascii 181\n  print t0.txt\n  printh FF\n  delay=150\n  page pageMove\n}else if(va0.val==404)// Setup: M4 Full Steps 360\n{\n  //pageMotor_4.t13.txt=t0.txt\n  cov t0.txt,vaShift_0.val,0\n  wepo vaShift_0.val,404 // EEProm 404-407\n  delay=3\n  wepo vaShift_0.val,404 // EEProm 404-407\n  // Update Teensy\n  print \"\u00a7\" // Ascii 167\n  print t0.txt\n  printh FF\n  delay=100\n  page pageMotor_4\n}else if(va0.val==408)// Setup: M3 Distance per revolution\n{\n  //pageMotor_3.t37.txt=t0.txt\n  // Store full gear ratio\n  wepo t0.txt,408// EEProm 408-415\n  delay=3\n  wepo t0.txt,408// EEProm 408-415\n  // Update Teensy\n  print \"t\" // Ascii 116\n  print t0.txt\n  printh FF\n  delay=100\n  page pageMotor_3\n}else if(va0.val==424)// Setup: Limits Z and X Min and Max\n{\n  repo sys1,424\n  vaShift_24.val=sys1&0xFF000000>>24 // 1\n  vaShift_16.val=sys1&0x00FF0000>>16  //  2\n  vaShift_8.val=sys1&0x0000FF00>>8    // 3\n  vaShift_0.val=sys1&0x000000FF  //4\n  cov t0.txt,sys2,0\n  /////////////////////////////////////////////////////////////////\n  //if(pageSplash.vMotorCount.val<5)\n  //{\n  //  vaMinVal.val=18\n  //  pageError.t_Error_255.txt=\"Value must be 18, 19, or between 25 and 39.\"\n  //}else\n  //{\n  //  vaMinVal.val=24\n  //  pageError.t_Error_255.txt=\"Value must be between 24 and 39.\"\n  //}\n  //if(sys2<vaMinVal.val||sys2>39)\n  //{\n  //  sys2=39\n  //  pageError.vaValue.txt=\"39\"\n  //  page pageError\n  //}\n  //////////////////////////////////////////////////\n  if(vaShift_Pos.val==0)\n  {\n    cov t0.txt,vaShift_0.val,0\n  }else if(vaShift_Pos.val==8)\n  {\n    cov t0.txt,vaShift_8.val,0\n  }else if(vaShift_Pos.val==16)\n  {\n    cov t0.txt,vaShift_16.val,0\n  }else if(vaShift_Pos.val==24)\n  {\n    cov t0.txt,vaShift_24.val,0\n  }\n  //               xMax                       x Min                  z Max                 z Min\n  sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaShift_8.val<<8|vaShift_0.val\n  wepo sys0,424\n  delay=3\n  wepo sys0,424\n  /////////////////////////////\n  delay=20\n  if(vaShift_Pos.val==0)\n  {\n    print \"\u00dc\" // Ascii 220\n  }else if(vaShift_Pos.val==8)\n  {\n    print \"\u00dd\" // Ascii 221\n  }else if(vaShift_Pos.val==16)\n  {\n    print \"\u00de\" // Ascii 222\n  }else if(vaShift_Pos.val==24)\n  {\n    print \"\u00df\" // Ascii 223\n  }\n  // Update Teensy\n  // cov t0.txt,sys2,0\n  //print sys2\n  // print t0.txt\n  prints t0.txt,0\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n  //  }else\n  //{\n  // Error msg\n  //  t_Error_255.txt=\"Value must be between 25 and 39.\"\n  //  vis t_Error_25_39,1\n  // }\n}else if(va0.val==432)// Recip page: Sine Segments\n{\n  cov t0.txt,sys2,0\n  wepo sys2,432// EEProm 432-435\n  delay=3\n  // Update Teensy\n  print \"\u00f9\" // Ascii 249\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRec\n}else if(va0.val==444)// Move: Z Total (Not Implemented)\n{\n  //  pageMove.t6.txt=t0.txt\n  wepo t0.txt,444// EEProm375\n  delay=3\n  wepo t0.txt,444// EEProm375\n}else if(va0.val==464)// Setup:Z Full Steps 360\n{\n  cov t0.txt,vaShift_0.val,0\n  wepo vaShift_0.val,464 // EEProm 468\n  delay=3\n  // Update Teensy\n  print \"z\" // Ascii 122\n  print t0.txt\n  printh FF\n  delay=100\n  // page pageZ\n  page vPrimaryPage.val\n}else if(va0.val==468)// Rose: d\n{\n  delay=5\n  wepo t0.txt,468  //468-475\n  delay=5\n  print \"Y\" //89\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRose\n}else if(va0.val==484)// Setup: X Full Steps 360\n{\n  cov t0.txt,vaShift_0.val,0\n  wepo vaShift_0.val,484 // EEProm 484-487\n  delay=3\n  wepo vaShift_0.val,484 // EEProm 484-487\n  // Update Teensy\n  print \"\u00bc\" // Ascii 188\n  print t0.txt\n  printh FF\n  delay=100\n  page pageX\n}else if(va0.val==488)// Setup:X Distance per revolution\n{\n  //pageX.t10.txt=t0.txt\n  // Store full gear ratio\n  wepo t0.txt,488// EEProm 512\n  delay=3\n  wepo t0.txt,488// EEProm 512\n  // Update Teensy\n  print \"\u00bd\" // Ascii 189\n  print t0.txt\n  printh FF\n  delay=100\n  page pageX\n}else if(va0.val==496)// pageGrk: Count\n{\n  cov t0.txt,sys2,0\n  wepo sys2,496\n  delay=3\n  wepo sys2,496\n  print \".\" // Ascii:46\n  print sys2\n  printh FF\n  delay=100\n  page pageGrk\n}else if(va0.val==500)// Move: B-2 distance\n{\n  wepo t0.txt,500 // EEProm  500-507\n  delay=3\n  wepo t0.txt,500 // EEProm  500-507\n  print \"\u00b5\" //Ascii 181\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==508)// Recip page: Phase Start\n{\n  cov t0.txt,sys2,0\n  wepo sys2,508// EEProm 508-511\n  delay=3\n  // Update Teensy\n  print \"\u00fd\" // Ascii 253\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRec\n}else if(va0.val==512)// Setup: Z Distance per revolution\n{\n  //pageZ.t37.txt=t0.txt\n  // Store full gear ratio\n  wepo t0.txt,512// EEProm 512\n  delay=3\n  wepo t0.txt,512// EEProm 512\n  // Update Teensy\n  print \"{\" // Ascii 123\n  print t0.txt\n  printh FF\n  delay=100\n  page pageZ\n}else if(va0.val==520)// Rose:B Axis Radial Amplitude\n{\n  wepo t0.txt,520 //520-527\n  delay=3\n  wepo t0.txt,520 //520-527\n  print \"\u00e4\" // Ascii:228\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRose\n}else if(va0.val==528)// Rose:B Axial Amplitude\n{\n  wepo t0.txt,528 //528-535\n  delay=3\n  wepo t0.txt,528 //528-535\n  print \"\u00e3\" // Ascii:227\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRose\n}else if(va0.val==544)// Setup: M3 Full Steps 360\n{\n  cov t0.txt,vaShift_0.val,0\n  wepo vaShift_0.val,544 // EEProm 544-547\n  delay=3\n  wepo vaShift_0.val,544 // EEProm 544-547\n  // Update Teensy\n  print \"w\" // Ascii 119\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==548)// Setup: M3 Gear Ratio (Spherical apparatus)\n{\n  // Store full gear ratio\n  wepo t0.txt,548// EEProm 548-567\n  delay=3\n  wepo t0.txt,548// EEProm 548-567\n  vaTemp.val=3\n  // Update Teensy\n  print \"x\" // Ascii 120\n  print t0.txt\n  printh FF\n  delay=100\n  page pageMotor_3\n}else if(va0.val==556)// Rec:Waves Radial\n{\n  cov t0.txt,sys2,0\n  wepo sys2,556// EEProm 556-559\n  delay=3\n  wepo sys2,556// EEProm 556-559\n  // Update Teensy\n  print \"\u00d4\" // Ascii 212\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRec\n}else if(va0.val==564) // X microsteps\n{\n  cov t0.txt,sys2,0\n  wepo sys2,564\n  delay=3\n  wepo sys2,564\n  print \"\u00bb\" // Ascii 187\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==568) // Alt X microsteps\n{\n  cov t0.txt,sys2,0\n  wepo sys2,568\n  delay=3\n  wepo sys2,568\n  print \"\u00ef\" // Ascii 239\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==576)// Setup: Limit: M3 Max/Min/Estop/StopSpindle\n{\n  repo sys1,576\n  vaShift_24.val=sys1&0xFF000000>>24 // Stop Spindle\n  vaShift_16.val=sys1&0x00FF0000>>16  //  EStop\n  vaShift_8.val=sys1&0x0000FF00>>8    // M3 Max\n  vaShift_0.val=sys1&0x000000FF  // M3 Min\n  if(vaShift_Pos.val==0)\n  {\n    cov t0.txt,vaShift_0.val,0\n  }else if(vaShift_Pos.val==8)\n  {\n    cov t0.txt,vaShift_8.val,0\n  }else if(vaShift_Pos.val==16)\n  {\n    cov t0.txt,vaShift_16.val,0\n  }else if(vaShift_Pos.val==24)\n  {\n    cov t0.txt,vaShift_24.val,0\n  }\n  cov t0.txt,sys2,0\n  /////////////////////////////////////////////////////////////////\n  if(pageSplash.vMotorCount.val<5)\n  {\n    vaMinVal.val=18\n    pageError.t_Error_255.txt=\"Value must be 18, 19, or between 25 and 39.\"\n  }else\n  {\n    vaMinVal.val=24\n    pageError.t_Error_255.txt=\"Value must be between 24 and 39.\"\n  }\n  if(sys2<vaMinVal.val||sys2>39)\n  {\n    sys2=39\n    pageError.vaValue.txt=\"39\"\n    page pageError\n  }\n  //////////////////////////////////////////////////\n  //     StopSpindle                       EStop                          Max                     Min\n  sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaShift_8.val<<8|vaShift_0.val\n  /////////////////////////////\n  wepo sys0,576\n  delay=3\n  wepo sys0,576\n  /////////////////\n  delay=25\n  if(vaShift_Pos.val==0)\n  {\n    print \"\u00e0\" // Ascii 224\n  }else if(vaShift_Pos.val==8)\n  {\n    print \"\u00e1\" // Ascii 225\n  }else if(vaShift_Pos.val==16)\n  {\n    print \"G\" // Ascii 71\n  }else if(vaShift_Pos.val==24)\n  {\n    // See Limits page\n  }\n  // Update Teensy\n  print t0.txt\n  printh FF\n  delay=100\n  page pageLimits\n  //  }else\n  // {\n  // Error msg\n  // t_Error_255.txt=\"Value must be between 25 and 39.\"\n  //  vis t_Error_25_39,1\n  //  }\n}else if(va0.val==580) //Index: 3 size\n{\n  wepo t0.txt,580 // EEProm 580-589\n  delay=3\n  wepo t0.txt,580 // EEProm 580-589\n  print \"\u00bf\" // Ascii 191\n  print t0.txt\n  printh FF\n  delay=100\n  page pageIndex\n}else if(va0.val==600)// Rose:Spindle revolutions\n{\n  delay=3\n  wepo t0.txt,600  //600-607\n  delay=3\n  print \"a\" //97\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRose\n}else if(va0.val==608)// Rec: Retro Distance\n{\n  wepo t0.txt,608// EEProm 604-611\n  delay=3\n  wepo t0.txt,608// EEProm 604-611\n  // Update Teensy\n  print \"\u00ca\" // Ascii 202\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRec\n}else if(va0.val==612)// Sync: Revolutions\n{\n  wepo t0.txt,612// EEProm 612-619\n  delay=3\n  wepo t0.txt,612// EEProm 612-619\n  // pageSync.vaRevs_t.txt=t0.txt\n  // Update Teensy\n  print \"\u00c0\" // Ascii 192\n  print t0.txt\n  printh FF\n  delay=100\n  page pageSync\n}else if(va0.val==620)// Greek Key Z: LegLength\n{\n  wepo t0.txt,620 // EEProm 620-627\n  delay=3\n  wepo t0.txt,620 // EEProm 620-627\n  // Update Teensy\n  print \"\u00fb\" // Ascii 251\n  print t0.txt\n  printh FF\n  delay=100\n  page pageGrk\n}else if(va0.val==628)// Distance_SyncZ\n{\n  wepo t0.txt,628// EEProm 628-635\n  delay=3\n  wepo t0.txt,628// EEProm 628-635\n  // Update Teensy\n  print \"\u00c1\" // Ascii 193\n  print t0.txt\n  printh FF\n  delay=100\n  page pageSync\n}else if(va0.val==636)// pageProgram: Patterns Per 360\n{\n  wepo t0.txt,636// EEProm 636-643\n  delay=3\n  wepo t0.txt,636// EEProm 636-643\n  print \"\u00e6\" // Ascii:230\n  print t0.txt\n  printh FF\n  delay=100\n  page pageProgram\n}else if(va0.val==644)// Rose: n\n{\n  wepo t0.txt,644  //644-651\n  delay=3\n  wepo t0.txt,644  //644-651\n  print \"T\" //84\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRose\n}else if(va0.val==648)// pageMulti: Spindle Accel\n{\n  cov t0.txt,vaShift_0.val,0\n  wepo vaShift_0.val,648 // EEProm 648-651\n  delay=3\n  wepo vaShift_0.val,648 // EEProm 648-651\n  print \";\" // Ascii:59\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==652)// pageMulti: Z target distance\n{\n  wepo t0.txt,652 // EEProm 652-663\n  delay=3\n  wepo t0.txt,652 // EEProm 652-663\n  print \"g\" // ascii 103\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==664)// M4 Radius (All pages)\n{\n  wepo t0.txt,664 // EEProm 688++\n  delay=3\n  wepo t0.txt,664 // EEProm 688++\n  print \"\u00b0\" //Ascii 176\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==672) //Index: 4 size\n{\n  wepo t0.txt,672 // EEProm 672-679\n  delay=3\n  wepo t0.txt,672 // EEProm 672-679\n  print \"\u00bf\" // Ascii 191\n  print t0.txt\n  printh FF\n  delay=100\n  page pageIndex\n}else if(va0.val==680) //Index: 5 size\n{\n  wepo t0.txt,680 // EEProm 680-687\n  delay=3\n  wepo t0.txt,680 // EEProm 680-687\n  print \"\u00bf\" // Ascii 191\n  print t0.txt\n  printh FF\n  delay=100\n  page pageIndex\n}else if(va0.val==688)// M3 Radius (All pages)\n{\n  wepo t0.txt,688 // EEProm 688++\n  delay=3\n  wepo t0.txt,688 // EEProm 688++\n  print \"\u00fe\" //Ascii 254\n  print t0.txt\n  printh FF\n  delay=100\n  page vPrimaryPage.val\n}else if(va0.val==704)// Rec: Spindle Change\n{\n  wepo t0.txt,704// EEProm 704-711\n  delay=3\n  wepo t0.txt,704// EEProm 704-711\n  // Update Teensy\n  print \"?\" // Ascii 63\n  print t0.txt\n  printh FF\n  delay=200\n  page pageRec\n}else if(va0.val==732)// Setup: M4 Distance per revolution\n{\n  //pageMotor_4.t37.txt=t0.txt\n  // Store full gear ratio\n  wepo t0.txt,732\n  delay=3\n  wepo t0.txt,732\n  // Update Teensy\n  print \"\u00a8\" // Ascii:168\n  prints t0.txt,0\n  printh FF\n  delay=100\n  page pageMotor_4\n}else if(va0.val==740)// Rec: Axial Waves\n{\n  cov t0.txt,sys2,0\n  wepo sys2,740// EEProm 740-743\n  delay=3\n  wepo sys2,740// EEProm 740-743\n  // Update Teensy\n  print \"\u00cb\" // Ascii 203\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRec\n}else if(va0.val==744)// Rec:Distance\n{\n  wepo t0.txt,744// EEProm 744-751\n  delay=3\n  wepo t0.txt,744// EEProm 744-751\n  //  pageRec.vaDistance_t.txt=t0.txt\n  // Update Teensy\n  print \"\u00cc\" // Ascii 204\n  print t0.txt\n  printh FF\n  delay=100\n  page pageRec\n  ////////////////////////////////////////////////////////////////////////////////////////////\n  ////////////////////////////////////////////////////////////////////////////////////////////\n  ///////////////////////////////////////////////////////////////////////////////////////////\n  //////////////////////////////////////\n  // MaxSpd and Accel\n  //////////////////////////////////////\n}else if(va0.val>767)// Config and Return pages\n{\n  cov t0.txt,sys2,0\n  if(va0.val==768)// pageMulti: Z axis Accel\n  {\n    //cov t0.txt,vaShift_0.val,0\n    wepo sys2,768 // EEProm 768-771\n    delay=3\n    wepo sys2,768 // EEProm 768-771\n    print \"\u00ba\" // Ascii 186\n    print t0.txt\n    printh FF\n    delay=100\n    page vPrimaryPage.val\n  }else if(va0.val==772)// Return ZAxis Accel\n  {\n    // cov t0.txt,sys2,0\n    wepo sys2,772\n    delay=3\n    wepo sys2,772\n    print \"\u00eb\" // Ascii:235\n    vaTemp.val=1 // Z Axis\n    prints vaTemp.val,1\n    //  print t0.txt\n    //  printh FF\n    //  delay=100\n    //  page pageReturns\n  }else if(va0.val==776)// Return M3 Axis MaxSpd\n  {\n    //  cov t0.txt,sys2,0\n    wepo sys2,776\n    delay=3\n    wepo sys2,776\n    print \"\u00ea\" // Ascii:234\n    vaTemp.val=3 // M3 Axis\n    prints vaTemp.val,1\n    //  print t0.txt\n    //  printh FF\n    //  delay=100\n    //  page pageReturns\n  }else if(va0.val==780)// Return M3 Axis Accel\n  {\n    //  cov t0.txt,sys2,0\n    wepo sys2,780\n    delay=3\n    wepo sys2,780\n    print \"\u00eb\" // Ascii:235\n    vaTemp.val=3 // M3 Axis\n    prints vaTemp.val,1\n    //  print t0.txt\n    //  printh FF\n    //  delay=100\n    //  page pageReturns\n  }else if(va0.val==784)// Return X Axis MaxSpd\n  {\n    //  cov t0.txt,sys2,0\n    wepo sys2,784\n    delay=3\n    wepo sys2,784\n    print \"\u00ea\" // Ascii:234\n    vaTemp.val=2 // X Axis\n    prints vaTemp.val,1\n    //  print t0.txt\n    //  printh FF\n    //  delay=100\n    //  page pageReturns\n  }else if(va0.val==788)// Return X Axis Accel\n  {\n    //  cov t0.txt,sys2,0\n    wepo sys2,788\n    delay=3\n    wepo sys2,788\n    print \"\u00eb\" // Ascii:235\n    vaTemp.val=2 // X Axis\n    prints vaTemp.val,1\n    //  print t0.txt\n    //  printh FF\n    //  delay=100\n    //  page pageReturns\n  }else if(va0.val==792)// Index:M4 Axis MaxSpd\n  {\n    wepo sys2,792\n    delay=3\n    wepo sys2,792\n    print \"\u00b9\" // Ascii:185\n  }else if(va0.val==796)//  M3 Axis MaxSpd Rec\n  {\n    wepo sys2,796// EEProm 796-799\n    delay=3\n    wepo sys2,796// EEProm 796-799\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==800)// Shared:M3 Axis Accel\n  {\n    wepo sys2,800// EEProm 800-803\n    delay=3\n    wepo sys2,800// EEProm 800-803\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==804)// Index:M3 Axis MaxSpd\n  {\n    wepo sys2,804\n    delay=3\n    wepo sys2,804\n    print \"\u00b9\" // Ascii:185\n    /////////////////////////////////////////////////////////////////////////////////////////////////////\n    //llllllllllllllllllllllloooooooooooooooooooooooooooooooooo\n  }else if(va0.val==808)//760)// Return Spindle MaxSpd\n  {\n    //cov t0.txt,sys2,0\n    wepo sys2,808//760\n    delay=3\n    wepo sys2,808//760\n    print \"\u00e8\" // Ascii:232\n    //  print t0.txt\n    //  printh FF\n    //  delay=100\n    //  page pageReturns\n  }else if(va0.val==812)//764)// Return Spindle Accel\n  {\n    // cov t0.txt,sys2,0\n    wepo sys2,812//764\n    delay=3\n    wepo sys2,812//764\n    print \"\u00e9\" // Ascii:233\n    //  print t0.txt\n    //  printh FF\n    //  delay=100\n    //  page pageReturns\n  }else if(va0.val==816)//768)// Return Z Axis MaxSpd\n  {\n    //cov t0.txt,sys2,0\n    wepo sys2,816//768\n    delay=3\n    wepo sys2,816\n    print \"\u00ea\" // Ascii:234\n    vaTemp.val=1 // Z Axis\n    prints vaTemp.val,1\n    //  print t0.txt\n    //  printh FF\n    //  delay=100\n    //  page pageReturns\n    /////////////////////////////////////oooooooooooooooooooooooooooooo\n  }else if(va0.val==820)// Rose B Axis Accel\n  {\n    wepo sys2,820// EEProm 820-823\n    delay=3\n    wepo sys2,820// EEProm 820-823\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==824)// Rose B MaxSpd\n  {\n    wepo sys2,824// EEProm 824-827\n    delay=3\n    wepo sys2,824// EEProm 824-827\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==828)// Rose:Spindle MaxSpd\n  {\n    wepo sys2,828\n    delay=3\n    wepo sys2,828\n    print \":\" // Ascii 58\n  }else if(va0.val==832)// Rose:Spindle Accel\n  {\n    wepo sys2,832\n    delay=3\n    wepo sys2,832\n    print \";\" // Ascii:59\n  }else if(va0.val==836)// Multi: M4 axis MaxSpd\n  {\n    wepo sys2,836 // EEProm 836-839\n    delay=3\n    wepo sys2,836 // EEProm 836-839\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==840)// pageMove:  M4 Axis MaxSpd\n  {\n    wepo sys2,840// EEProm 840-843\n    delay=3\n    wepo sys2,840// EEProm 840-843\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==844)// Rose: M4 Axis Accel\n  {\n    wepo sys2,844\n    delay=3\n    wepo sys2,844\n    print \"\u00ba\" // Ascii:186\n  }else if(va0.val==848)// Multi: X axis MaxSpd\n  {\n    wepo sys2,848 // EEProm 848-851\n    delay=3\n    wepo sys2,848 // EEProm 848-851\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==852)// Multi: Z axis MaxSpd\n  {\n    wepo sys2,852 // EEProm 852-855\n    delay=3\n    wepo sys2,852 // EEProm 852-855\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==856)// pageReturns:M4 Axis MaxSpd\n  {\n    wepo sys2,856\n    delay=3\n    wepo sys2,856\n    print \"\u00ea\" // Ascii 234\n    vaTemp.val=4 // M4 Axis\n    prints vaTemp.val,1\n  }else if(va0.val==860)// pageReturns: M4 Axis Accel\n  {\n    wepo sys2,860\n    delay=3\n    wepo sys2,860\n    print \"\u00eb\" // Ascii:235\n    vaTemp.val=4 // M4 Axis\n    prints vaTemp.val,1\n  }else if(va0.val==864)// Multi: M3 axis MaxSpd\n  {\n    wepo sys2,864 // EEProm 864-867\n    delay=3\n    wepo sys2,864 // EEProm 864-867\n    print \"\u00b9\" // Ascii 185\n    print t0.txt\n    printh FF\n    delay=100\n    page vPrimaryPage.val\n  }else if(va0.val==868)// Rose: X Axis Accel\n  {\n    wepo sys2,868// EEProm 868-871\n    delay=3\n    wepo sys2,868// EEProm 868-871\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==872) // Main Spindle MaxSpd\n  {\n    wepo sys2,872\n    delay=3\n    wepo sys2,872\n    print \":\" // Ascii 58\n  }else if(va0.val==876)// Rose X MaxSpd\n  {\n    wepo sys2,876// EEProm 876-879\n    delay=3\n    wepo sys2,876// EEProm 876-879\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==880)// Rose Z MaxSpd\n  {\n    wepo sys2,880// EEProm 880-883\n    delay=3\n    wepo sys2,880// EEProm 880-883\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==884)// Move:M4 Axis Accel\n  {\n    wepo sys2,884// EEProm 884-887\n    delay=3\n    wepo sys2,884// EEProm 884-887\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==888)// Move B MaxSpd\n  {\n    wepo sys2,888// EEProm 888-891\n    delay=3\n    wepo sys2,888// EEProm 888-891\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==892)// Move B Accel\n  {\n    wepo sys2,892// EEProm 1012-1015\n    delay=3\n    wepo sys2,892// EEProm 1012-1015\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==896)// Spindle MaxSpd Rec\n  {\n    wepo sys2,896// EEProm 896-899\n    delay=3\n    wepo sys2,896// EEProm 896-899\n    print \":\" // Ascii 58\n  }else if(va0.val==900)// Rose:M4 Axis MaxSpd\n  {\n    wepo sys2,900\n    delay=3\n    wepo sys2,900\n    print \"\u00b9\" // Ascii:185\n  }else if(va0.val==904)// Spindle MaxSpd In1\n  {\n    wepo sys2,904// EEProm 904-907\n    delay=3\n    wepo sys2,904// EEProm 904-907\n    print \":\" // Ascii 58\n  }else if(va0.val==908)// pageMulti: X axis Accel\n  {\n    wepo sys2,908 // EEProm 908-911\n    delay=3\n    wepo sys2,908 // EEProm 908-911\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==912)// Spindle Accel\n  {\n    wepo sys2,912\n    delay=3\n    wepo sys2,912\n    print \";\" // Ascii 59\n  }else if(va0.val==916)// Main M4 MaxSpd\n  {\n    wepo sys2,916\n    delay=3\n    wepo sys2,916\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==920)// Main M4 Accel\n  {\n    wepo sys2,920\n    delay=3\n    wepo sys2,920\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==924)// pageMulti: M4 axis Accel\n  {\n    wepo sys2,924 // EEProm 924-927\n    delay=3\n    wepo sys2,924 // EEProm 924-927\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==928)// Multi: Spindle MaxSpd\n  {\n    wepo sys2,928 // EEProm 928-931\n    delay=3\n    wepo sys2,928 // EEProm 928-931\n    print \":\" // Ascii 58\n  }else if(va0.val==932)// pageMulti: M3 axis Accel\n  {\n    wepo sys2,932 // EEProm 932-935\n    delay=3\n    wepo sys2,932 // EEProm 932-935\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==936)// Rec: Spindle Accel\n  {\n    wepo sys2,936 // EEProm 936-939\n    delay=3\n    wepo sys2,936 // EEProm 936-939\n    print \";\" // Ascii 59\n  }else if(va0.val==940)// pageMulti: Spindle Accel\n  {\n    wepo sys2,940 // EEProm 940-943\n    delay=3\n    wepo sys2,940 // EEProm 940-943\n    print \";\" // Ascii:59\n  }else if(va0.val==944)// Spindle Accel Index\n  {\n    wepo sys2,944 // EEProm 944-947\n    delay=3\n    wepo sys2,944 // EEProm 944-947\n    print \";\" // Ascii 59\n  }else if(va0.val==948)// Geo: Z Axis Accel\n  {\n    wepo sys2,948// EEProm 948-951\n    delay=3\n    wepo sys2,948// EEProm 948-951\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==952)// Z Axis MaxSpd SpZ\n  {\n    wepo sys2,952// EEProm 952-955\n    delay=3\n    wepo sys2,952// EEProm 952-955\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==956)// pageIndex: M3 Axis Accel\n  {\n    wepo sys2,956\n    delay=3\n    wepo sys2,956\n    print \"\u00ba\" // Ascii:186\n  }else if(va0.val==960)// X Axis MaxSpd Rec1 RadialX and AxialX\n  {\n    wepo sys2,960// EEProm 960-963\n    delay=3\n    wepo sys2,960// EEProm 960-963\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==964)// Z Axis MaxSpd Reci RadialZ and AxialZ\n  {\n    wepo sys2,964// EEProm 964-967\n    delay=3\n    wepo sys2,964// EEProm 964-967\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==968)// Z Axis MaxSpd MovZ\n  {\n    wepo sys2,968// EEProm 968-971\n    delay=3\n    wepo sys2,968// EEProm 968-971\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==972)// Main:Z Axis Accel\n  {\n    wepo sys2,972// EEProm 972-975\n    delay=3\n    wepo sys2,972// EEProm 972-975\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==976)// Z Axis Accel Sync\n  {\n    wepo sys2,976// EEProm 976-979\n    delay=3\n    wepo sys2,976// EEProm 976-979\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==980)// Rec:X Axis Accel\n  {\n    wepo sys2,980// EEProm 980-983\n    delay=3\n    wepo sys2,980// EEProm 980-983\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==984)// Program: M4 Axis Accel\n  {\n    //cov t0.txt,sys2,0\n    wepo sys2,984\n    delay=3\n    wepo sys2,984\n    print \"\u00ba\" // Ascii:186\n  }else if(va0.val==988)// Z Axis Accel MovZ\n  {\n    wepo sys2,988// EEProm 988-991\n    delay=3\n    wepo sys2,988// EEProm 988-991\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==992)// Main: X Axis MaxSpd\n  {\n    wepo sys2,992// EEProm 992-995\n    delay=3\n    wepo sys2,992// EEProm 992-995\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==996)// X Axis MaxSpd SyncX\n  {\n    wepo sys2,996// EEProm 996-999\n    delay=3\n    wepo sys2,996// EEProm 996-999\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==1000)// X Axis MaxSpd MovX\n  {\n    wepo sys2,1000// EEProm 1000-1003\n    delay=3\n    wepo sys2,1000// EEProm 1000-1003\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==1004)// Main: X Axis Accel\n  {\n    wepo sys2,1004// EEProm 1004-1007\n    delay=3\n    wepo sys2,1004// EEProm 1004-1007\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==1008)// X Axis Accel SyncX\n  {\n    wepo sys2,1008// EEProm 1008-1011\n    delay=3\n    wepo sys2,1008// EEProm 1008-1011\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==1012)// X Axis Accel MovX\n  {\n    wepo sys2,1012// EEProm 1012-1015\n    delay=3\n    wepo sys2,1012// EEProm 1012-1015\n    print \"\u00ba\" // Ascii 186\n  }else if(va0.val==1016)// B Axis MaxSpd SpB\n  {\n    wepo sys2,1016// EEProm 1016-1019\n    delay=3\n    wepo sys2,1016// EEProm 1016-1019\n    print \"\u00b9\" // Ascii 185\n  }else if(va0.val==1020)// B Axis Accel SpB\n  {\n    wepo sys2,1020// EEProm 1020-1023\n    delay=3\n    wepo sys2,1020// EEProm 1020-1023\n    print \"\u00ba\" // Ascii 186\n  }\n  // }\n  // Update Teensy\n  //prints vaPageCaller.val,1\n  print t0.txt\n  //cov t0.txt,sys2,0\n  //print sys2\n  printh FF\n  delay=200\n  page vPrimaryPage.val\n  // page vaPageCaller.val\n}"
+        }
+    },
+    "Text t0": {
+        "Attributes": {
+            "id": 16,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 300,
+            "y": 400,
+            "w": 200,
+            "h": 40,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "t0.txt=t0.txt-1"
+        }
+    },
+    "Button b12": {
+        "Attributes": {
+            "id": 17,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 505,
+            "y": 282,
+            "w": 110,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 12,
+            "bco": 64512,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 64512,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": ".",
+            "txt_maxl": 1,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "strlen t0.txt,vaCurLength.val\nif(vaCurLength.val<vaTxtLength.val)\n{\n  // if(va0.val==24)\n  // {\n  //   covx t0.txt,pageSplash.vSynchroVal_M.val,0,0\n  //   pageSplash.vSynchroVal_M.val+=1\n  //   wepo pageSplash.vSynchroVal_M.val,464\n  // }else if(va0.val==180)\n  // {\n  //   covx t0.txt,pageSplash.vSynchroVal_I.val,0,0\n  //   pageSplash.vSynchroVal_I.val+=1\n  //   wepo pageSplash.vSynchroVal_I.val,472\n  // }\n  vDecimalFound.val=1\n  vDecimalPos.val=vaCurLength.val\n  n0.val=vDecimalPos.val\n  strlen t0.txt,n1.val\n  t0.txt=t0.txt+\".\"\n}"
+        }
+    },
+    "Variable (int32) vaDecimal": {
+        "Attributes": {
+            "id": 18,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Button b13": {
+        "Attributes": {
+            "id": 19,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 185,
+            "y": 282,
+            "w": 110,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 12,
+            "bco": 64512,
+            "pic2": 0,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 1,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "-",
+            "txt_maxl": 1,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "strlen t0.txt,vaCurLength.val\n//if(vaCurLength.val<vaTxtLength.val)\nif(vaCurLength.val==0)\n{\n  t0.txt=t0.txt+\"-\"\n}"
+        }
+    },
+    "Variable (int32) vaMinus": {
+        "Attributes": {
+            "id": 20,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaTxtLength": {
+        "Attributes": {
+            "id": 21,
+            "vscope": 1,
+            "val": 10
+        }
+    },
+    "Variable (int32) vaCurLength": {
+        "Attributes": {
+            "id": 22,
+            "vscope": 0,
+            "val": 10
+        }
+    },
+    "Variable (int32) va1456789012": {
+        "Attributes": {
+            "id": 23,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaTemp": {
+        "Attributes": {
+            "id": 24,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaShift_0": {
+        "Attributes": {
+            "id": 25,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaShift_8": {
+        "Attributes": {
+            "id": 26,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaShift_16": {
+        "Attributes": {
+            "id": 27,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaShift_24": {
+        "Attributes": {
+            "id": 28,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaShift_Pos": {
+        "Attributes": {
+            "id": 29,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaMinVal": {
+        "Attributes": {
+            "id": 30,
+            "vscope": 0,
+            "val": 18
+        }
+    },
+    "Variable (int32) vDecimalFound": {
+        "Attributes": {
+            "id": 31,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vDecimalPos": {
+        "Attributes": {
+            "id": 32,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vLeftCount": {
+        "Attributes": {
+            "id": 33,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Number n0": {
+        "Attributes": {
+            "id": 34,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 677,
+            "y": 204,
+            "w": 100,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "lenth": 0,
+            "format": 0,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Number n1": {
+        "Attributes": {
+            "id": 35,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 681,
+            "y": 249,
+            "w": 100,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "lenth": 0,
+            "format": 0,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Variable (int32) vaXtextLen": {
+        "Attributes": {
+            "id": 36,
+            "vscope": 0,
+            "val": 0
+        }
+    }
+}

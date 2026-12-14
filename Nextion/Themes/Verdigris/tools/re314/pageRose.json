@@ -1,0 +1,2139 @@
+{
+    "Page pageRose": {
+        "Attributes": {
+            "id": 0,
+            "vscope": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "w": 800,
+            "effect": 0,
+            "lockobj": 0,
+            "up": 255,
+            "down": 255,
+            "left": 255,
+            "right": 255,
+            "sta": 1,
+            "bco": 65501
+        },
+        "Events": {
+            "Preinitialize Event": "pageNumberPad.vaPageCaller.val=dp\npageNumberPad.vPrimaryPage.val=dp\nvis t16,0\nvis b204,0\nrepo t16.txt,476\n/////////////////////////////////////////////////////////////////\nrepo sys1,100\nvaAxisId.val=sys1&0x0000FF00>>8    //  AxisId\nh1.val=sys1&0x000000FF  // Spindle speed percentage\n///////////////////////////////////////////////////////\n// Show/Hide M4\n//if(pageSplash.vMotorCount.val<5)\n//{\n//  vis t24,0\n//  vis r4,0\n//}else\n//{\n// Radial M4 axis not working with Rose function\nif(pageMotor_4.vRadialLinear.val==0)\n{\n  vis t24,0\n  vis r4,0\n  // Hide M4 Radius\n  vis t9,0\n  vis t40,0\n  if(vaAxisId.val==4)\n  {\n    click r1,0\n  }\n}else\n{\n  vis t24,1\n  vis r4,1\n  vis t9,0\n  vis t40,0\n}\n//}\n// Hide Radial and Axial radio buttons\nvaRadial_Axial.val=0\nvis t3,0 // Axial not implemented\nvis r101,0 // Axial not implemented\nvis t0,0\nvis r100,0\nvis t23,0 // Debugging\n//////////////////////////////////////////////////\n// Get M3 Radial or Axial\nrepo sys2,416\nsys0=sys2&0x00FF0000>>16\nif(sys0==1)\n{\n  vis bt8,0\n  vis t2,0\n  tsw r3,1 // Enable M3\n  r3.bco=65535\n}else\n{\n  repo bt8.val,4\n  repo t2.txt,24\n  t2.txt=t2.txt+\"%\"\n  //Synchro value color\n  substr t2.txt,vaSynchroColor.txt,0,1\n  if(vaSynchroColor.txt==\"-\")\n  {\n    t2.bco=64918\n  }else\n  {\n    t2.bco=65395\n  }\n  if(bt8.val==1)\n  {\n    //bt8.bco=55715\n    tsw r3,0\n    r3.bco=55715\n    if(vaAxisId.val==3)\n    {\n      vaAxisId.val=1\n      click r1,0\n      delay=150\n    }\n  }else\n  {\n    // bt8.bco=22551\n    tsw r3,1\n    r3.bco=65535\n  }\n}\n//////////////////////////////////////////////////////////////////////\n// Radial M3 axis not working with Rose function\nif(pageMotor_3.vRadialLinear.val==0)\n{\n  vis t7,0\n  vis r3,0\n  // Hide M3 Radius\n  vis t9,0\n  vis t40,0\n  if(vaAxisId.val==3)\n  {\n    click r1,0\n  }\n}else\n{\n  vis t7,1\n  vis r3,1\n  vis t9,0\n  vis t40,0\n}\n// n and d\ntsw t103,0\nrepo t100.txt,644\nrepo t101.txt,468\ndelay=6\n// Calculate k on Teensy\nprint \"Y\" //89\nprint t101.txt\nprinth FF\ndelay=20\npageNumberPad.vaPageCaller.val=dp\npageNumberPad.vPrimaryPage.val=dp\n// Spindle Revolutions\nrepo t19.txt,600\n// Get Radial/Axial  -- Not Implemented\n//vaRadial_Axial.val=0 // Axial not implemented\n//repo vaRadial_Axial.val,240 // EEProm 240-243\n// Enable/Disable buttons\nif(pageSplash.vaSpEnabled.val==1)\n{\n  bt10.txt=\"Enabled\"\n  bt10.val=1\n}else\n{\n  bt10.txt=\"Disabled\"\n  bt10.val=0\n}\n// Get Axis Id\nif(vaAxisId.val==1) //Z axis\n{\n  r1.val=1\n  r2.val=0\n  r3.val=0\n  r4.val=0\n  repo n53.val,880// EEProm 880-883\n  repo n54.val,948// EEProm 948-951\n  if(vaRadial_Axial.val==0) // Radial\n  {\n    repo t6.txt,276 //276-283\n  }else // Axial\n  {\n    repo t6.txt,292\n  }\n}else if(vaAxisId.val==2)// X axis\n{\n  r1.val=0\n  r2.val=1\n  r3.val=0\n  r4.val=0\n  repo n53.val,876// EEProm 876-879\n  repo n54.val,868// EEProm 868-871\n  if(vaRadial_Axial.val==0) // Radial\n  {\n    repo t6.txt,284\n  }else // Axial\n  {\n    repo t6.txt,224\n  }\n}else if(vaAxisId.val==3)// M3 axis\n{\n  r1.val=0\n  r2.val=0\n  r3.val=1\n  r4.val=0\n  repo n53.val,824// EEProm 824-827\n  repo n54.val,820// EEProm 820-823\n  if(vaRadial_Axial.val==0) // Radial\n  {\n    repo t6.txt,520\n  }else // Axial\n  {\n    repo t6.txt,528\n  }\n}else if(vaAxisId.val==4)// M4 axis\n{\n  r1.val=0\n  r2.val=0\n  r3.val=0\n  r4.val=1\n  repo n53.val,900// EEProm 900-903\n  repo n54.val,844// EEProm 844-847\n  if(vaRadial_Axial.val==0) // Radial\n  {\n    repo t6.txt,68\n  }else // Axial\n  {\n    repo t6.txt,60\n  }\n}\nrepo n51.val,828// EEProm 828-831\nrepo n52.val,832// EEProm 832-835\n// Get B Radius (used for all pages)\n////////////////////////////////////////////////////////////////////////////\nrepo pageMotor_3.vaBRadius.txt,688 //EEProm 688-697\nt40.txt=pageMotor_3.vaBRadius.txt\n/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////\n////////////////////////////////////////////////////////////////////////////////////////////////////////////////////\n////////////////////////////////////////////////////////////////////////////////////////////////////////////////////\n// Clear Stepper positions\nprint \"\u00ec\"\nprint pageNumberPad.vaPageCaller.val\nprinth FF\nrepo sys1,52\nvaSpd_M4.val=sys1&0xFF000000>>24 // M4\nvaSpd_M3.val=sys1&0x00FF0000>>16  //  M3\nvaSpd_X.val=sys1&0x0000FF00>>8    //X\nvaSpd_Z.val=sys1&0x000000FF  //Z\n/////////////////////////////////////////////\n/////////////////////////////////////////////\nif(vaAxisId.val==1) //Z axis\n{\n  delay=1\n  h0.val=vaSpd_Z.val\n}else if(vaAxisId.val==2) //X axis\n{\n  h0.val=vaSpd_X.val\n}else if(vaAxisId.val==3) //M3 axis\n{\n  h0.val=vaSpd_M3.val\n}else if(vaAxisId.val==4) //M4 axis\n{\n  h0.val=vaSpd_M4.val\n}\ncov h0.val,vaSpd_Axis.txt,0\n/////\ndelay=2\nvaSpeedTemp.txt=vaSpd_Axis.txt+\"%\"\nxstr 728,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n////////////////////\ndelay=10\ncov h1.val,vaSpd_Spindle.txt,0\ndelay=10\nvaSpeedTemp.txt=vaSpd_Spindle.txt+\"%\"\nxstr 23,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n// Synchro max value check\n//if(bt8.val==1) // Synchronize M3 and Spindle\n//{\n//  repo sys0,796 //M3 maxSpeed\n//  sys0=sys0*10000\n//  sys1=n51.val*h1.val*pageSplash.vSynchroVal_M.val\n//  if(sys0<sys1)\n//  {\n//    n51.bco=63488\n//  }else\n//  {\n//    n51.bco=65501\n//  }\n//}else\n//{\n//  n51.bco=65501\n//}\n//delay=500",
+            "Postinitialize Event": "vaSpeedTemp.txt=vaSpd_Axis.txt+\"%\"\nxstr 728,298,60,24,6,0,63253,1,1,3,vaSpeedTemp.txt\nvaSpeedTemp.txt=vaSpd_Spindle.txt+\"%\"\nxstr 23,298,60,24,6,0,63253,1,1,3,vaSpeedTemp.txt"
+        }
+    },
+    "Button b204": {
+        "Attributes": {
+            "id": 1,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 475,
+            "y": 2,
+            "w": 100,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 22551,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 59351,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Geo",
+            "txt_maxl": 4,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  page pageGeo\n}"
+        }
+    },
+    "Text t15": {
+        "Attributes": {
+            "id": 2,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 74,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "key": 255,
+            "font": 6,
+            "bco": 491,
+            "pco": 429,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Button b201": {
+        "Attributes": {
+            "id": 3,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 425,
+            "y": 2,
+            "w": 125,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 22551,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 59391,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Greek Key",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  page pageGrk\n}"
+        }
+    },
+    "Button b202": {
+        "Attributes": {
+            "id": 4,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 550,
+            "y": 2,
+            "w": 125,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 22551,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 59391,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Program",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  page pageProgram\n}"
+        }
+    },
+    "Button b200": {
+        "Attributes": {
+            "id": 5,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 325,
+            "y": 2,
+            "w": 100,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 2016,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Rose",
+            "txt_maxl": 4,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Button b14": {
+        "Attributes": {
+            "id": 6,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 603,
+            "y": 138,
+            "w": 100,
+            "h": 48,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 5,
+            "bco": 12946,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 59391,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Z",
+            "txt_maxl": 2,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  va0.val=13\n  // Set button colors\n  b13.pco=59391\n  b14.pco=63488\n  bt1.val=1\n  pageMove.n0.val=pageMove.n0.val-1\n  n1.val=pageMove.n0.val\n  if(pageMove.vaAxisId.val==1)  //Z1 Axis\n  {\n    pageSplash.vaAxisEnabledZ.val=1\n    pageMove.vaCount_Z1.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==11)  //Z2 Axis\n  {\n    pageSplash.vaAxisEnabledZ.val=1\n    pageMove.vaCount_Z2.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==2)  //X1 Axis\n  {\n    pageSplash.vaAxisEnabledX.val=1\n    pageMove.vaCount_X1.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==12)  //X1 Axis\n  {\n    pageSplash.vaAxisEnabledX.val=1\n    pageMove.vaCount_X2.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==3)  // M3-1 Axis\n  {\n    pageSplash.vAxisEnabledM3.val=1\n    pageMove.vaCount_M3_1.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==13)  // M3-2 Axis\n  {\n    pageSplash.vAxisEnabledM3.val=1\n    pageMove.vaCount_M3_2.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==4)  // M4-1 Axis\n  {\n    pageSplash.vAxisEnabledM4.val=1\n    pageMove.vaCount_M4_1.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==14)  // M4-2 Axis\n  {\n    pageSplash.vAxisEnabledM4.val=1\n    pageMove.vaCount_M4_2.val=pageMove.n0.val\n  }\n  if(pageSplash.vaKeepEnabled.val==1)\n  {\n    if(vaAxisId.val==1||vaAxisId.val==11)  //Z1 Axis\n    {\n      pageSplash.vaAxisEnabledZ.val=0\n    }else if(vaAxisId.val==2||vaAxisId.val==12)  //X1 Axis\n    {\n      pageSplash.vaAxisEnabledX.val=0\n    }else if(vaAxisId.val==3||vaAxisId.val==13)  // M3-1 Axis\n    {\n      pageSplash.vAxisEnabledM3.val=0\n    }else if(vaAxisId.val==4||vaAxisId.val==14)  // M4-1 Axis\n    {\n      pageSplash.vAxisEnabledM4.val=0\n    }\n  }\n  ////////////////////////////\n  print \"\u00b7\" // Ascii 183\n  printh FF\n}"
+        }
+    },
+    "Button b13": {
+        "Attributes": {
+            "id": 7,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 603,
+            "y": 189,
+            "w": 100,
+            "h": 48,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 5,
+            "bco": 12946,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 59391,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "[",
+            "txt_maxl": 3,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  va0.val=14\n  // Set button colors\n  b13.pco=63488\n  b14.pco=59391\n  bt1.val=1\n  pageMove.n0.val=pageMove.n0.val+1\n  n1.val=pageMove.n0.val\n  if(pageMove.vaAxisId.val==1)  //Z1 Axis\n  {\n    pageSplash.vaAxisEnabledZ.val=1\n    pageMove.vaCount_Z1.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==11)  //Z2 Axis\n  {\n    pageSplash.vaAxisEnabledZ.val=1\n    pageMove.vaCount_Z2.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==2)  //X1 Axis\n  {\n    pageSplash.vaAxisEnabledX.val=1\n    pageMove.vaCount_X1.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==12)  //X1 Axis\n  {\n    pageSplash.vaAxisEnabledX.val=1\n    pageMove.vaCount_X2.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==3)  // M3-1 Axis\n  {\n    pageSplash.vAxisEnabledM3.val=1\n    pageMove.vaCount_M3_1.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==13)  // M3-2 Axis\n  {\n    pageSplash.vAxisEnabledM3.val=1\n    pageMove.vaCount_M3_2.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==4)  // M4-1 Axis\n  {\n    pageSplash.vAxisEnabledM4.val=1\n    pageMove.vaCount_M4_1.val=pageMove.n0.val\n  }else if(pageMove.vaAxisId.val==14)  // M4-2 Axis\n  {\n    pageSplash.vAxisEnabledM4.val=1\n    pageMove.vaCount_M4_2.val=pageMove.n0.val\n  }\n  if(pageSplash.vaKeepEnabled.val==1)\n  {\n    if(vaAxisId.val==1||vaAxisId.val==11)  //Z1 Axis\n    {\n      pageSplash.vaAxisEnabledZ.val=0\n    }else if(vaAxisId.val==2||vaAxisId.val==12)  //X1 Axis\n    {\n      pageSplash.vaAxisEnabledX.val=0\n    }else if(vaAxisId.val==3||vaAxisId.val==13)  // M3-1 Axis\n    {\n      pageSplash.vAxisEnabledM3.val=0\n    }else if(vaAxisId.val==4||vaAxisId.val==14)  // M4-1 Axis\n    {\n      pageSplash.vAxisEnabledM4.val=0\n    }\n  }\n  ////////////\n  print \"\u00b8\" // Ascii 184\n  printh FF\n}"
+        }
+    },
+    "Number n1": {
+        "Attributes": {
+            "id": 8,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 603,
+            "y": 240,
+            "w": 100,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 0,
+            "bco": 54970,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "lenth": 0,
+            "format": 0,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Button b8": {
+        "Attributes": {
+            "id": 9,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 96,
+            "y": 138,
+            "w": 100,
+            "h": 48,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 0,
+            "bco": 12946,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 59391,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "CCW",
+            "txt_maxl": 3,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  va0.val=8\n  // Set button colors\n  b8.pco=63488//2016\n  b9.pco=59391\n  bt1.val=1\n  pageIndex.n0.val=pageIndex.n0.val-1\n  n0.val=pageIndex.n0.val\n  print \"Q\" // Ascii 81\n  print n0.val\n  printh FF\n}"
+        }
+    },
+    "Button b9": {
+        "Attributes": {
+            "id": 10,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 96,
+            "y": 189,
+            "w": 100,
+            "h": 48,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 0,
+            "bco": 12946,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 59391,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "CW",
+            "txt_maxl": 2,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  va0.val=9\n  // Set button colors\n  b8.pco=59391\n  b9.pco=63488//2016\n  bt1.val=1\n  pageIndex.n0.val=pageIndex.n0.val+1\n  n0.val=pageIndex.n0.val\n  print \"R\"\n  print n0.val\n  printh FF\n}"
+        }
+    },
+    "Number n0": {
+        "Attributes": {
+            "id": 11,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 96,
+            "y": 240,
+            "w": 100,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 0,
+            "bco": 54970,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "lenth": 0,
+            "format": 0,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Dual-state Button bt2": {
+        "Attributes": {
+            "id": 12,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 96,
+            "y": 375,
+            "w": 150,
+            "h": 105,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 2,
+            "bco": 22551,
+            "pic2": 65535,
+            "bco2": 2024,
+            "pco": 59391,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Q",
+            "txt_maxl": 5,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  bt10.txt=\"Enabled\"\n  bt11.txt=\"Enabled\"\n  print \"i\" //Ascii 105\n  printh FF\n  bt1.val=1\n  bt2.val=1\n  va0.val=2\n  vSpdRunSpindle.val=h1.val\n  vSpdRunAxis.val=h0.val\n  if(vaAxisId.val==1)\n  {\n    bt10.val=1\n    bt11.val=1\n    pageSplash.vaSpEnabled.val=1\n    pageSplash.vaAxisEnabledZ.val=1\n    if(pageSplash.vaKeepEnabled.val==0)\n    {\n      // Spindle will be disabled when Teensy routine finishes\n      pageSplash.vaSpEnabled.val=0\n      // Z axis disabled when Teensy routine finishes\n      pageSplash.vaAxisEnabledZ.val=0\n    }\n  }else if(vaAxisId.val==2)\n  {\n    bt10.val=1\n    bt11.val=1\n    pageSplash.vaSpEnabled.val=1\n    pageSplash.vaAxisEnabledX.val=1\n    if(pageSplash.vaKeepEnabled.val==0)\n    {\n      // Spindle will be disabled when Teensy routine finishes\n      pageSplash.vaSpEnabled.val=0\n      // Z axis disabled when Teensy routine finishes\n      pageSplash.vaAxisEnabledX.val=0\n    }\n  }else if(vaAxisId.val==3)\n  {\n    bt10.val=1\n    bt11.val=1\n    pageSplash.vaSpEnabled.val=1\n    pageSplash.vAxisEnabledM3.val=1\n    if(pageSplash.vaKeepEnabled.val==0)\n    {\n      // Spindle will be disabled when Teensy routine finishes\n      pageSplash.vaSpEnabled.val=0\n      // Z axis disabled when Teensy routine finishes\n      pageSplash.vAxisEnabledM3.val=0\n    }\n  }else if(vaAxisId.val==4)\n  {\n    bt10.val=1\n    bt11.val=1\n    pageSplash.vaSpEnabled.val=1\n    pageSplash.vAxisEnabledM4.val=1\n    if(pageSplash.vaKeepEnabled.val==0)\n    {\n      // Spindle will be disabled when Teensy routine finishes\n      pageSplash.vaSpEnabled.val=0\n      // Z axis disabled when Teensy routine finishes\n      pageSplash.vAxisEnabledM4.val=0\n    }\n  }\n}else if(va0.val==2)\n{\n  bt2.val=1\n}else\n{\n  bt2.val=0\n}"
+        }
+    },
+    "Button b105": {
+        "Attributes": {
+            "id": 13,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 225,
+            "y": 2,
+            "w": 100,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 22551,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 59391,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Recip",
+            "txt_maxl": 5,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  page pageRec\n}"
+        }
+    },
+    "Button b104": {
+        "Attributes": {
+            "id": 14,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 125,
+            "y": 2,
+            "w": 100,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 22551,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 59391,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Sync",
+            "txt_maxl": 4,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  page pageSync\n}"
+        }
+    },
+    "Text t24": {
+        "Attributes": {
+            "id": 15,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 573,
+            "y": 78,
+            "w": 47,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "M4",
+            "txt_maxl": 3,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click r4,0"
+        }
+    },
+    "Button b110": {
+        "Attributes": {
+            "id": 16,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 2,
+            "w": 80,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 22551,
+            "pic2": 65535,
+            "bco2": 55715,
+            "pco": 59391,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Home",
+            "txt_maxl": 5,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  page pageSplash\n}"
+        }
+    },
+    "Radio r101": {
+        "Attributes": {
+            "id": 17,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 670,
+            "y": 323,
+            "w": 30,
+            "h": 30,
+            "effect": 0,
+            "bco": 65535,
+            "pco": 0,
+            "val": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  r101.val=1\n  r100.val=0\n  vaRadial_Axial.val=1\n  wepo vaRadial_Axial.val,240\n  print \"F\" // Ascii 70\n  print vaRadial_Axial.val\n  printh FF\n}else\n{\n  if(vaRadial_Axial.val==0) // Radial\n  {\n    r100.val=1\n    r101.val=0\n  }else // Axial\n  {\n    r100.val=0\n    r101.val=1\n  }\n}"
+        }
+    },
+    "Radio r100": {
+        "Attributes": {
+            "id": 18,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 670,
+            "y": 283,
+            "w": 30,
+            "h": 30,
+            "effect": 0,
+            "bco": 65535,
+            "pco": 0,
+            "val": 1
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  r100.val=1\n  r101.val=0\n  vaRadial_Axial.val=0\n  wepo vaRadial_Axial.val,240\n  print \"F\" // Ascii 70\n  print vaRadial_Axial.val\n  printh FF\n}else\n{\n  if(vaRadial_Axial.val==0) // Radial\n  {\n    r100.val=1\n    r101.val=0\n  }else // Axial\n  {\n    r100.val=0\n    r101.val=1\n  }\n}"
+        }
+    },
+    "Radio r4": {
+        "Attributes": {
+            "id": 19,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 622,
+            "y": 78,
+            "w": 50,
+            "h": 50,
+            "effect": 0,
+            "bco": 65535,
+            "pco": 0,
+            "val": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  vaAxisId.val=4\n  r1.val=0\n  r2.val=0\n  r3.val=0\n  r4.val=1\n  ////////////////////////////////////////\n  //repo sys1,176\n  //vaShift_0.val=sys1&0x000000FF\n  //// vaShift_8.val=sys1&0x0000FF00>>8  //  AxisId\n  //vaShift_16.val=sys1&0x00FF0000>>16\n  //vaShift_24.val=sys1&0xFF000000>>24\n  //sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaAxisId.val<<8|vaShift_0.val\n  //wepo sys0,176\n  /////////////////////////////////////////\n  ////////////////////////////////////////\n  repo sys1,100\n  vaShift_0.val=h1.val\n  vaShift_8.val=vaAxisId.val  //  AxisId\n  vaShift_16.val=sys1&0x00FF0000>>16\n  vaShift_24.val=sys1&0xFF000000>>24\n  sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaAxisId.val<<8|vaShift_0.val\n  wepo sys0,100\n  ///////////////////////////////////////\n  // Show M4Radius\n  if(pageMotor_4.vRadialLinear.val==0)\n  {\n    vis t9,1\n    vis t40,1\n  }\n  repo n53.val,452 // M4 Axis MaxSpd\n  repo n54.val,208 // M4 Axis Accel\n  // B Axis Speed Percentage\n  repo sys1,52\n  h0.val=sys1&0xFF000000>>24 // M4\n  cov h0.val,vaSpd_Axis.txt,0\n  delay=10\n  vaSpeedTemp.txt=vaSpd_Axis.txt+\"%\"\n  xstr 728,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n  delay=10\n  cov h1.val,vaSpd_Spindle.txt,0\n  delay=10\n  vaSpeedTemp.txt=vaSpd_Spindle.txt+\"%\"\n  xstr 23,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n  if(vaRadial_Axial.val==0)\n  {\n    repo t6.txt,520\n  }else\n  {\n    repo t6.txt,528\n  }\n  print \"B\" // Ascii 66\n  print vaAxisId.val\n  printh FF\n  if(pageSplash.vAxisEnabledM3.val==1)\n  {\n    bt11.txt=\"Enabled\"\n    bt11.val=1\n  }else\n  {\n    bt11.txt=\"Disabled\"\n    bt11.val=0\n  }\n}else\n{\n  if(vaAxisId.val==4)\n  {\n    r4.val=1\n  }else\n  {\n    r4.val=0\n  }\n}"
+        }
+    },
+    "Radio r3": {
+        "Attributes": {
+            "id": 20,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 527,
+            "y": 78,
+            "w": 50,
+            "h": 50,
+            "effect": 0,
+            "bco": 65535,
+            "pco": 0,
+            "val": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  vaAxisId.val=3\n  r1.val=0\n  r2.val=0\n  r3.val=1\n  r4.val=0\n  ////////////////////////////////////////\n  // repo sys1,176\n  // vaShift_0.val=sys1&0x000000FF\n  // // vaShift_8.val=sys1&0x0000FF00>>8  //  AxisId\n  // vaShift_16.val=sys1&0x00FF0000>>16\n  // vaShift_24.val=sys1&0xFF000000>>24\n  // sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaAxisId.val<<8|vaShift_0.val\n  // wepo sys0,176\n  /////////////////////////////////////////\n  ////////////////////////////////////////\n  repo sys1,100\n  vaShift_0.val=h1.val\n  vaShift_8.val=vaAxisId.val  //  AxisId\n  vaShift_16.val=sys1&0x00FF0000>>16\n  vaShift_24.val=sys1&0xFF000000>>24\n  sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaAxisId.val<<8|vaShift_0.val\n  wepo sys0,100\n  ///////////////////////////////////////\n  // Show BRadius\n  if(pageMotor_3.vRadialLinear.val==0)\n  {\n    vis t9,1\n    vis t40,1\n  }\n  repo n53.val,824 // M3 Axis MaxSpd\n  repo n54.val,820 // M3 Axis Accel\n  // M3 Axis Speed Percentage\n  repo sys1,52\n  //vaSpd_M4.val=sys1&0xFF000000>>24 // M4\n  h0.val=sys1&0x00FF0000>>16  //  M3\n  cov h0.val,vaSpd_Axis.txt,0\n  delay=10\n  vaSpeedTemp.txt=vaSpd_Axis.txt+\"%\"\n  xstr 728,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n  delay=10\n  cov h1.val,vaSpd_Spindle.txt,0\n  delay=10\n  vaSpeedTemp.txt=vaSpd_Spindle.txt+\"%\"\n  xstr 23,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n  if(vaRadial_Axial.val==0)\n  {\n    repo t6.txt,520\n  }else\n  {\n    repo t6.txt,528\n  }\n  print \"B\" // Ascii 66\n  print vaAxisId.val\n  printh FF\n  if(pageSplash.vAxisEnabledM3.val==1)\n  {\n    bt11.txt=\"Enabled\"\n    bt11.val=1\n  }else\n  {\n    bt11.txt=\"Disabled\"\n    bt11.val=0\n  }\n}else\n{\n  if(vaAxisId.val==3)\n  {\n    r3.val=1\n  }else\n  {\n    r3.val=0\n  }\n}"
+        }
+    },
+    "Radio r2": {
+        "Attributes": {
+            "id": 21,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 428,
+            "y": 78,
+            "w": 50,
+            "h": 50,
+            "effect": 0,
+            "bco": 65535,
+            "pco": 0,
+            "val": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  vaAxisId.val=2\n  r1.val=0\n  r2.val=1\n  r3.val=0\n  r4.val=0\n  ////////////////////////////////////////\n  // repo sys1,176\n  // vaShift_0.val=sys1&0x000000FF\n  // // vaShift_8.val=sys1&0x0000FF00>>8  //  AxisId\n  // vaShift_16.val=sys1&0x00FF0000>>16\n  // vaShift_24.val=sys1&0xFF000000>>24\n  // sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaAxisId.val<<8|vaShift_0.val\n  // wepo sys0,176\n  /////////////////////////////////////////\n  ////////////////////////////////////////\n  repo sys1,100\n  vaShift_0.val=h1.val\n  vaShift_8.val=vaAxisId.val  //  AxisId\n  vaShift_16.val=sys1&0x00FF0000>>16\n  vaShift_24.val=sys1&0xFF000000>>24\n  sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaAxisId.val<<8|vaShift_0.val\n  wepo sys0,100\n  ///////////////////////////////////////\n  // Hide B Radius\n  vis t9,0\n  vis t40,0\n  repo n53.val,876 // X Axis MaxSpd\n  repo n54.val,868 // X Axis Accel\n  // X Axis Speed Percentage\n  repo sys1,52\n  //vaSpd_M4.val=sys1&0xFF000000>>24 // M4\n  //vaSpd_M3.val=sys1&0x00FF0000>>16  //  M3\n  h0.val=sys1&0x0000FF00>>8    //X\n  cov h0.val,vaSpd_Axis.txt,0\n  delay=10\n  vaSpeedTemp.txt=vaSpd_Axis.txt+\"%\"\n  xstr 728,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n  delay=10\n  cov h1.val,vaSpd_Spindle.txt,0\n  delay=10\n  vaSpeedTemp.txt=vaSpd_Spindle.txt+\"%\"\n  xstr 23,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n  if(vaRadial_Axial.val==0)\n  {\n    repo t6.txt,284\n  }else\n  {\n    repo t6.txt,224\n  }\n  print \"B\" // Ascii 66\n  print vaAxisId.val\n  printh FF\n  if(pageSplash.vaAxisEnabledX.val==1)\n  {\n    bt11.txt=\"Enabled\"\n    bt11.val=1\n  }else\n  {\n    bt11.txt=\"Disabled\"\n    bt11.val=0\n  }\n}else\n{\n  if(vaAxisId.val==2)\n  {\n    r2.val=1\n  }else\n  {\n    r2.val=0\n  }\n}"
+        }
+    },
+    "Radio r1": {
+        "Attributes": {
+            "id": 22,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 349,
+            "y": 78,
+            "w": 50,
+            "h": 50,
+            "effect": 0,
+            "bco": 65535,
+            "pco": 0,
+            "val": 1
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  vaAxisId.val=1\n  r1.val=1\n  r2.val=0\n  r3.val=0\n  r4.val=0\n  ////////////////////////////////////////\n  // repo sys1,176\n  // vaShift_0.val=sys1&0x000000FF\n  // // vaShift_8.val=sys1&0x0000FF00>>8  //  AxisId\n  // vaShift_16.val=sys1&0x00FF0000>>16\n  // vaShift_24.val=sys1&0xFF000000>>24\n  // sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaAxisId.val<<8|vaShift_0.val\n  // wepo sys0,176\n  /////////////////////////////////////////\n  ////////////////////////////////////////\n  repo sys1,100\n  vaShift_0.val=h1.val\n  vaShift_8.val=vaAxisId.val  //  AxisId\n  vaShift_16.val=sys1&0x00FF0000>>16\n  vaShift_24.val=sys1&0xFF000000>>24\n  sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaAxisId.val<<8|vaShift_0.val\n  wepo sys0,100\n  ///////////////////////////////////////\n  // Hide B Radius\n  vis t9,0\n  vis t40,0\n  //  wepo vaAxisId.val,164 //EEPROM 164-167\n  repo n53.val,880 // Z Axis MaxSpd\n  repo n54.val,948 // Z Axis Accel\n  // Z Axis Speed Percentage\n  repo sys1,52\n  //vaSpd_M4.val=sys1&0xFF000000>>24 // M4\n  //vaSpd_M3.val=sys1&0x00FF0000>>16  //  M3\n  //vaSpd_X.val=sys1&0x0000FF00>>8    //X\n  h0.val=sys1&0x000000FF  //Z\n  /////////////////////////////////////////////\n  cov h0.val,vaSpd_Axis.txt,0\n  delay=10\n  vaSpeedTemp.txt=vaSpd_Axis.txt+\"%\"\n  xstr 728,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n  delay=10\n  cov h1.val,vaSpd_Spindle.txt,0\n  delay=10\n  vaSpeedTemp.txt=vaSpd_Spindle.txt+\"%\"\n  xstr 23,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n  if(vaRadial_Axial.val==0)\n  {\n    repo t6.txt,276\n  }else\n  {\n    repo t6.txt,292\n  }\n  print \"B\" // Ascii 66\n  print vaAxisId.val\n  printh FF\n  if(pageSplash.vaAxisEnabledZ.val==1)\n  {\n    bt11.txt=\"Enabled\"\n    bt11.val=1\n  }else\n  {\n    bt11.txt=\"Disabled\"\n    bt11.val=0\n  }\n}else\n{\n  if(vaAxisId.val==1)\n  {\n    r1.val=1\n  }else\n  {\n    r1.val=0\n  }\n}"
+        }
+    },
+    "Slider h0": {
+        "Attributes": {
+            "id": 23,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 720,
+            "y": 194,
+            "w": 80,
+            "h": 226,
+            "effect": 0,
+            "mode": 1,
+            "sta": 1,
+            "psta": 2,
+            "wid": 95,
+            "hig": 15,
+            "dis": 0,
+            "bco": 63253,
+            "bco1": 63253,
+            "pco": 63488,
+            "val": 1,
+            "maxval": 100,
+            "minval": 1
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  repo sys1,52\n  vaShift_24.val=sys1&0xFF000000>>24 // M4\n  vaShift_16.val=sys1&0x00FF0000>>16  //  M3\n  vaShift_8.val=sys1&0x0000FF00>>8    //X\n  vaShift_0.val=sys1&0x000000FF  //Z\n  if(vaAxisId.val==1) //Z Axis\n  {\n    // Z Speed Percentage\n    vaSpd_Z.val=h0.val\n    vaShift_0.val=h0.val\n  }else if(vaAxisId.val==2) //X\n  {\n    // X Speed Percentage\n    vaSpd_X.val=h0.val\n    vaShift_8.val=h0.val\n  }else if(vaAxisId.val==3) // M3\n  {\n    // M3 Speed Percentage\n    vaSpd_M3.val=h0.val\n    vaShift_16.val=h0.val\n  }else if(vaAxisId.val==4) // M4\n  {\n    // M4 Speed Percentage\n    vaSpd_M4.val=h0.val\n    vaShift_24.val=h0.val\n  }\n  sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaShift_8.val<<8|vaShift_0.val\n  delay=10\n  wepo sys0,52\n  delay=10\n  cov h0.val,vaSpd_Axis.txt,0\n  print \"o\" // Ascii 111\n  print vaSpd_Axis.txt\n  printh FF\n  delay=10\n  vaSpeedTemp.txt=vaSpd_Axis.txt+\"%\"\n  delay=10\n  xstr 728,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n}else\n{\n  delay=10\n  h0.val=vSpdRunAxis.val\n  cov vSpdRunAxis.val,vaSpd_Axis.txt,0\n  delay=10\n  vaSpeedTemp.txt=vaSpd_Axis.txt+\"%\"\n  delay=10\n  xstr 728,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n}\nvaSpeedTemp.txt=vaSpd_Axis.txt+\"%\"\ndelay=3\nxstr 728,298,60,24,6,0,63253,1,1,3,vaSpeedTemp.txt\ncov h1.val,vaSpd_Spindle.txt,0\ndelay=3\nvaSpeedTemp.txt=vaSpd_Spindle.txt+\"%\"\ndelay=3\nxstr 23,298,60,24,6,0,63253,1,3,3,vaSpeedTemp.txt"
+        }
+    },
+    "Slider h1": {
+        "Attributes": {
+            "id": 24,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 194,
+            "w": 80,
+            "h": 226,
+            "effect": 0,
+            "mode": 1,
+            "sta": 1,
+            "psta": 2,
+            "wid": 95,
+            "hig": 15,
+            "dis": 0,
+            "bco": 63253,
+            "bco1": 63253,
+            "pco": 63488,
+            "val": 1,
+            "maxval": 100,
+            "minval": 1
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  /////////////////////////////////////////\n  // repo sys1,88\n  // vaShift_0.val=sys1&0x000000FF\n  // vaShift_8.val=sys1&0x0000FF00>>8  //  AxisId\n  // vaShift_16.val=sys1&0x00FF0000>>16\n  // // vaShift24.val=sys1&0xFF000000>>24\n  // sys0=h1.val<<8|vaShift_16.val<<8|vaShift_8.val<<8|vaShift_0.val\n  // wepo sys0,88\n  /////////////////////////////////////////////////////////////////\n  repo sys1,100\n  vaShift_24.val=sys1&0xFF000000>>24 // Segments/Actual\n  vaShift_16.val=sys1&0x00FF0000>>16  //Radial/Axial\n  vaShift_8.val=sys1&0x0000FF00>>8    //  AxisId\n  vaShift_0.val=sys1&0x000000FF  // Spindle speed percentage\n  sys0=vaShift_24.val<<8|vaShift_16.val<<8|vaShift_8.val<<8|h1.val\n  wepo sys0,100\n  cov h1.val,vaSpd_Spindle.txt,0\n  print \"n\" // Ascii 110\n  print vaSpd_Spindle.txt\n  printh FF\n  delay=10\n  vaSpeedTemp.txt=vaSpd_Spindle.txt+\"%\"\n  delay=10\n  xstr 23,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n}else\n{\n  delay=10\n  h1.val=vSpdRunSpindle.val\n  cov vSpdRunSpindle.val,vaSpd_Spindle.txt,0\n  delay=10\n  vaSpeedTemp.txt=vaSpd_Spindle.txt+\"%\"\n  delay=10\n  xstr 23,298,60,24,6,0,63253,1,1,1,vaSpeedTemp.txt\n}\n// Synchro max value check\n//if(bt8.val==1) // Synchronize M3 and Spindle\n//{\n//  repo sys0,796 //M3 maxSpeed\n//  sys0=sys0*10000\n//  sys1=n51.val*h1.val*pageSplash.vSynchroVal_M.val\n//  if(sys0<sys1)\n//  {\n//    n51.bco=63488\n//  }else\n//  {\n//    n51.bco=65501\n//  }\n//}else\n//{\n//  n51.bco=65501\n//}\nvaSpeedTemp.txt=vaSpd_Spindle.txt+\"%\"\ndelay=3\nxstr 23,298,60,24,6,0,63253,1,1,3,vaSpeedTemp.txt\ncov h0.val,vaSpd_Axis.txt,0\ndelay=3\nvaSpeedTemp.txt=vaSpd_Axis.txt+\"%\"\ndelay=3\nxstr 728,298,60,24,6,0,63253,1,1,3,vaSpeedTemp.txt"
+        }
+    },
+    "Dual-state Button bt10": {
+        "Attributes": {
+            "id": 25,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 78,
+            "w": 105,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 64430,
+            "pic2": 65535,
+            "bco2": 22551,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Disabled",
+            "txt_maxl": 9,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  pageSplash.vEnaDis_Id.val=0\n  if(bt10.val==1) // Enable stepper\n  {\n    pageSplash.vaSpEnabled.val=1\n    bt10.txt=\"Enabled\"\n    print \"^\"// Ascii 94\n    print pageSplash.vEnaDis_Id.val\n    printh FF\n  }else // Disable stepper\n  {\n    pageSplash.vaSpEnabled.val=0\n    //gkSpindleEnable=0\n    bt10.txt=\"Disabled\"\n    print \"_\" // Ascii 95\n    print pageSplash.vEnaDis_Id.val\n    printh FF\n  }\n}else\n{\n  if(pageSplash.vaKeepEnabled.val==0)\n  {\n    bt10.val=1\n  }else\n  {\n    bt10.val=pageSplash.vaSpEnabled.val\n  }\n}"
+        }
+    },
+    "Text t4": {
+        "Attributes": {
+            "id": 26,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 471,
+            "y": 259,
+            "w": 110,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Axis",
+            "txt_maxl": 15,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click t6,0"
+        }
+    },
+    "Text t200": {
+        "Attributes": {
+            "id": 27,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 471,
+            "y": 284,
+            "w": 110,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Amplitude",
+            "txt_maxl": 15,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click t6,0"
+        }
+    },
+    "Number n53": {
+        "Attributes": {
+            "id": 28,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 720,
+            "y": 134,
+            "w": 80,
+            "h": 33,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "key": 255,
+            "font": 6,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "lenth": 0,
+            "format": 0,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  if(vaAxisId.val==1) // Z Axis\n  {\n    pageNumberPad.va0.val=880\n  }else if(vaAxisId.val==2)// X Axis\n  {\n    pageNumberPad.va0.val=876\n  }else if(vaAxisId.val==3)// M3 Axis\n  {\n    pageNumberPad.va0.val=824\n  }else if(vaAxisId.val==4)// M4 Axis\n  {\n    pageNumberPad.va0.val=900\n  }\n  cov n53.val,pageNumberPad.t0.txt,0\n  pageNumberPad.vaDecimal.val=0\n  pageNumberPad.vaMinus.val=0\n  pageNumberPad.vaTxtLength.val=6\n  page pageNumberPad\n}"
+        }
+    },
+    "Number n51": {
+        "Attributes": {
+            "id": 29,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 134,
+            "w": 80,
+            "h": 33,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "lenth": 0,
+            "format": 0,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  pageNumberPad.va0.val=828\n  cov n51.val,pageNumberPad.t0.txt,0\n  pageNumberPad.vaDecimal.val=0\n  pageNumberPad.vaMinus.val=0\n  pageNumberPad.vaTxtLength.val=6\n  page pageNumberPad\n}"
+        }
+    },
+    "Text t13": {
+        "Attributes": {
+            "id": 30,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 327,
+            "y": 78,
+            "w": 20,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Z",
+            "txt_maxl": 1,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click r1,0"
+        }
+    },
+    "Text t1": {
+        "Attributes": {
+            "id": 31,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 229,
+            "y": 204,
+            "w": 90,
+            "h": 35,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "n/d=k",
+            "txt_maxl": 8,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click t100,0"
+        }
+    },
+    "Text t12": {
+        "Attributes": {
+            "id": 32,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 130,
+            "w": 800,
+            "h": 5,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 22551,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Number n52": {
+        "Attributes": {
+            "id": 33,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 447,
+            "w": 80,
+            "h": 33,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "lenth": 0,
+            "format": 0,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  pageNumberPad.va0.val=832\n  cov n52.val,pageNumberPad.t0.txt,0\n  pageNumberPad.vaDecimal.val=0\n  pageNumberPad.vaMinus.val=0\n  pageNumberPad.vaTxtLength.val=6\n  page pageNumberPad\n}"
+        }
+    },
+    "Number n54": {
+        "Attributes": {
+            "id": 34,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 720,
+            "y": 447,
+            "w": 80,
+            "h": 33,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "lenth": 0,
+            "format": 0,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  if(vaAxisId.val==1) // Z Axis\n  {\n    pageNumberPad.va0.val=948\n  }else if(vaAxisId.val==2) // X Axis\n  {\n    pageNumberPad.va0.val=868\n  }else if(vaAxisId.val==3) // M3 Axis\n  {\n    pageNumberPad.va0.val=820\n  }else if(vaAxisId.val==4) // M4 Axis\n  {\n    pageNumberPad.va0.val=844\n  }\n  cov n54.val,pageNumberPad.t0.txt,0\n  pageNumberPad.vaDecimal.val=0\n  pageNumberPad.vaMinus.val=0\n  pageNumberPad.vaTxtLength.val=6\n  page pageNumberPad\n}"
+        }
+    },
+    "Text t5": {
+        "Attributes": {
+            "id": 35,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 202,
+            "y": 236,
+            "w": 25,
+            "h": 35,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "n",
+            "txt_maxl": 8,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click t100,0"
+        }
+    },
+    "Text t0": {
+        "Attributes": {
+            "id": 36,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 638,
+            "y": 283,
+            "w": 40,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Radial",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click r100,0"
+        }
+    },
+    "Text t3": {
+        "Attributes": {
+            "id": 37,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 638,
+            "y": 322,
+            "w": 40,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Axial",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click r101,0"
+        }
+    },
+    "Text t6": {
+        "Attributes": {
+            "id": 38,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 471,
+            "y": 316,
+            "w": 110,
+            "h": 35,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 65395,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "0",
+            "txt_maxl": 6,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  if(vaAxisId.val==1) // Z Axis\n  {\n    if(vaRadial_Axial.val==0) // Radial\n    {\n      pageNumberPad.va0.val=276\n    }else // Axial\n    {\n      pageNumberPad.va0.val=292\n    }\n  }else if(vaAxisId.val==2)// X Axis\n  {\n    if(vaRadial_Axial.val==0) // Radial\n    {\n      pageNumberPad.va0.val=284\n    }else // Axial\n    {\n      pageNumberPad.va0.val=224\n    }\n  }else if(vaAxisId.val==3)// M3 Axis\n  {\n    if(vaRadial_Axial.val==0) // Radial\n    {\n      pageNumberPad.va0.val=520\n    }else // Axial\n    {\n      pageNumberPad.va0.val=528\n    }\n  }else if(vaAxisId.val==4)// M4 Axis\n  {\n    if(vaRadial_Axial.val==0) // Radial\n    {\n      pageNumberPad.va0.val=68\n    }else // Axial\n    {\n      pageNumberPad.va0.val=60\n    }\n  }\n  pageNumberPad.t0.txt=t6.txt\n  pageNumberPad.vaDecimal.val=1\n  pageNumberPad.vaMinus.val=0\n  pageNumberPad.vaTxtLength.val=6\n  page pageNumberPad\n}"
+        }
+    },
+    "Dual-state Button bt3": {
+        "Attributes": {
+            "id": 39,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 552,
+            "y": 375,
+            "w": 150,
+            "h": 105,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 2,
+            "bco": 22551,
+            "pic2": 65535,
+            "bco2": 2024,
+            "pco": 59391,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "P",
+            "txt_maxl": 5,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  bt10.txt=\"Enabled\"\n  bt11.txt=\"Enabled\"\n  va0.val=4\n  print \"\u00c9\" // Ascii 201\n  printh FF\n  bt1.val=1\n  bt3.val=1\n  vSpdRunSpindle.val=h1.val\n  vSpdRunAxis.val=h0.val\n  if(vaAxisId.val==1)\n  {\n    bt10.val=1\n    bt11.val=1\n    pageSplash.vaSpEnabled.val=1\n    pageSplash.vaAxisEnabledZ.val=1\n    if(pageSplash.vaKeepEnabled.val==0)\n    {\n      // Spindle will be disabled when Teensy routine finishes\n      pageSplash.vaSpEnabled.val=0\n      // Z axis disabled when Teensy routine finishes\n      pageSplash.vaAxisEnabledZ.val=0\n    }\n  }else if(vaAxisId.val==2)\n  {\n    bt10.val=1\n    bt11.val=1\n    pageSplash.vaSpEnabled.val=1\n    pageSplash.vaAxisEnabledX.val=1\n    if(pageSplash.vaKeepEnabled.val==0)\n    {\n      // Spindle will be disabled when Teensy routine finishes\n      pageSplash.vaSpEnabled.val=0\n      // Z axis disabled when Teensy routine finishes\n      pageSplash.vaAxisEnabledX.val=0\n    }\n  }else if(vaAxisId.val==3)\n  {\n    bt10.val=1\n    bt11.val=1\n    pageSplash.vaSpEnabled.val=1\n    pageSplash.vAxisEnabledM3.val=1\n    if(pageSplash.vaKeepEnabled.val==0)\n    {\n      // Spindle will be disabled when Teensy routine finishes\n      pageSplash.vaSpEnabled.val=0\n      // Z axis disabled when Teensy routine finishes\n      pageSplash.vAxisEnabledM3.val=0\n    }\n  }else if(vaAxisId.val==4)\n  {\n    bt10.val=1\n    bt11.val=1\n    pageSplash.vaSpEnabled.val=1\n    pageSplash.vAxisEnabledM4.val=1\n    if(pageSplash.vaKeepEnabled.val==0)\n    {\n      // Spindle will be disabled when Teensy routine finishes\n      pageSplash.vaSpEnabled.val=0\n      // Z axis disabled when Teensy routine finishes\n      pageSplash.vAxisEnabledM4.val=0\n    }\n  }\n}else if(va0.val==4)\n{\n  bt3.val=1\n}else\n{\n  bt3.val=0\n}"
+        }
+    },
+    "Variable (int32) va0": {
+        "Attributes": {
+            "id": 40,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Dual-state Button bt1": {
+        "Attributes": {
+            "id": 41,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 248,
+            "y": 375,
+            "w": 150,
+            "h": 105,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 4,
+            "bco": 22551,
+            "pic2": 65535,
+            "bco2": 63488,
+            "pco": 59391,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "X",
+            "txt_maxl": 4,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val>1)\n{\n  print \"S\" // Ascii 83\n  printh FF\n  va0.val=0\n}\nbt0.bco=22551\nbt0.val=0\nbt2.bco=22551\nbt2.val=0\nbt3.bco=22551\nbt3.val=0\nbt1.bco=22551\nbt1.val=0"
+        }
+    },
+    "Variable (string) vaZAmp": {
+        "Attributes": {
+            "id": 42,
+            "vscope": 0,
+            "txt": "22",
+            "txt_maxl": 10
+        }
+    },
+    "Variable (string) vaXAmp": {
+        "Attributes": {
+            "id": 43,
+            "vscope": 0,
+            "txt": "11",
+            "txt_maxl": 10
+        }
+    },
+    "Variable (string) vaSpd_Spindle": {
+        "Attributes": {
+            "id": 44,
+            "vscope": 0,
+            "txt": "0",
+            "txt_maxl": 10
+        }
+    },
+    "Variable (string) vaSpd_Axis": {
+        "Attributes": {
+            "id": 45,
+            "vscope": 0,
+            "txt": "0",
+            "txt_maxl": 10
+        }
+    },
+    "Variable (string) vaSpAmp": {
+        "Attributes": {
+            "id": 46,
+            "vscope": 0,
+            "txt": "0",
+            "txt_maxl": 10
+        }
+    },
+    "Variable (int32) vaId": {
+        "Attributes": {
+            "id": 47,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaAxisId": {
+        "Attributes": {
+            "id": 48,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Text t11": {
+        "Attributes": {
+            "id": 49,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 202,
+            "y": 278,
+            "w": 25,
+            "h": 35,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "d",
+            "txt_maxl": 8,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click t101,0"
+        }
+    },
+    "Text t21": {
+        "Attributes": {
+            "id": 50,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 202,
+            "y": 319,
+            "w": 24,
+            "h": 35,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "k",
+            "txt_maxl": 8,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Variable (int32) vaTemp": {
+        "Attributes": {
+            "id": 51,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaMod": {
+        "Attributes": {
+            "id": 52,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Dual-state Button bt0": {
+        "Attributes": {
+            "id": 53,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 400,
+            "y": 375,
+            "w": 150,
+            "h": 105,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 2,
+            "bco": 22551,
+            "pic2": 65535,
+            "bco2": 2016,
+            "pco": 59391,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "G",
+            "txt_maxl": 6,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  va0.val=3\n  print \"\u00ce\" // Ascii 206\n  print dp\n  printh FF\n  bt0.val=1\n  bt1.val=1\n}else if(va0.val==3)\n{\n  bt0.val=1\n}else\n{\n  bt0.val=0\n}"
+        }
+    },
+    "Text t14": {
+        "Attributes": {
+            "id": 54,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 406,
+            "y": 78,
+            "w": 20,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "X",
+            "txt_maxl": 1,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click r2,0"
+        }
+    },
+    "Variable (int32) vaRadial_Axial": {
+        "Attributes": {
+            "id": 55,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (string) vaSpeedTemp": {
+        "Attributes": {
+            "id": 56,
+            "vscope": 0,
+            "txt": "newtxt",
+            "txt_maxl": 10
+        }
+    },
+    "Text t7": {
+        "Attributes": {
+            "id": 57,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 479,
+            "y": 78,
+            "w": 47,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "M3",
+            "txt_maxl": 2,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click r3,0"
+        }
+    },
+    "Text t9": {
+        "Attributes": {
+            "id": 58,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 273,
+            "y": 142,
+            "w": 133,
+            "h": 35,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "M3 Radius",
+            "txt_maxl": 20,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t40": {
+        "Attributes": {
+            "id": 59,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 407,
+            "y": 142,
+            "w": 119,
+            "h": 35,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 65395,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "0",
+            "txt_maxl": 6,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  if(vaAxisId.val==3)\n  {\n    pageNumberPad.va0.val=688\n  }else\n  {\n    pageNumberPad.va0.val=664\n  }\n  pageNumberPad.t0.txt=t40.txt\n  pageNumberPad.vaDecimal.val=1\n  pageNumberPad.vaMinus.val=0\n  pageNumberPad.vaTxtLength.val=6\n  page pageNumberPad\n}"
+        }
+    },
+    "Text t8": {
+        "Attributes": {
+            "id": 60,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 344,
+            "y": 259,
+            "w": 110,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Spindle",
+            "txt_maxl": 15,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click t19,0"
+        }
+    },
+    "Text t10": {
+        "Attributes": {
+            "id": 61,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 344,
+            "y": 284,
+            "w": 110,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Revolutions",
+            "txt_maxl": 15,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click t19,0"
+        }
+    },
+    "Text t19": {
+        "Attributes": {
+            "id": 62,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 344,
+            "y": 316,
+            "w": 110,
+            "h": 35,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 65395,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "0",
+            "txt_maxl": 6,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  pageNumberPad.va0.val=600\n  pageNumberPad.t0.txt=t19.txt\n  pageNumberPad.vaDecimal.val=1\n  pageNumberPad.vaMinus.val=0\n  pageNumberPad.vaTxtLength.val=6\n  page pageNumberPad\n}"
+        }
+    },
+    "Variable (string) vaSpindleRevx": {
+        "Attributes": {
+            "id": 63,
+            "vscope": 0,
+            "txt": "newtxt",
+            "txt_maxl": 10
+        }
+    },
+    "Variable (int32) vaSpd_M4": {
+        "Attributes": {
+            "id": 64,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaSpd_Z": {
+        "Attributes": {
+            "id": 65,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaSpd_X": {
+        "Attributes": {
+            "id": 66,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaSpd_M3": {
+        "Attributes": {
+            "id": 67,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Text t23": {
+        "Attributes": {
+            "id": 68,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 611,
+            "y": 333,
+            "w": 50,
+            "h": 35,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Dual-state Button bt11": {
+        "Attributes": {
+            "id": 69,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 695,
+            "y": 78,
+            "w": 105,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 64430,
+            "pic2": 65535,
+            "bco2": 22551,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Disabled",
+            "txt_maxl": 9,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  if(vaAxisId.val==1) //Z axis\n  {\n    pageSplash.vEnaDis_Id.val=1 // Z axis\n    if(bt11.val==1) // Enable stepper\n    {\n      pageSplash.vaAxisEnabledZ.val=1\n      bt11.txt=\"Enabled\"\n      print \"^\"// Ascii 94\n      print pageSplash.vEnaDis_Id.val\n      printh FF\n    }else // Disable stepper\n    {\n      pageSplash.vaAxisEnabledZ.val=0\n      // gkZEnable=0\n      bt11.txt=\"Disabled\"\n      print \"_\" // Ascii 95\n      print pageSplash.vEnaDis_Id.val\n      printh FF\n    }\n  }else if(vaAxisId.val==2) //X axis\n  {\n    pageSplash.vEnaDis_Id.val=2 // X axis\n    if(bt11.val==1) // Enable stepper\n    {\n      pageSplash.vaAxisEnabledX.val=1\n      bt11.txt=\"Enabled\"\n      print \"^\" // Ascii 94\n      print pageSplash.vEnaDis_Id.val\n      printh FF\n    }else // Disable stepper\n    {\n      pageSplash.vaAxisEnabledX.val=0\n      // gkXEnable=0\n      bt11.txt=\"Disabled\"\n      print \"_\" // Ascii 95\n      print pageSplash.vEnaDis_Id.val\n      printh FF\n    }\n  }else if(vaAxisId.val==3) // M3 axis\n  {\n    pageSplash.vEnaDis_Id.val=3 // M3 axis\n    if(bt11.val==1) // Enable stepper\n    {\n      pageSplash.vAxisEnabledM3.val=1\n      bt11.txt=\"Enabled\"\n      print \"^\"// Ascii 94\n      print pageSplash.vEnaDis_Id.val\n      printh FF\n    }else // Disable stepper\n    {\n      pageSplash.vAxisEnabledM3.val=0\n      //  gkM3Enable=0\n      bt11.txt=\"Disabled\"\n      print \"_\" // Ascii 95\n      print pageSplash.vEnaDis_Id.val\n      printh FF\n    }\n  }else if(vaAxisId.val==4) // M4 axis\n  {\n    pageSplash.vEnaDis_Id.val=4 // M4 axis\n    if(bt11.val==1) // Enable stepper\n    {\n      pageSplash.vAxisEnabledM4.val=1\n      bt11.txt=\"Enabled\"\n      print \"^\"// Ascii 94\n      print pageSplash.vEnaDis_Id.val\n      printh FF\n    }else // Disable stepper\n    {\n      pageSplash.vAxisEnabledM4.val=0\n      //   gkM4Enable=0\n      bt11.txt=\"Disabled\"\n      print \"_\" // Ascii 95\n      print pageSplash.vEnaDis_Id.val\n      printh FF\n    }\n  }\n}else\n{\n  if(vaAxisId.val==1) //Z axis\n  {\n    if(pageSplash.vaKeepEnabled.val==0)\n    {\n      bt11.val=1\n    }else\n    {\n      bt11.val=pageSplash.vaAxisEnabledZ.val\n    }\n  }else if(vaAxisId.val==2) //X axis\n  {\n    if(pageSplash.vaKeepEnabled.val==0)\n    {\n      bt11.val=1\n    }else\n    {\n      bt11.val=pageSplash.vaAxisEnabledX.val\n    }\n  }else if(vaAxisId.val==3) // M3 axis\n  {\n    if(pageSplash.vaKeepEnabled.val==0)\n    {\n      bt11.val=1\n    }else\n    {\n      bt11.val=pageSplash.vAxisEnabledM3.val\n    }\n  }else if(vaAxisId.val==4) // M4 axis\n  {\n    if(pageSplash.vaKeepEnabled.val==0)\n    {\n      bt11.val=1\n    }else\n    {\n      bt11.val=pageSplash.vAxisEnabledM4.val\n    }\n  }\n}"
+        }
+    },
+    "Variable (int32) vaShift_0": {
+        "Attributes": {
+            "id": 70,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaShift_8": {
+        "Attributes": {
+            "id": 71,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaShift_16": {
+        "Attributes": {
+            "id": 72,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaShift_24": {
+        "Attributes": {
+            "id": 73,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vSpdRunAxis": {
+        "Attributes": {
+            "id": 74,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vSpdRunSpindle": {
+        "Attributes": {
+            "id": 75,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Dual-state Button bt8": {
+        "Attributes": {
+            "id": 76,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 220,
+            "y": 78,
+            "w": 105,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 22551,
+            "pic2": 65535,
+            "bco2": 2016,
+            "pco": 59391,
+            "pco2": 43008,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Synchro",
+            "txt_maxl": 9,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  wepo bt8.val,4\n  if(bt8.val==1) // Synchronize M3 and Spindle\n  {\n    r3.bco=55715\n    bt8.bco=55715\n    tsw r3,0\n    if(r3.val==1)\n    {\n      r3.val=0\n      click r1,0\n      delay=150\n    }\n    // Synchro max value check\n    //    if(bt8.val==1) // Synchronize M3 and Spindle\n    //    {\n    //      repo sys0,796 //M3 maxSpeed\n    //      sys0=sys0*10000\n    //      sys1=n51.val*h1.val*pageSplash.vSynchroVal_M.val\n    //      if(sys0<sys1)\n    //      {\n    //        n51.bco=63488\n    //      }else\n    //      {\n    //        n51.bco=65501\n    //      }\n    //    }else\n    //    {\n    //      n51.bco=65501\n    //    }\n  }else // Don't synchronize\n  {\n    n51.bco=65501\n    r3.bco=65535\n    bt8.bco=22551\n    tsw r3,1 // Enable M3\n  }\n  print \"\u00b2\"// Ascii 94\n  print bt8.val\n  printh FF\n  delay=100\n}else  // Axis Running: reset to prior\n{\n  repo bt8.val,4\n  if(bt8.val==1) // M3 and Spindle synchronized\n  {\n    r3.bco=55715\n    bt8.bco=55715\n  }else // Not synchronized\n  {\n    r3.bco=65535\n    bt8.bco=22551\n  }\n}"
+        }
+    },
+    "Text t2": {
+        "Attributes": {
+            "id": 77,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 110,
+            "y": 78,
+            "w": 105,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 65395,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "0",
+            "txt_maxl": 6,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  pageNumberPad.va0.val=24\n  pageNumberPad.t0.txt=pageSplash.vSynchro_Main.txt\n  pageNumberPad.vaDecimal.val=1\n  pageNumberPad.vaMinus.val=1\n  pageNumberPad.vaTxtLength.val=6\n  page pageNumberPad\n}"
+        }
+    },
+    "Variable (string) vaSynchroColor": {
+        "Attributes": {
+            "id": 78,
+            "vscope": 0,
+            "txt": "newtxt",
+            "txt_maxl": 10
+        }
+    },
+    "Button b2": {
+        "Attributes": {
+            "id": 79,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 720,
+            "y": 2,
+            "w": 80,
+            "h": 70,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "font": 6,
+            "bco": 22551,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 59391,
+            "pco2": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "...",
+            "txt_maxl": 6,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  pageSplash.vaPageId.val=dp\n  page pageMore\n}"
+        }
+    },
+    "Progress Bar jProgress": {
+        "Attributes": {
+            "id": 80,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 96,
+            "y": 364,
+            "w": 605,
+            "h": 10,
+            "effect": 0,
+            "sta": 0,
+            "dez": 0,
+            "val": 1,
+            "dis": 25,
+            "bpic": 65535,
+            "ppic": 65535
+        }
+    },
+    "Variable (int32) vaK": {
+        "Attributes": {
+            "id": 81,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Text t100": {
+        "Attributes": {
+            "id": 82,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 230,
+            "y": 236,
+            "w": 90,
+            "h": 35,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 65395,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "0",
+            "txt_maxl": 6,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  pageNumberPad.va0.val=644\n  pageNumberPad.t0.txt=t100.txt\n  pageNumberPad.vaDecimal.val=1\n  pageNumberPad.vaMinus.val=0\n  pageNumberPad.vaTxtLength.val=6\n  page pageNumberPad\n}"
+        }
+    },
+    "Text t101": {
+        "Attributes": {
+            "id": 83,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 230,
+            "y": 278,
+            "w": 90,
+            "h": 35,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 65395,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "0",
+            "txt_maxl": 6,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(va0.val==0)\n{\n  pageNumberPad.va0.val=468\n  pageNumberPad.t0.txt=t101.txt\n  pageNumberPad.vaDecimal.val=1\n  pageNumberPad.vaMinus.val=0\n  pageNumberPad.vaTxtLength.val=6\n  page pageNumberPad\n}"
+        }
+    },
+    "Text t103": {
+        "Attributes": {
+            "id": 84,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 230,
+            "y": 319,
+            "w": 90,
+            "h": 35,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 54970,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 6,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Variable (int32) vaN": {
+        "Attributes": {
+            "id": 85,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaD": {
+        "Attributes": {
+            "id": 86,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Text t16": {
+        "Attributes": {
+            "id": 87,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 358,
+            "y": 210,
+            "w": 100,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "newtxt",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Button bPlus_1": {
+        "Attributes": {
+            "id": 88,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 167,
+            "w": 80,
+            "h": 27,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 58984,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 0,
+            "val": 0,
+            "txt": "+",
+            "txt_maxl": 1,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Press Event": "if(h1.val<h1.maxval)\n{\n  h1.val++\n  click h1,0\n}"
+        }
+    },
+    "Button bMinus_1": {
+        "Attributes": {
+            "id": 89,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 420,
+            "w": 80,
+            "h": 27,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 58984,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 0,
+            "val": 0,
+            "txt": "-",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Press Event": "if(h1.val>h1.minval)\n{\n  h1.val--\n  click h1,0\n}"
+        }
+    },
+    "Button bMinus_0": {
+        "Attributes": {
+            "id": 90,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 720,
+            "y": 420,
+            "w": 80,
+            "h": 27,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 58984,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 0,
+            "val": 0,
+            "txt": "-",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Press Event": "if(h0.val>h0.minval)\n{\n  h0.val--\n  click h0,0\n}"
+        }
+    },
+    "Button bPlus_0": {
+        "Attributes": {
+            "id": 91,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 720,
+            "y": 167,
+            "w": 80,
+            "h": 27,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 58984,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 0,
+            "val": 0,
+            "txt": "+",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Press Event": "if(h0.val<h0.maxval)\n{\n  h0.val++\n  click h0,0\n}"
+        }
+    }
+}

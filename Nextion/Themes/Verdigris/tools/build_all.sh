@@ -26,4 +26,12 @@ mkdir -p $S/Move $S/Sync $S/MultiSync
 cp out/multi_base.png out/multi_normal.png out/multi_pressed.png out/preview_multi.png $S/MultiSync/
 cp out/move_base.png out/move_normal.png out/move_pressed.png out/preview_move.png $S/Move/
 cp out/sync_base.png out/sync_normal.png out/sync_pressed.png out/preview_sync.png $S/Sync/
+# the remaining pages, themed by rule from the RE314 layout (gen_auto.py + page_auto_cfg.py)
+AUTO="pageRec:Recip pageRose:Rose pageGrk:GreekKey pageProgram:Program pageMore:More pageBE:BeginEnd pageSpindle:Setup-Spindle pageZ:Setup-Z pageX:Setup-X pageAlternateX:Setup-AltX pageMotor_3:Setup-Motor3 pageMotor_4:Setup-Motor4 pageLimits:Setup-Limits pageReturns:Setup-Returns pageIni:Setup-Ini pageEEPROM:Setup-EEPROM pageFileList:Popup-FileList pageError:Popup-Error"
+for pair in $AUTO; do
+  page=${pair%%:*}; dir=${pair##*:}
+  rm -rf out/auto && mkdir -p out/auto
+  python3 gen_auto.py out/auto "$page"
+  mkdir -p "$S/$dir" && cp out/auto/* "$S/$dir/"
+done
 echo "Done. Pictures are in ../screens and ../common"

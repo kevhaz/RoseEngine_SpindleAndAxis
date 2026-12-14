@@ -1,0 +1,1202 @@
+{
+    "Page pageX": {
+        "Attributes": {
+            "id": 0,
+            "vscope": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "w": 800,
+            "effect": 0,
+            "lockobj": 0,
+            "up": 255,
+            "down": 255,
+            "left": 255,
+            "right": 255,
+            "sta": 1,
+            "bco": 65501
+        },
+        "Events": {
+            "Preinitialize Event": "pageSplash.vaConfigPageId.val=dp\npageNumberPad.vPrimaryPage.val=dp\nrepo pageX.vaXaltX.val,188\nif(pageX.vaXaltX.val==1)\n{\n  page pageAlternateX\n}\nvis t11,0\n// Enable for showing position.  Must also be enabled on Teensy\n//vis t52,0\n/////////////////////////\nif(pageSplash.vMotorCount.val<5)\n{\n  vis b0,0\n}\ntsw c2,0\ntsw c3,0\n//////////////////////////////////////////////////////////////////////////////////////////////\n// Steps/360\nrepo vaTemp.val,484\ncov vaTemp.val,t9.txt,0\n// Distance/360\nrepo t10.txt,488\n///////////////////////////////////\n// X Microsteps\nrepo n0.val,564\n// X Polarity\nrepo vaShift.val,176\nvaPolarity_X.val=vaShift.val&0x00FF0000>>16\nif(vaPolarity_X.val!=0)\n{\n  r8.val=0\n  r9.val=1\n}else\n{\n  r8.val=1\n  r9.val=0\n}\n// Leadscrew Hand\nrepo sys1,252\nvHand_X.val=sys1&0x0000FF00>>8\nif(vHand_X.val==0)\n{\n  r0.val=1\n  r1.val=0\n}else\n{\n  r0.val=0\n  r1.val=1\n}\nprint \"b\" // Ascii 98\nprinth FF\ndelay=100"
+        }
+    },
+    "Text t7": {
+        "Attributes": {
+            "id": 1,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 295,
+            "y": 395,
+            "w": 111,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Left Hand",
+            "txt_maxl": 15,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click r0,0"
+        }
+    },
+    "Text t50": {
+        "Attributes": {
+            "id": 2,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 208,
+            "y": 79,
+            "w": 90,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "X Axis",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t4": {
+        "Attributes": {
+            "id": 3,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 463,
+            "y": 79,
+            "w": 80,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 21162,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Alt X",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Checkbox c0": {
+        "Attributes": {
+            "id": 4,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 160,
+            "y": 79,
+            "w": 50,
+            "h": 50,
+            "effect": 0,
+            "style": 2,
+            "bco": 65535,
+            "pco": 0,
+            "val": 1
+        },
+        "Events": {
+            "Touch Release Event": "c0.val=1"
+        }
+    },
+    "Checkbox c1": {
+        "Attributes": {
+            "id": 5,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 410,
+            "y": 79,
+            "w": 50,
+            "h": 50,
+            "effect": 0,
+            "style": 2,
+            "bco": 65535,
+            "pco": 0,
+            "val": 0
+        },
+        "Events": {
+            "Touch Release Event": "pageX.vaXaltX.val=1\nwepo pageX.vaXaltX.val,188\ndelay=10\nprint \"\u00f3\" //Ascii 243\nprint pageX.vaXaltX.val\nprinth FF\ndelay=100\npage pageAlternateX"
+        }
+    },
+    "Checkbox c2": {
+        "Attributes": {
+            "id": 6,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 298,
+            "y": 79,
+            "w": 50,
+            "h": 50,
+            "effect": 0,
+            "style": 2,
+            "bco": 54970,
+            "pco": 0,
+            "val": 1
+        }
+    },
+    "Checkbox c3": {
+        "Attributes": {
+            "id": 7,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 544,
+            "y": 79,
+            "w": 50,
+            "h": 50,
+            "effect": 0,
+            "style": 2,
+            "bco": 54970,
+            "pco": 0,
+            "val": 0
+        }
+    },
+    "Text t1": {
+        "Attributes": {
+            "id": 8,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 65,
+            "w": 800,
+            "h": 5,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 528,
+            "pco": 429,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t5": {
+        "Attributes": {
+            "id": 9,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 690,
+            "y": 0,
+            "w": 110,
+            "h": 480,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 2636,
+            "pco": 429,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t51": {
+        "Attributes": {
+            "id": 10,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 0,
+            "y": 0,
+            "w": 110,
+            "h": 480,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 2636,
+            "pco": 429,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t9": {
+        "Attributes": {
+            "id": 11,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 313,
+            "y": 215,
+            "w": 192,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 65395,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "0",
+            "txt_maxl": 3,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "pageNumberPad.va0.val=484\npageNumberPad.t0.txt=t9.txt\npageNumberPad.vaDecimal.val=0\npageNumberPad.vaMinus.val=0\npageNumberPad.vaTxtLength.val=3\npage pageNumberPad"
+        }
+    },
+    "Text t10": {
+        "Attributes": {
+            "id": 12,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 313,
+            "y": 275,
+            "w": 192,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 65395,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "0",
+            "txt_maxl": 6,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "pageNumberPad.va0.val=488\npageNumberPad.t0.txt=t10.txt\npageNumberPad.vaDecimal.val=1\npageNumberPad.vaMinus.val=0\npageNumberPad.vaTxtLength.val=6\npage pageNumberPad"
+        }
+    },
+    "Text t33": {
+        "Attributes": {
+            "id": 13,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 310,
+            "y": 335,
+            "w": 42,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "High",
+            "txt_maxl": 4,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click r8,0"
+        }
+    },
+    "Radio r8": {
+        "Attributes": {
+            "id": 14,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 359,
+            "y": 335,
+            "w": 50,
+            "h": 50,
+            "effect": 0,
+            "bco": 65535,
+            "pco": 0,
+            "val": 0
+        },
+        "Events": {
+            "Touch Release Event": "/////////////////////////////////////////////////////////////////////////////////////////////////////////////\nvaPolarity_X.val=0\nr8.val=1\nr9.val=0\n//wepo vaPolarity_X.val,916\n////////////////////////////////////////////////////////////////\nrepo sys1,176\nvaShift_24.val=sys1&0xFF000000>>24 // 1\n//vaShift_16.val=sys1&0x00FF0000>>16  //  2\nvaShift_8.val=sys1&0x0000FF00>>8    // 3\nvaShift_0.val=sys1&0x000000FF  //4\nvaShift_16.val=vaPolarity_X.val\nsys0=vaShift_24.val<<8|vaShift_16.val<<8|vaShift_8.val<<8|vaShift_0.val\nwepo sys0,176\ndelay=50\n///////////////////////////////////////////////\nprint \"\u00da\" //Ascii 218\nprint vaPolarity_X.val\nprinth FF\n/////////////////////////////////////////////"
+        }
+    },
+    "Text t34": {
+        "Attributes": {
+            "id": 15,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 412,
+            "y": 335,
+            "w": 42,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Low",
+            "txt_maxl": 3,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click r9,0"
+        }
+    },
+    "Radio r9": {
+        "Attributes": {
+            "id": 16,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 456,
+            "y": 335,
+            "w": 50,
+            "h": 50,
+            "effect": 0,
+            "bco": 65535,
+            "pco": 0,
+            "val": 1
+        },
+        "Events": {
+            "Touch Release Event": "/////////////////////////////////////////////////////////////////////////////////////////////////////////////\nvaPolarity_X.val=1\nr8.val=0\nr9.val=1\n//wepo vaPolarity_X.val,916\n////////////////////////////////////////////////////////////////\nrepo sys1,176\nvaShift_24.val=sys1&0xFF000000>>24 // 1\n//vaShift_16.val=sys1&0x00FF0000>>16  //  2\nvaShift_8.val=sys1&0x0000FF00>>8    // 3\nvaShift_0.val=sys1&0x000000FF  //4\nvaShift_16.val=vaPolarity_X.val\nsys0=vaShift_24.val<<8|vaShift_16.val<<8|vaShift_8.val<<8|vaShift_0.val\nwepo sys0,176\ndelay=50\n///////////////////////////////////////////////\nprint \"\u00da\" //Ascii 218\nprint vaPolarity_X.val\nprinth FF\n/////////////////////////////////////////////"
+        }
+    },
+    "Variable (int32) vaPolarity_X": {
+        "Attributes": {
+            "id": 17,
+            "vscope": 0,
+            "val": 1
+        }
+    },
+    "Variable (int32) vaTemp": {
+        "Attributes": {
+            "id": 18,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Text t60": {
+        "Attributes": {
+            "id": 19,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 517,
+            "y": 155,
+            "w": 155,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 54970,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t61": {
+        "Attributes": {
+            "id": 20,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 517,
+            "y": 215,
+            "w": 155,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 54970,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t62": {
+        "Attributes": {
+            "id": 21,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 517,
+            "y": 275,
+            "w": 155,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 54970,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t63": {
+        "Attributes": {
+            "id": 22,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 517,
+            "y": 335,
+            "w": 155,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 54970,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Button b1": {
+        "Attributes": {
+            "id": 23,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 694,
+            "y": 69,
+            "w": 105,
+            "h": 65,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 7705,
+            "pic2": 65535,
+            "bco2": 63488,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Limits",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageLimits"
+        }
+    },
+    "Button b2": {
+        "Attributes": {
+            "id": 24,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 694,
+            "y": 138,
+            "w": 105,
+            "h": 65,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 7705,
+            "pic2": 65535,
+            "bco2": 63488,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Returns",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageReturns"
+        }
+    },
+    "Button b3": {
+        "Attributes": {
+            "id": 25,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 694,
+            "y": 207,
+            "w": 105,
+            "h": 65,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 7705,
+            "pic2": 65535,
+            "bco2": 63488,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "More",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageMore"
+        }
+    },
+    "Button b4": {
+        "Attributes": {
+            "id": 26,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 2,
+            "y": 207,
+            "w": 105,
+            "h": 65,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 7705,
+            "pic2": 65535,
+            "bco2": 63488,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Motor 3",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageMotor_3"
+        }
+    },
+    "Button b5": {
+        "Attributes": {
+            "id": 27,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 2,
+            "y": 138,
+            "w": 105,
+            "h": 65,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 2016,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "X Axis",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Button b6": {
+        "Attributes": {
+            "id": 28,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 2,
+            "y": 69,
+            "w": 105,
+            "h": 65,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 7705,
+            "pic2": 65535,
+            "bco2": 63488,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Z Axis",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageZ"
+        }
+    },
+    "Button b7": {
+        "Attributes": {
+            "id": 29,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 2,
+            "y": 2,
+            "w": 105,
+            "h": 65,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 7705,
+            "pic2": 65535,
+            "bco2": 63488,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Spindle",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageSpindle"
+        }
+    },
+    "Text t24": {
+        "Attributes": {
+            "id": 30,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 146,
+            "y": 275,
+            "w": 150,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Distance/360",
+            "txt_maxl": 12,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t2": {
+        "Attributes": {
+            "id": 31,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 146,
+            "y": 155,
+            "w": 150,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Microsteps",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t3": {
+        "Attributes": {
+            "id": 32,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 146,
+            "y": 215,
+            "w": 150,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Steps/360",
+            "txt_maxl": 9,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t30": {
+        "Attributes": {
+            "id": 33,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 146,
+            "y": 335,
+            "w": 150,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Polarity",
+            "txt_maxl": 8,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t0": {
+        "Attributes": {
+            "id": 34,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 110,
+            "y": 10,
+            "w": 577,
+            "h": 42,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 1,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Preferences: X Axis",
+            "txt_maxl": 20,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Variable (int32) vaXaltX": {
+        "Attributes": {
+            "id": 35,
+            "vscope": 1,
+            "val": 0
+        }
+    },
+    "Button b0": {
+        "Attributes": {
+            "id": 36,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 2,
+            "y": 276,
+            "w": 105,
+            "h": 65,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 7705,
+            "pic2": 65535,
+            "bco2": 63488,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Motor 4",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageMotor_4"
+        }
+    },
+    "Number n0": {
+        "Attributes": {
+            "id": 37,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 313,
+            "y": 155,
+            "w": 192,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 6,
+            "bco": 65395,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "val": 0,
+            "lenth": 0,
+            "format": 0,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "pageNumberPad.va0.val=564\ncov n0.val,pageNumberPad.t0.txt,0\npageNumberPad.vaDecimal.val=0\npageNumberPad.vaMinus.val=0\npageNumberPad.vaTxtLength.val=6\npage pageNumberPad"
+        }
+    },
+    "Variable (int32) vaShift": {
+        "Attributes": {
+            "id": 38,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaShift_0": {
+        "Attributes": {
+            "id": 39,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaShift_8": {
+        "Attributes": {
+            "id": 40,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaShift_16": {
+        "Attributes": {
+            "id": 41,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaShift_24": {
+        "Attributes": {
+            "id": 42,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Text t6": {
+        "Attributes": {
+            "id": 43,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 146,
+            "y": 395,
+            "w": 150,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Leadscrew",
+            "txt_maxl": 9,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Radio r0": {
+        "Attributes": {
+            "id": 44,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 414,
+            "y": 395,
+            "w": 50,
+            "h": 50,
+            "effect": 0,
+            "bco": 65535,
+            "pco": 0,
+            "val": 0
+        },
+        "Events": {
+            "Touch Release Event": "vHand_X.val=0\nr0.val=1\nr1.val=0\nrepo sys1,252\nvaShift_24.val=sys1&0xFF000000>>24 // M3\nvaShift_16.val=sys1&0x00FF0000>>16  //AltX\n//vHand_X.val=sys1&0x0000FF00>>8    //  X\nvaShift_0.val=sys1&0x000000FF  // Z\nsys0=vaShift_24.val<<8|vaShift_16.val<<8|vHand_X.val<<8|vaShift_0.val\nwepo sys0,252"
+        }
+    },
+    "Text t8": {
+        "Attributes": {
+            "id": 45,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 473,
+            "y": 395,
+            "w": 111,
+            "h": 50,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65501,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "Right Hand",
+            "txt_maxl": 15,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "click r1,0"
+        }
+    },
+    "Radio r1": {
+        "Attributes": {
+            "id": 46,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 592,
+            "y": 395,
+            "w": 50,
+            "h": 50,
+            "effect": 0,
+            "bco": 65535,
+            "pco": 0,
+            "val": 1
+        },
+        "Events": {
+            "Touch Release Event": "vHand_X.val=1\nr0.val=0\nr1.val=1\nrepo sys1,252\nvaShift_24.val=sys1&0xFF000000>>24 // M3\nvaShift_16.val=sys1&0x00FF0000>>16  //AltX\n//vHand_X.val=sys1&0x0000FF00>>8    //  X\nvaShift_0.val=sys1&0x000000FF  // Z\nsys0=vaShift_24.val<<8|vaShift_16.val<<8|vHand_X.val<<8|vaShift_0.val\nwepo sys0,252"
+        }
+    },
+    "Text t11": {
+        "Attributes": {
+            "id": 47,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 664,
+            "y": 409,
+            "w": 68,
+            "h": 26,
+            "effect": 0,
+            "sta": 1,
+            "style": 2,
+            "key": 255,
+            "font": 5,
+            "bco": 54970,
+            "pco": 0,
+            "xcen": 2,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Variable (int32) vHand_X": {
+        "Attributes": {
+            "id": 48,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Button b10": {
+        "Attributes": {
+            "id": 49,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 694,
+            "y": 2,
+            "w": 105,
+            "h": 65,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 7705,
+            "pic2": 65535,
+            "bco2": 63488,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "Back",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "page pageSplash.vaPageId.val"
+        }
+    }
+}

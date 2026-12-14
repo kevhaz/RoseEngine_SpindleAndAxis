@@ -1,0 +1,497 @@
+{
+    "Page pageFileList": {
+        "Attributes": {
+            "id": 0,
+            "vscope": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "w": 800,
+            "effect": 0,
+            "lockobj": 0,
+            "up": 255,
+            "down": 255,
+            "left": 255,
+            "right": 255,
+            "sta": 0
+        },
+        "Events": {
+            "Preinitialize Event": "vis t2,0\nvis t13,0\nvaCurrentIndex.val=0\nvaFileCount.val=99\nvaMaxIndex.val=92\nprint \"N\" // Ascii 78\nprint vaCurrentIndex.val\nprinth FF\nvis tFileName,0\nif(pageNumberPad.vaPageCaller.val==9) // pageProgram\n{\n  tFileName.txt=pageProgram.tFileName.txt\n}else if(pageNumberPad.vaPageCaller.val==3)// pageIndex\n{\n  tFileName.txt=pageIndex.tFileName.txt\n}else //pageIni\n{\n  tFileName.txt=pageIni.tFileName.txt\n}"
+        }
+    },
+    "Hotspot m0": {
+        "Attributes": {
+            "id": 1,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 444,
+            "y": 125,
+            "w": 304,
+            "h": 51,
+            "effect": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(pageNumberPad.vaPageCaller.val==9) // pageGrkFile\n{\n  page pageProgram\n}else if(pageNumberPad.vaPageCaller.val==3)// pageIndex\n{\n  page pageIndex\n}else //pageIni\n{\n  page pageIni\n}"
+        }
+    },
+    "Text tFileName": {
+        "Attributes": {
+            "id": 2,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 480,
+            "y": 142,
+            "w": 225,
+            "h": 42,
+            "effect": 0,
+            "sta": 1,
+            "style": 3,
+            "key": 255,
+            "font": 0,
+            "bco": 65395,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 15,
+            "isbr": 1,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(pageNumberPad.vaPageCaller.val==9) // pageGrkFile\n{\n  page pageProgram\n}else if(pageNumberPad.vaPageCaller.val==3)// pageIndex\n{\n  page pageIndex\n}else //pageIni\n{\n  page pageIni\n}"
+        }
+    },
+    "Text t20_panel": {
+        "Attributes": {
+            "id": 3,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 458,
+            "y": 176,
+            "w": 280,
+            "h": 304,
+            "effect": 0,
+            "sta": 1,
+            "style": 1,
+            "key": 255,
+            "borderc": 0,
+            "borderw": 2,
+            "font": 0,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Button b52": {
+        "Attributes": {
+            "id": 4,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 666,
+            "y": 230,
+            "w": 70,
+            "h": 195,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 5,
+            "bco": 65001,
+            "pic2": 65535,
+            "bco2": 2016,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t21": {
+        "Attributes": {
+            "id": 5,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 462,
+            "y": 178,
+            "w": 200,
+            "h": 43,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65467,
+            "pco": 0,
+            "xcen": 0,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 15,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "tFileName.txt=t21.txt\nif(pageNumberPad.vaPageCaller.val==9) // pageProgram\n{\n  wepo tFileName.txt,126 // EEProm 126-139\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageProgram\n}else if(pageNumberPad.vaPageCaller.val==3)// pageIndex\n{\n  wepo tFileName.txt,112 // EEProm 112-125\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageIndex\n}else  // pageIni\n{\n  pageIni.tFileName.txt=tFileName.txt\n  page pageIni\n}"
+        }
+    },
+    "Text t22": {
+        "Attributes": {
+            "id": 6,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 462,
+            "y": 220,
+            "w": 200,
+            "h": 43,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65467,
+            "pco": 0,
+            "xcen": 0,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 15,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "tFileName.txt=t22.txt\nif(pageNumberPad.vaPageCaller.val==9) // pageProgram\n{\n  wepo tFileName.txt,126 // EEProm 126-139\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageProgram\n}else if(pageNumberPad.vaPageCaller.val==3)// pageIndex\n{\n  wepo tFileName.txt,112 // EEProm 112-125\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageIndex\n}else  // pageIni\n{\n  pageIni.tFileName.txt=tFileName.txt\n  page pageIni\n}"
+        }
+    },
+    "Text t23": {
+        "Attributes": {
+            "id": 7,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 462,
+            "y": 263,
+            "w": 200,
+            "h": 43,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65467,
+            "pco": 0,
+            "xcen": 0,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 15,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "tFileName.txt=t23.txt\nif(pageNumberPad.vaPageCaller.val==9) // pageProgram\n{\n  wepo tFileName.txt,126 // EEProm 126-139\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageProgram\n}else if(pageNumberPad.vaPageCaller.val==3)// pageIndex\n{\n  wepo tFileName.txt,112 // EEProm 112-125\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageIndex\n}else  // pageIni\n{\n  pageIni.tFileName.txt=tFileName.txt\n  page pageIni\n}"
+        }
+    },
+    "Text t24": {
+        "Attributes": {
+            "id": 8,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 462,
+            "y": 306,
+            "w": 200,
+            "h": 43,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65467,
+            "pco": 0,
+            "xcen": 0,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 15,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "tFileName.txt=t24.txt\nif(pageNumberPad.vaPageCaller.val==9) // pageProgram\n{\n  wepo tFileName.txt,126 // EEProm 126-139\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageProgram\n}else if(pageNumberPad.vaPageCaller.val==3)// pageIndex\n{\n  wepo tFileName.txt,112 // EEProm 112-125\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageIndex\n}else  // pageIni\n{\n  pageIni.tFileName.txt=tFileName.txt\n  page pageIni\n}"
+        }
+    },
+    "Text t25": {
+        "Attributes": {
+            "id": 9,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 462,
+            "y": 349,
+            "w": 200,
+            "h": 43,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65467,
+            "pco": 0,
+            "xcen": 0,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 15,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "tFileName.txt=t25.txt\nif(pageNumberPad.vaPageCaller.val==9) // pageProgram\n{\n  wepo tFileName.txt,126 // EEProm 126-139\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageProgram\n}else if(pageNumberPad.vaPageCaller.val==3)// pageIndex\n{\n  wepo tFileName.txt,112 // EEProm 112-125\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageIndex\n}else  // pageIni\n{\n  pageIni.tFileName.txt=tFileName.txt\n  page pageIni\n}"
+        }
+    },
+    "Text t26": {
+        "Attributes": {
+            "id": 10,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 462,
+            "y": 390,
+            "w": 200,
+            "h": 43,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65467,
+            "pco": 0,
+            "xcen": 0,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 15,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "tFileName.txt=t26.txt\nif(pageNumberPad.vaPageCaller.val==9) // pageProgram\n{\n  wepo tFileName.txt,126 // EEProm 126-139\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageProgram\n}else if(pageNumberPad.vaPageCaller.val==3)// pageIndex\n{\n  wepo tFileName.txt,112 // EEProm 112-125\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageIndex\n}else  // pageIni\n{\n  pageIni.tFileName.txt=tFileName.txt\n  page pageIni\n}"
+        }
+    },
+    "Text t27": {
+        "Attributes": {
+            "id": 11,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 463,
+            "y": 435,
+            "w": 200,
+            "h": 43,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 6,
+            "bco": 65467,
+            "pco": 0,
+            "xcen": 0,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "",
+            "txt_maxl": 15,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "tFileName.txt=t27.txt\nif(pageNumberPad.vaPageCaller.val==9) // pageProgram\n{\n  wepo tFileName.txt,126 // EEProm 126-139\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageProgram\n}else if(pageNumberPad.vaPageCaller.val==3)// pageIndex\n{\n  wepo tFileName.txt,112 // EEProm 112-125\n  print \"\u00be\" //Ascii 190\n  print tFileName.txt\n  printh FF\n  page pageIndex\n}else  // pageIni\n{\n  pageIni.tFileName.txt=tFileName.txt\n  page pageIni\n}"
+        }
+    },
+    "Button b50": {
+        "Attributes": {
+            "id": 12,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 666,
+            "y": 177,
+            "w": 70,
+            "h": 56,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 5,
+            "bco": 64835,
+            "pic2": 65535,
+            "bco2": 2016,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "\u00c7",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "if(vaCurrentIndex.val>0)\n{\n  vaCurrentIndex.val--\n  print \"N\" // Ascii 78\n  print vaCurrentIndex.val\n  printh FF\n}"
+        }
+    },
+    "Button b51": {
+        "Attributes": {
+            "id": 13,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 666,
+            "y": 422,
+            "w": 70,
+            "h": 56,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 5,
+            "bco": 64835,
+            "pic2": 65535,
+            "bco2": 2016,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "\u00c8",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "vaMaxIndex.val=vaFileCount.val-7\nif(vaCurrentIndex.val<vaMaxIndex.val)\n{\n  vaCurrentIndex.val++\n  print \"N\" // Ascii 78\n  print vaCurrentIndex.val\n  printh FF\n}"
+        }
+    },
+    "Timer tm0": {
+        "Attributes": {
+            "id": 14,
+            "vscope": 0,
+            "tim": 400,
+            "en": 1
+        }
+    },
+    "Text t2": {
+        "Attributes": {
+            "id": 15,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 65,
+            "y": 211,
+            "w": 100,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "newtxt",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Text t13": {
+        "Attributes": {
+            "id": 16,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 63,
+            "y": 171,
+            "w": 100,
+            "h": 30,
+            "effect": 0,
+            "sta": 1,
+            "style": 0,
+            "key": 255,
+            "font": 0,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 1,
+            "pw": 0,
+            "txt": "newtxt",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        }
+    },
+    "Variable (int32) vaCurrentIndex": {
+        "Attributes": {
+            "id": 17,
+            "vscope": 0,
+            "val": 0
+        }
+    },
+    "Variable (int32) vaFileCount": {
+        "Attributes": {
+            "id": 18,
+            "vscope": 0,
+            "val": 99
+        }
+    },
+    "Variable (int32) vaMaxIndex": {
+        "Attributes": {
+            "id": 19,
+            "vscope": 0,
+            "val": 0
+        }
+    }
+}

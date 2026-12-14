@@ -1,0 +1,92 @@
+{
+    "Page pageError": {
+        "Attributes": {
+            "id": 0,
+            "vscope": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "w": 800,
+            "effect": 0,
+            "lockobj": 0,
+            "up": 255,
+            "down": 255,
+            "left": 255,
+            "right": 255,
+            "sta": 0
+        }
+    },
+    "Text t_Error_255": {
+        "Attributes": {
+            "id": 1,
+            "vscope": 1,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 94,
+            "y": 188,
+            "w": 613,
+            "h": 123,
+            "effect": 0,
+            "sta": 1,
+            "style": 1,
+            "key": 255,
+            "borderc": 0,
+            "borderw": 2,
+            "font": 6,
+            "bco": 65535,
+            "pco": 0,
+            "xcen": 1,
+            "ycen": 0,
+            "pw": 0,
+            "txt": "Value must be less than 255.",
+            "txt_maxl": 43,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "vis t_Error_255,0"
+        }
+    },
+    "Button bOK": {
+        "Attributes": {
+            "id": 2,
+            "vscope": 0,
+            "drag": 0,
+            "sendkey": 0,
+            "aph": 127,
+            "x": 335,
+            "y": 232,
+            "w": 110,
+            "h": 60,
+            "effect": 0,
+            "sta": 1,
+            "style": 4,
+            "font": 6,
+            "bco": 50712,
+            "pic2": 65535,
+            "bco2": 1024,
+            "pco": 0,
+            "pco2": 65535,
+            "xcen": 1,
+            "ycen": 1,
+            "val": 0,
+            "txt": "OK",
+            "txt_maxl": 10,
+            "isbr": 0,
+            "spax": 0,
+            "spay": 0
+        },
+        "Events": {
+            "Touch Release Event": "pageNumberPad.t0.txt=vaValue.txt\npage pageNumberPad"
+        }
+    },
+    "Variable (string) vaValue": {
+        "Attributes": {
+            "id": 3,
+            "vscope": 1,
+            "txt": "18",
+            "txt_maxl": 10
+        }
+    }
+}
