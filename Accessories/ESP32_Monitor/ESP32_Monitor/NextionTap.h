@@ -26,6 +26,11 @@ struct Status {
   uint32_t strayFF = 0;         // single 0xFF terminators: the Nextion->Teensy direction (wrong wire)
   uint32_t overflows = 0;       // over-long frames discarded
   char alarmText[48] = "";      // what raised the alarm
+  // Timing of the current (or last) run, for elapsed time and the time-remaining estimate.
+  uint32_t runStartMs = 0;      // when the run started (0 = no run yet)
+  uint32_t runEndMs = 0;        // when it finished or stopped (0 = still going)
+  uint32_t refMs = 0;           // reference point for the progress rate
+  int refProgress = 0;
   // Event flags, set when something worth a notification happens; the sketch clears them after reporting.
   bool evFinished = false;
   bool evAlarm = false;
@@ -72,7 +77,29 @@ class Tap {
 
   // Call regularly: a run with no progress for a while is treated as idle again (machine stopped by hand).
   void tick(uint32_t nowMs) {
-    if (st.state == RunState::Running && nowMs - st.lastProgressMs > 120000UL) st.state = RunState::Idle;
+    if (st.state == RunState::Running && nowMs - st.lastProgressMs > 120000UL) {
+      st.state = RunState::Idle;
+      st.runEndMs = st.lastProgressMs;
+    }
+  }
+
+  // Seconds since the run started (to when it ended, if it has). 0 if there hasn't been a run.
+  uint32_t elapsedSeconds(uint32_t nowMs) const {
+    if (!st.runStartMs) return 0;
+    return ((st.runEndMs ? st.runEndMs : nowMs) - st.runStartMs) / 1000;
+  }
+
+  // Estimated seconds until the run finishes, from how fast progress has moved since the run started.
+  // -1 when there isn't enough to go on yet (under 2% of movement or 10 seconds), or no run is going.
+  long etaSeconds(uint32_t nowMs) const {
+    if (st.state != RunState::Running || st.progress < 0) return -1;
+    int moved = st.progress - st.refProgress;
+    uint32_t span = st.lastProgressMs - st.refMs;
+    if (moved < 2 || span < 10000UL) return -1;
+    double msPerPercent = (double)span / moved;
+    double remainMs = (100 - st.progress) * msPerPercent - (double)(nowMs - st.lastProgressMs);
+    if (remainMs < 0) remainMs = 0;
+    return (long)(remainMs / 1000.0 + 0.5);
   }
 
   // True when the wire looks swapped: plenty of single-FF frames and no real commands.
@@ -124,17 +151,26 @@ class Tap {
         st.state = RunState::Running;
         st.evStarted = true;
         st.alarmText[0] = 0;
+        st.runStartMs = nowMs ? nowMs : 1;
+        st.runEndMs = 0;
+        st.refMs = nowMs;
+        st.refProgress = p;
+      } else if (st.state == RunState::Running && p < st.progress) {
+        st.refMs = nowMs;        // progress went backwards (a new pass): measure the rate afresh
+        st.refProgress = p;
       }
       st.progress = p;
       if (p >= 100 && st.state == RunState::Running) {
         st.state = RunState::Finished;
         st.evFinished = true;
+        st.runEndMs = nowMs;
       }
       return;
     }
     // Warning colour 55715 on a button background or text: ELFOS's E-stop / limit signal
     if (strstr(obj, ".bco=55715") || strstr(obj, ".pco=55715")) {
       if (st.state != RunState::Alarm) {
+        if (st.state == RunState::Running) st.runEndMs = nowMs;
         st.state = RunState::Alarm;
         st.evAlarm = true;
         strncpy(st.alarmText, "E-stop or limit switch", sizeof(st.alarmText) - 1);
@@ -145,6 +181,7 @@ class Tap {
     if (startsWith(obj, "bt0.val=0") && st.state == RunState::Running) {
       st.state = RunState::Finished;
       st.evFinished = true;
+      st.runEndMs = nowMs;
       return;
     }
   }

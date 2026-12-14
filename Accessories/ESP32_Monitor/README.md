@@ -35,6 +35,16 @@ you. It's also a standalone file, `web/builder.html`, that works in any browser 
 Without the J20 link, you download the file and copy it to the microSD card. With it, **Send to rose engine** saves
 it on the card directly.
 
+## Workshop display
+
+`/display` is a full-screen page for a screen by the lathe:
+- big-type progress and the time left, with the time the cut should finish;
+- a chime when it finishes;
+- a flashing red alarm on an E-stop or limit switch.
+
+Open it in any browser, or set up an old single-board computer to show it on an HDMI screen at power-on. See
+`tinker/README.md` for the ASUS Tinker Board.
+
 ## Sending files to the rose engine
 
 This is the one thing the monitor sends to the controller, and only when you press **Send to rose engine** in the

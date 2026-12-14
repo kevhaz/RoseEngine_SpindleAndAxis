@@ -27,6 +27,7 @@
 #endif
 #include "page.h"        // the web page (HTML in a string)
 #include "builder_page.h" // the Program Builder, gzipped (made by web/build.py)
+#include "display_page.h" // the workshop display, gzipped (made by web/build.py)
 #include "ElfosLink.h"    // the J20 file link to the Teensy
 
 // ---- pins (Heltec Wireless Stick Lite V1) ----
@@ -62,16 +63,16 @@ static void notify(const char *title, const char *msg, const char *tags) {
 static void handleStatus() {
   const elfos::Status &s = tap.st;
   uint32_t now = millis();
-  char json[420];
+  char json[512];
   snprintf(json, sizeof(json),
            "{\"mode\":\"%s\",\"page\":\"%s\",\"state\":\"%s\",\"progress\":%d,"
            "\"sinceProgress\":%lu,\"sinceCommand\":%lu,\"commands\":%lu,\"alarm\":\"%s\","
-           "\"wrongWire\":%s,\"uptime\":%lu,\"rssi\":%d}",
+           "\"wrongWire\":%s,\"uptime\":%lu,\"rssi\":%d,\"elapsed\":%lu,\"eta\":%ld}",
            elfos::modeName(s.page), s.page, elfos::stateName(s.state), s.progress,
            s.lastProgressMs ? (unsigned long)((now - s.lastProgressMs) / 1000) : 0UL,
            s.lastCommandMs ? (unsigned long)((now - s.lastCommandMs) / 1000) : 0UL,
            (unsigned long)s.commands, s.alarmText, tap.wrongWire() ? "true" : "false",
-           (unsigned long)(now / 1000), WiFi.RSSI());
+           (unsigned long)(now / 1000), WiFi.RSSI(), (unsigned long)tap.elapsedSeconds(now), tap.etaSeconds(now));
   server.sendHeader("Cache-Control", "no-store");
   server.send(200, "application/json", json);
 }
@@ -152,16 +153,18 @@ static void handleSend() {
 
 // The Program Builder: one gzipped page. Every browser in use understands gzip. The ETag lets a phone that
 // already has this version skip the download.
-void handleBuilder() {
-  if (server.header("If-None-Match") == BUILDER_ETAG) {
+static void sendGz(const uint8_t *gz, size_t len, const char *etag) {
+  if (server.header("If-None-Match") == etag) {
     server.send(304);
     return;
   }
   server.sendHeader("Content-Encoding", "gzip");
-  server.sendHeader("ETag", BUILDER_ETAG);
+  server.sendHeader("ETag", etag);
   server.sendHeader("Cache-Control", "no-cache");   // always check the ETag, so a re-flash shows at once
-  server.send_P(200, "text/html", (const char*)BUILDER_GZ, BUILDER_GZ_LEN);
+  server.send_P(200, "text/html", (const char*)gz, len);
 }
+void handleBuilder() { sendGz(BUILDER_GZ, BUILDER_GZ_LEN, BUILDER_ETAG); }
+void handleDisplay() { sendGz(DISPLAY_GZ, DISPLAY_GZ_LEN, DISPLAY_ETAG); }
 
 void setup() {
   Serial.begin(115200);
@@ -188,6 +191,7 @@ void setup() {
   server.on("/", [] { server.send(200, "text/html", PAGE_HTML); });
   server.on("/status", handleStatus);
   server.on("/builder", handleBuilder);
+  server.on("/display", handleDisplay);
   server.on("/api/link", HTTP_GET, handleLink);
   server.on("/api/exists", HTTP_GET, handleExists);
   server.on("/api/send", HTTP_POST, handleSend);

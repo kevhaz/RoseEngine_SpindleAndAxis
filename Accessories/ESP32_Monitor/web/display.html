@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELFOS Workshop Display</title>
+<style>
+:root{--pat:#1d3f38;--pat2:#2b574d;--gold:#f3d78a;--ivory:#f7f0dc;--mut:#9cc7b8;--red:#b3261e;--green:#2f7a3b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;cursor:none}
+body{background:radial-gradient(circle at 30% 15%,#3a7266 0,var(--pat) 65%);color:var(--gold);
+  font-family:Georgia,"DejaVu Serif","Times New Roman",serif;display:flex;flex-direction:column;transition:background .6s}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:2.2vh 3.5vw 0}
+.brand{font-variant:small-caps;letter-spacing:.3vw;font-size:3.2vh;color:var(--mut)}
+#clock{font-size:6vh;font-variant-numeric:tabular-nums;color:var(--ivory)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 3.5vw 3vh}
+.row{display:flex;align-items:baseline;gap:2.5vw;flex-wrap:wrap}
+#mode{font-size:9vh;font-variant:small-caps;letter-spacing:.2vw;color:var(--ivory)}
+#state{font:700 4.2vh system-ui,"DejaVu Sans",sans-serif;padding:.6vh 1.6vw;border-radius:1.4vh;background:#0e1f19;
+  border:.35vh solid #8a6216;letter-spacing:.1vw}
+#pct{font-size:31vh;line-height:.95;font-variant-numeric:tabular-nums;margin:1vh 0 2vh;color:var(--gold);
+  text-shadow:0 .6vh 0 #00000055}
+.bar{height:6.5vh;border-radius:3.3vh;background:#0e1f19;border:.4vh solid #8a6216;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(#f6dc92,#d9ad4f 55%,#a57a24);transition:width .8s}
+#left{font-size:7vh;margin-top:3vh;color:var(--ivory);font-variant-numeric:tabular-nums}
+#sub{font-size:3.6vh;margin-top:1.2vh;color:var(--mut);font-variant-numeric:tabular-nums}
+.foot{display:flex;justify-content:space-between;padding:0 3.5vw 1.8vh;font:2vh system-ui,"DejaVu Sans",sans-serif;color:#6f8f84}
+/* states */
+body.finished{background:radial-gradient(circle at 30% 15%,#3f8a4b 0,#173a20 70%)}
+body.finished #state{background:var(--green);color:#fff;border-color:#bfe5c4}
+body.finished #fill{background:linear-gradient(#bfe5c4,#5fae69)}
+body.stopped{animation:alarm 1.2s steps(2) infinite}
+body.stopped #state{background:var(--red);color:#fff;border-color:#ffb4a8}
+body.stopped #fill{background:#ff6a5a}
+@keyframes alarm{0%{background:#7a1711}50%{background:#2a0705}}
+body.idle main{opacity:.75}
+body.idle #pct{font-size:20vh;color:var(--mut)}
+body.lost main,body.lost .top{filter:grayscale(1) brightness(.6)}
+#banner{position:fixed;left:0;right:0;bottom:8vh;text-align:center;font:600 4vh system-ui,"DejaVu Sans",sans-serif;
+  color:#fff;display:none}
+#banner span{background:#000c;padding:1vh 2vw;border-radius:1vh}
+body.lost #banner,body.wrong #banner{display:block}
+body.dim{filter:brightness(.35)}
+</style></head>
+<body class="idle">
+<div class="top"><div class="brand">ELFOS · Rose Engine</div><div id="clock">--:--</div></div>
+<main>
+ <div class="row"><div id="mode">Waiting</div><div id="state">IDLE</div></div>
+ <div id="pct">--</div>
+ <div class="bar"><div id="fill"></div></div>
+ <div id="left">&nbsp;</div>
+ <div id="sub">&nbsp;</div>
+</main>
+<div class="foot"><span id="link">Connecting…</span><span id="wifi"></span></div>
+<div id="banner"><span id="bannerText"></span></div>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const two = n => String(n).padStart(2, '0');
+  const clock = d => `${two(d.getHours())}:${two(d.getMinutes())}`;
+  function dur(s) {
+    s = Math.max(0, Math.round(s));
+    if (s < 60) return `${s} s`;
+    const m = Math.round(s / 60);
+    if (m < 60) return `${m} min`;
+    return `${Math.floor(m / 60)} h ${two(m % 60)} min`;
+  }
+
+  // ---- sound (the kiosk starts Chromium with autoplay allowed; elsewhere it may stay silent) ----
+  let ac = null;
+  function tone(freq, start, len, vol) {
+    try {
+      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + start;
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len + 0.05);
+    } catch (e) {}
+  }
+  const chime = () => { tone(784, 0, .9, .25); tone(1047, .35, 1.4, .25); };
+  const alarm = () => { for (let i = 0; i < 6; i++) tone(i % 2 ? 660 : 880, i * .28, .24, .35); };
+
+  // ---- state ----
+  let last = null, lastOk = Date.now(), alarmSince = 0, lastAlarmBeep = 0, quietSince = Date.now();
+  function show(s) {
+    const st = s.state;   // Idle, Running, Finished, Stopped
+    const cls = st === 'Running' ? 'running' : st === 'Finished' ? 'finished' : st === 'Stopped' ? 'stopped' : 'idle';
+    document.body.classList.remove('running', 'finished', 'stopped', 'idle', 'lost');
+    document.body.classList.add(cls);
+    document.body.classList.toggle('wrong', !!s.wrongWire);
+    if (s.wrongWire) $('bannerText').textContent = 'The monitor is hearing the touchscreen’s side of the cable: check its wiring.';
+
+    const hasRun = s.progress >= 0;
+    $('mode').textContent = hasRun ? (s.mode || 'ELFOS') : 'Waiting';
+    $('state').textContent = st === 'Stopped' ? 'STOPPED' : st.toUpperCase();
+    $('pct').textContent = hasRun ? `${s.progress}%` : '--';
+    $('fill').style.width = (hasRun ? Math.max(0, Math.min(100, s.progress)) : 0) + '%';
+
+    const now = new Date();
+    if (st === 'Running') {
+      if (s.eta >= 0) {
+        const done = new Date(now.getTime() + s.eta * 1000);
+        $('left').textContent = `${dur(s.eta)} left · done about ${clock(done)}`;
+      } else $('left').textContent = 'Working out the time left…';
+      $('sub').textContent = `Running for ${dur(s.elapsed)}`;
+    } else if (st === 'Finished') {
+      $('left').textContent = 'Finished';
+      $('sub').textContent = s.elapsed ? `Took ${dur(s.elapsed)}` : '';
+    } else if (st === 'Stopped') {
+      $('left').textContent = s.alarm || 'E-stop or limit switch';
+      $('sub').textContent = s.elapsed ? `Stopped after ${dur(s.elapsed)} at ${s.progress}%` : '';
+    } else {
+      $('left').textContent = hasRun ? 'Ready' : 'Ready: start a cut on the touchscreen';
+      $('sub').textContent = '';
+    }
+
+    // sounds on changes
+    const prev = last ? last.state : null;
+    if (prev && prev !== st) {
+      if (st === 'Finished') chime();
+      if (st === 'Stopped') { alarm(); alarmSince = lastAlarmBeep = Date.now(); }
+    }
+    // keep reminding about a stop every minute, for ten minutes
+    if (st === 'Stopped' && alarmSince && Date.now() - alarmSince < 600000 && Date.now() - lastAlarmBeep > 60000) {
+      alarm(); lastAlarmBeep = Date.now();
+    }
+    if (st !== 'Stopped') alarmSince = 0;
+
+    // dim the screen after half an hour with nothing happening
+    if (st === 'Running' || st === 'Stopped' || !last || prev !== st) quietSince = Date.now();
+    document.body.classList.toggle('dim', Date.now() - quietSince > 30 * 60000);
+
+    $('wifi').textContent = s.rssi ? `Wi-Fi ${s.rssi} dBm` : '';
+    $('link').textContent = 'Monitor connected';
+    last = s;
+  }
+
+  async function poll() {
+    try {
+      const r = await fetch('/status', { cache: 'no-store' });
+      const s = await r.json();
+      lastOk = Date.now();
+      show(s);
+    } catch (e) {
+      if (Date.now() - lastOk > 5000) {
+        document.body.classList.add('lost');
+        $('bannerText').textContent = 'Can’t reach the monitor. Is the ESP32 powered and on Wi-Fi?';
+        $('link').textContent = 'No contact';
+      }
+    }
+  }
+  function tick() { $('clock').textContent = clock(new Date()); }
+  tick(); setInterval(tick, 1000);
+  poll(); setInterval(poll, 1000);
+  // a click or key anywhere unlocks sound in browsers that need it
+  addEventListener('pointerdown', () => tone(1, 0, .01, 0.0001));
+  addEventListener('keydown', () => tone(1, 0, .01, 0.0001));
+}
+</script>
+</body></html>

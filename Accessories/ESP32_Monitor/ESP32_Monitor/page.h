@@ -28,7 +28,7 @@ static const char PAGE_HTML[] = R"HTML(<!DOCTYPE html>
 <div class="plate"><div class="mode" id="mode">-</div><div class="state" id="state">Idle</div></div>
 <div class="plate"><div class="pct" id="pct">--</div><div class="bar"><div class="fill" id="fill"></div></div></div>
 <div class="small" id="info">Connecting...</div>
-<p style="text-align:center;margin-top:22px"><a href="/builder" style="color:#f3d78a;font-variant:small-caps;font-size:17px;letter-spacing:1px">Program Builder ▸</a></p>
+<p style="text-align:center;margin-top:22px"><a href="/builder" style="color:#f3d78a;font-variant:small-caps;font-size:17px;letter-spacing:1px">Program Builder ▸</a> &nbsp;·&nbsp; <a href="/display" style="color:#f3d78a;font-variant:small-caps;font-size:17px;letter-spacing:1px">Workshop display ▸</a></p>
 </div><script>
 const $=id=>document.getElementById(id);
 async function poll(){

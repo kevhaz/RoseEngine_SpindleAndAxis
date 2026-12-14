@@ -74,6 +74,45 @@ int main() {
     t.tick(now + 130000);
     CHECK(t.st.state == RunState::Idle);
   }
+  {  // time remaining: a steady 1% every 6 s
+    Tap t;
+    uint32_t t0 = 500000;
+    auto at = [&](int p, uint32_t ms) { uint32_t n = ms; send(t, "pageRose.jProgress.val=" + std::to_string(p), n); };
+    at(0, t0);
+    CHECK(t.etaSeconds(t0 + 100) == -1);                 // nothing to go on yet
+    at(1, t0 + 6000);
+    CHECK(t.etaSeconds(t0 + 6000) == -1);                // 1% and 6 s: still too little
+    for (int p = 2; p <= 30; p++) at(p, t0 + p * 6000);
+    long eta = t.etaSeconds(t0 + 30 * 6000);
+    CHECK(eta >= 415 && eta <= 425);                     // 70% left at 6 s each = 420 s
+    eta = t.etaSeconds(t0 + 30 * 6000 + 4000);           // 4 s since the last step: 4 s less to go
+    CHECK(eta >= 411 && eta <= 421);
+    CHECK(t.elapsedSeconds(t0 + 30 * 6000) == 180);
+    for (int p = 31; p <= 100; p++) at(p, t0 + p * 6000);
+    CHECK(t.st.state == RunState::Finished);
+    CHECK(t.etaSeconds(t0 + 700000) == -1);              // finished: no estimate
+    CHECK(t.elapsedSeconds(t0 + 999000) == 600);         // elapsed stops at the finish
+  }
+  {  // time remaining: progress starts again from 0 for a second pass
+    Tap t;
+    uint32_t base = 900000;
+    auto at = [&](int p, uint32_t ms) { uint32_t n = ms; send(t, "pageRose.jProgress.val=" + std::to_string(p), n); };
+    for (int p = 0; p <= 90; p += 10) at(p, base + p * 1000);
+    at(0, base + 200000);                                // second pass, after a long pause
+    for (int p = 10; p <= 50; p += 10) at(p, base + 200000 + p * 2000);
+    long eta = t.etaSeconds(base + 200000 + 100000);     // this pass: 2 s per %, 50% left
+    CHECK(eta >= 95 && eta <= 105);
+  }
+  {  // stopped by an E-stop: elapsed freezes, no estimate
+    Tap t;
+    uint32_t n = 2000000;
+    send(t, "pageMulti.jProgress.val=10", n);
+    uint32_t m = 2030000;
+    send(t, "pageMulti.jProgress.val=40", m);
+    uint32_t k = 2040000;
+    send(t, "pageMulti.bt0.bco=55715", k);
+    CHECK(t.st.state == RunState::Alarm && t.etaSeconds(2100000) == -1 && t.elapsedSeconds(2500000) == 40);
+  }
   printf(fails ? "%d FAILED\n" : "All tests passed\n", fails);
   return fails != 0;
 }
