@@ -20,7 +20,9 @@ component ignores `bco`.
 | One | pageOne | `screens/One` | THEME_ONE_GUIDE.md | Rosette + Holtzapffel D-profile rosette |
 | Index | pageIndex | `screens/Index` | THEME_INDEX_GUIDE.md | Includes progress-bar pictures |
 | Number pad | pageNumberPad | `screens/NumberPad` | THEME_NUMPAD_GUIDE.md | New layout, adds a Delete key (`bDel`) |
-| Move, MultiSync, More, set-up pages | | | | Not started |
+| Move | pageMove | `screens/Move` | THEME_MOVE_GUIDE.md | Cross-slide and brass-rule artwork |
+| Sync | pageSync | `screens/Sync` | THEME_SYNC_GUIDE.md | Second-level menu bar (Sync / Recip / Rose / Greek Key / Program) |
+| MultiSync, More, Recip, Rose, Greek Key, Program, set-up pages | | | | Not started |
 
 **Made for Ed's RE314.HMI (ELFOS v314).** The pictures match its layout, including his ± buttons
 (`bPlus_N` / `bMinus_N`, 80 × 27) and the 80 px slider columns. Two things to raise with Ed:
@@ -50,7 +52,8 @@ Each guide lists, for its page:
 Every picture is made by code, so a change to the layout or the palette is a one-line edit.
 - **Shared code:** `tools/gen_main.py` holds the palette, the drawing helpers (plates, rivets, gears, icons) and the
   RGB565 dithering. It also draws Main.
-- **One script per page:** each other page has its own `gen_<page>.py`.
+- **One script per page:** each other page has its own `gen_<page>.py`. `page_kit.py` holds the pieces the newer
+  pages share (top bar, navigation plates, big buttons, slider columns, enamel plates, rosettes).
 - **Component rectangles:** these sit at the top of each script, copied from the HMI.
 
 ```
