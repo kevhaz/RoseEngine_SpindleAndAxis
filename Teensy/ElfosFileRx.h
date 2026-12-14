@@ -24,13 +24,17 @@
 #pragma once
 #include <Arduino.h>
 #include <SD.h>
+#include <strings.h>   // strcasecmp
 
 namespace ElfosFileRx {
 
 const uint8_t SOH = 0x01;
 const size_t MAX_FILE = 49152;               // the largest Program file the firmware reads is ~2100 short lines
 const uint32_t HEADER_TIMEOUT_MS = 250;
-const uint32_t DATA_TIMEOUT_MS = 1000;       // longest gap allowed between bytes of a file
+// The sender starts the data straight after GO and sends it without pauses. Giving up quickly matters: a request
+// that waited in the buffer through a cut gets its GO after the sender has stopped waiting, and must not hold up
+// the next request for long.
+const uint32_t DATA_TIMEOUT_MS = 200;        // longest wait for the first byte, and between bytes
 const char* const TEMP_NAME = "ELFRX.TMP";
 
 inline uint32_t crc32(const uint8_t* d, size_t n, uint32_t c = 0) {
@@ -106,18 +110,18 @@ inline void receive(Stream& s, char* header) {
   char* name = header;
   char* t1 = strchr(header, '\t');
   char* t2 = t1 ? strchr(t1 + 1, '\t') : nullptr;
-  if (!t1 || !t2) { reply(s, "ERR", "header"); drain(s); return; }
+  if (!t1 || !t2) { reply(s, "ERR", "header"); return; }
   *t1 = 0; *t2 = 0;
   char* end = nullptr;
   unsigned long size = strtoul(t1 + 1, &end, 10);
-  if (*end) { reply(s, "ERR", "header"); drain(s); return; }
+  if (*end) { reply(s, "ERR", "header"); return; }
   uint32_t crc = (uint32_t)strtoul(t2 + 1, &end, 16);
-  if (*end || strlen(t2 + 1) != 8) { reply(s, "ERR", "header"); drain(s); return; }
-  if (!validName(name)) { reply(s, "ERR", "name"); drain(s); return; }
-  if (size < 1 || size > MAX_FILE) { reply(s, "ERR", "size"); drain(s); return; }
+  if (*end || strlen(t2 + 1) != 8) { reply(s, "ERR", "header"); return; }
+  if (!validName(name)) { reply(s, "ERR", "name"); return; }
+  if (size < 1 || size > MAX_FILE) { reply(s, "ERR", "size"); return; }
 
   uint8_t* buf = (uint8_t*)malloc(size);
-  if (!buf) { reply(s, "ERR", "memory"); drain(s); return; }
+  if (!buf) { reply(s, "ERR", "memory"); return; }
   reply(s, "GO");
 
   size_t got = 0;
@@ -126,8 +130,9 @@ inline void receive(Stream& s, char* header) {
     if (s.available()) { buf[got++] = (uint8_t)s.read(); t0 = millis(); }
     else if (millis() - t0 > DATA_TIMEOUT_MS) break;
   }
-  if (got < size) { free(buf); reply(s, "ERR", "timeout"); drain(s); return; }
-  if (crc32(buf, size) != crc) { free(buf); reply(s, "ERR", "crc"); drain(s); return; }
+  // Clear the line before answering, so what's left of a broken transfer isn't read as the next request.
+  if (got < size) { free(buf); drain(s); reply(s, "ERR", "timeout"); return; }
+  if (crc32(buf, size) != crc) { free(buf); drain(s); reply(s, "ERR", "crc"); return; }
 
   // Write to a temporary file, read it back, then swap it in.
   SD.remove(TEMP_NAME);
@@ -164,11 +169,11 @@ inline void poll(Stream& s) {
     if (s.peek() != SOH) { s.read(); continue; }    // not ours, and Serial1 isn't the Nextion: discard
     s.read();
     for (const char* m = "ELF"; *m; m++) {
-      if (readByte(s, HEADER_TIMEOUT_MS) != *m) { drain(s); return; }
+      if (readByte(s, HEADER_TIMEOUT_MS) != *m) { drain(s); return; }   // not a request: ignore it quietly
     }
     int op = readByte(s, HEADER_TIMEOUT_MS);
     char line[64];
-    if (op < 0 || readLine(s, line, sizeof line, HEADER_TIMEOUT_MS) < 0) { reply(s, "ERR", "header"); drain(s); return; }
+    if (op < 0 || readLine(s, line, sizeof line, HEADER_TIMEOUT_MS) < 0) { drain(s); reply(s, "ERR", "header"); return; }
     switch (op) {
       case 'P':
         reply(s, "READY", "1");
@@ -187,7 +192,6 @@ inline void poll(Stream& s) {
         break;
       default:
         reply(s, "ERR", "op");
-        drain(s);
     }
     return;   // one message per loop(), so the Nextion is never kept waiting long
   }
