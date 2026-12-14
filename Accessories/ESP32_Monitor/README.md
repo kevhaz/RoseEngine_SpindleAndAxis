@@ -57,10 +57,10 @@ through, holds the Heltec, and brings J20 on board for later. `hardware/stripboa
 ## Software
 
 1. **Install the board support.** In the Arduino IDE, Boards Manager: install **esp32 by Espressif Systems**. Select
-   the board **Heltec Wireless Stick Lite** and the Heltec's USB serial port. Don't use the generic ESP32 Dev
-   Module: Heltec's V1 boards have a 26 MHz crystal, not the usual 40 MHz. With the wrong board the Serial Monitor
-   shows garbage at 115200 (it's readable at 74880) and Wi-Fi doesn't work. If the Tools menu offers a revision or
-   crystal setting, choose V1 / 26 MHz.
+   the board **Heltec Wireless Stick Lite** and the Heltec's USB serial port, then set **Tools → CPU Frequency** to
+   **80 MHz**. On the V1 board, other CPU speeds gave garbage in the Serial Monitor and no Wi-Fi; 80 MHz fixed both.
+   (Heltec's V1 boards have a 26 MHz crystal rather than the usual 40 MHz, which is probably why.) 80 MHz is plenty
+   for the monitor and uses less power.
 2. **Add your Wi-Fi details.** Copy `secrets_example.h` to `secrets.h` in the sketch folder and put in your
    workshop Wi-Fi name and password. `secrets.h` is kept out of git.
 3. **Upload** `ESP32_Monitor.ino`. The Serial Monitor (115200) prints the address.
