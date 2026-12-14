@@ -14766,6 +14766,7 @@ void SerialInitialize()
 	if (Serial1.available() > 0)
 	{
 		serialId = 1;
+		serial1IsNextion = true;
 #ifdef DEBUG
 		Serial.print("1-serialId: ");
 		Serial.println(serialId);
@@ -14855,7 +14856,7 @@ int SerialAvailable()
 {
 	int serialId = 0;// -1;
 
-	if (Serial1.available() > 0)
+	if (serial1IsNextion && Serial1.available() > 0)
 	{
 		serialId = 1;
 	}
