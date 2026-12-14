@@ -39,6 +39,11 @@ part of the board's 5 V supply. If you later want it powered from the header, me
 **If you pick the wrong signal pin, nothing is harmed:** the page will say it's hearing the touchscreen's side of
 the cable. Move the wire to the other signal pin.
 
+## Daughter board
+
+For a permanent install, `hardware/BUILD.md` has a stripboard daughter board. It passes the Nextion's cable
+through, holds the Heltec, and brings J20 on board for later. `hardware/stripboard.png` shows the layout.
+
 ## Software
 
 1. **Install the board support.** In the Arduino IDE, Boards Manager: install **esp32 by Espressif Systems**. Select
