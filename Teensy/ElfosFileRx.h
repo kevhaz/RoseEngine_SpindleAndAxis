@@ -10,15 +10,18 @@
 //    never changes serialId (the port the firmware talks to the Nextion on).
 //  - It only runs from loop(), so a file can't be written while a cut is running: bytes that arrive during a cut
 //    wait in Serial1's buffer until the cut ends.
-//  - Every message starts with 0x01 "ELF". Any other byte on Serial1 is discarded, so line noise can't be taken
-//    for a Nextion command.
+//  - Every request starts with the bytes 01 1E 1F, then an operation code (10, 11 or 12, all hex). Any other byte
+//    on Serial1 is discarded, so line noise can't be taken for a Nextion command.
+//  - Those bytes are all control characters that ELFOS's command switch ignores (it acts on 41-46 and 58-254). So a
+//    ping sent to a Teensy WITHOUT this code does nothing, and the sender only sends file names or contents after
+//    a ping has been answered.
 //
-// Protocol (text lines end with '\n'; the ESP32 sends a request and waits for one reply line)
-//   0x01 "ELFP"                          -> "ELF:READY 1"                 ping (1 = protocol version)
-//   0x01 "ELFQ" name                     -> "ELF:YES size" | "ELF:NO"     does the file exist?
-//   0x01 "ELFW" name \t size \t crc32hex -> "ELF:GO", then exactly `size` raw bytes,
-//                                           then "ELF:DONE size"
-//   Any failure                          -> "ELF:ERR reason"
+// Protocol (replies are text lines ending in '\n'; the sender sends a request and waits for one reply line)
+//   01 1E 1F 10 '\n'                          -> "ELF:READY 1"               ping (1 = protocol version)
+//   01 1E 1F 11 name '\n'                     -> "ELF:YES size" | "ELF:NO"   does the file exist?
+//   01 1E 1F 12 name \t size \t crc32hex '\n' -> "ELF:GO", then exactly `size` raw bytes,
+//                                               then "ELF:DONE size"
+//   Any failure                              -> "ELF:ERR reason"
 // The file is written to a temporary file, read back and checked against the CRC-32 (the same as zip's), and only
 // then renamed over the old file, so a failed transfer never leaves a half-written Program file.
 #pragma once
@@ -29,6 +32,8 @@
 namespace ElfosFileRx {
 
 const uint8_t SOH = 0x01;
+const uint8_t MAGIC1 = 0x1E, MAGIC2 = 0x1F;
+const uint8_t OP_PING = 0x10, OP_QUERY = 0x11, OP_WRITE = 0x12;
 const size_t MAX_FILE = 49152;               // the largest Program file the firmware reads is ~2100 short lines
 const uint32_t HEADER_TIMEOUT_MS = 250;
 // The sender starts the data straight after GO and sends it without pauses. Giving up quickly matters: a request
@@ -168,17 +173,18 @@ inline void poll(Stream& s) {
   while (s.available()) {
     if (s.peek() != SOH) { s.read(); continue; }    // not ours, and Serial1 isn't the Nextion: discard
     s.read();
-    for (const char* m = "ELF"; *m; m++) {
-      if (readByte(s, HEADER_TIMEOUT_MS) != *m) { drain(s); return; }   // not a request: ignore it quietly
+    if (readByte(s, HEADER_TIMEOUT_MS) != MAGIC1 || readByte(s, HEADER_TIMEOUT_MS) != MAGIC2) {
+      drain(s);   // not a request: ignore it quietly
+      return;
     }
     int op = readByte(s, HEADER_TIMEOUT_MS);
     char line[64];
     if (op < 0 || readLine(s, line, sizeof line, HEADER_TIMEOUT_MS) < 0) { drain(s); reply(s, "ERR", "header"); return; }
     switch (op) {
-      case 'P':
+      case OP_PING:
         reply(s, "READY", "1");
         break;
-      case 'Q': {
+      case OP_QUERY: {
         if (!validName(line)) { reply(s, "ERR", "name"); break; }
         if (!SD.exists(line)) { reply(s, "NO"); break; }
         File f = SD.open(line, FILE_READ);
@@ -187,7 +193,7 @@ inline void poll(Stream& s) {
         replyNum(s, "YES", sz);
         break;
       }
-      case 'W':
+      case OP_WRITE:
         receive(s, line);
         break;
       default:
