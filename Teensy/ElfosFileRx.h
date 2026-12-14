@@ -4,8 +4,9 @@
 // straight to the Teensy's microSD card, so the card doesn't have to be moved.
 //
 // How it fits into ELFOS
-//  - It's only active when the Nextion is NOT on Serial1 (SerialInitialize records this in serial1IsNextion).
-//    With a Nextion on Serial1, nothing here runs and the firmware behaves exactly as before.
+//  - It's only active once the Nextion has been heard on another port (serial1MayBeNextion goes false: at power-up,
+//    or the first time the Nextion sends anything). Until then, and always with a Nextion on Serial1, nothing here
+//    runs and the firmware behaves exactly as before, including finding a slow-starting Nextion on Serial1 later.
 //  - loop() calls ElfosFileRx::poll(Serial1) first. It reads only from Serial1 and replies only on Serial1, so it
 //    never changes serialId (the port the firmware talks to the Nextion on).
 //  - It only runs from loop(), so a file can't be written while a cut is running: bytes that arrive during a cut
