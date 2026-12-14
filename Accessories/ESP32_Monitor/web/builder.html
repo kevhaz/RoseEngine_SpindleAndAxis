@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELFOS Program Builder</title>
+<meta name="claude:search" content="A program builder for the ELFOS rose engine controller: draw Greek key and meander patterns on a grid or build a list of steps, preview the cut on a cylinder or face, and download the Program file for the microSD card. Brass-and-verdigris steampunk styling. Also called a Greek key generator or meander pattern editor.">
+<style>
+:root{--pat:#20443d;--pat2:#2b574d;--pat3:#3a7266;--ivory:#f7f0dc;--ivory2:#e9dfc2;--ink:#2a1a06;--gold:#f3d78a;
+ --brass:linear-gradient(#f6dc92,#d9ad4f 55%,#a57a24);--edge:#4a3208;--red:#9a1f10;--amber:#b8730f;--mut:#cfe3d8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--pat);color:var(--gold);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background-image:radial-gradient(circle at 25% 10%,var(--pat3) 0,var(--pat) 60%);background-attachment:fixed;min-height:100vh}
+h1,h2,.sc{font-family:Georgia,"Times New Roman",serif;font-variant:small-caps;letter-spacing:1px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#0f2622cc;border-bottom:2px solid #8a6216;position:sticky;top:0;z-index:5;backdrop-filter:blur(4px)}
+.top h1{margin:0;font-size:21px;flex:1;white-space:nowrap;text-shadow:1px 1px 0 #000}
+.top a{color:var(--mut);text-decoration:none;font-size:13px}
+.tb{display:flex;gap:6px;flex-wrap:wrap}
+.btn{background:var(--brass);color:var(--ink);border:1.5px solid var(--edge);border-radius:9px;padding:6px 11px;font-weight:600;box-shadow:0 2px 3px #0006;white-space:nowrap}
+.btn:active{transform:translateY(1px);box-shadow:0 1px 1px #0006}
+.btn.ghost{background:#0e1f19;color:var(--gold);border-color:#8a6216}
+.btn.small{padding:3px 8px;font-size:13px}
+.btn[disabled]{opacity:.45}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:14px;max-width:1300px;margin:0 auto}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.right{position:sticky;top:70px;align-self:start}}
+.plate{background:var(--brass);border:2px solid var(--edge);border-radius:14px;padding:12px;color:var(--ink);box-shadow:0 3px 8px #0008}
+.panel{background:var(--ivory);color:var(--ink);border:2px solid #8a6216;border-radius:12px;padding:12px;box-shadow:inset 0 0 0 3px var(--ivory2)}
+.plate h2,.panel h2{margin:0 0 8px;font-size:17px}
+details.plate>summary{cursor:pointer;list-style:none;font-weight:600;display:flex;gap:8px;align-items:center}
+details.plate>summary::before{content:"▸";transition:transform .2s}
+details.plate[open]>summary::before{transform:rotate(90deg)}
+.sum{font-weight:400;font-size:13px;opacity:.8}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.form label,.fl{display:flex;flex-direction:column;font-size:12px;font-weight:600;gap:3px}
+input[type=text],input[type=number],select,textarea{background:#fffaf0;border:1.5px solid #8a6216;border-radius:7px;padding:6px 8px;color:var(--ink);min-width:0;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #1d6a5a;outline-offset:1px}
+input.bad{border-color:var(--red);background:#ffe9e4}
+.seg{display:flex;border:1.5px solid var(--edge);border-radius:8px;overflow:hidden;background:#fffaf0}
+.seg button{flex:1;border:0;background:none;padding:6px 6px;color:var(--ink);font-weight:600;font-size:13px}
+.seg button+button{border-left:1px solid #8a6216}
+.seg button.on{background:#1d4f45;color:var(--gold)}
+.hint{font-size:12px;color:#5b4a2a;margin-top:6px}
+.tabs{display:flex;gap:4px;margin:14px 0 -2px 6px}
+.tabs button{border:2px solid #8a6216;border-bottom:0;border-radius:10px 10px 0 0;background:#0e1f19;color:var(--gold);padding:7px 16px;font-family:Georgia,serif;font-variant:small-caps;font-size:16px;position:relative}
+.tabs button.on{background:var(--ivory);color:var(--ink)}
+.badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font:600 11px/18px system-ui;margin-left:4px;font-variant:normal}
+.badge.w{background:var(--amber)}
+.tabp{border-top-left-radius:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+canvas{display:block;width:100%;touch-action:none;border-radius:9px}
+#draw{background:#163a33;border:2px solid #8a6216;aspect-ratio:4/3;cursor:crosshair}
+#prev{background:#163a33;border:2px solid #8a6216}
+.steps{display:flex;flex-direction:column;gap:6px;max-height:62vh;overflow:auto;padding:2px}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:start;background:#fffaf0;border:1.5px solid #c9b78c;border-radius:10px;padding:7px}
+.step.sel{border-color:#1d6a5a;box-shadow:0 0 0 2px #1d6a5a55}
+.step.err{border-color:var(--red)}
+.chip{width:34px;height:34px;border-radius:50%;background:var(--brass);border:1.5px solid var(--edge);display:grid;place-items:center;font:700 14px Georgia,serif;color:var(--ink)}
+.chip.page{background:#1d4f45;color:var(--gold)}
+.chip.note{background:#e9dfc2}
+.desc{font-weight:600;font-size:14px;cursor:pointer}
+.fields{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.fields .fl{flex:1 1 110px;max-width:220px}
+.fields .fl.wide{flex-basis:100%;max-width:none}
+.ops{display:flex;flex-direction:column;gap:3px}
+.ops button{width:28px;height:24px;border:1px solid #b9a77a;border-radius:6px;background:#f3ead2;color:var(--ink);font-size:13px;line-height:1;padding:0}
+.mtab{border-collapse:collapse;width:100%;font-size:12px}
+.mtab td,.mtab th{padding:2px 3px;text-align:left}
+.mtab select,.mtab input{padding:3px 4px;font-size:12px}
+.probs{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:5px}
+.probs li{padding:6px 9px;border-radius:8px;font-size:13px;cursor:pointer;border-left:5px solid}
+.probs li.error{background:#ffe3dc;border-color:var(--red)}
+.probs li.warn{background:#fff1d6;border-color:var(--amber)}
+.probs li.ok{background:#e0f1e8;border-color:#2f6a22;cursor:default}
+.file{font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;background:#0e1f19;color:#f7e3ad;border-radius:9px;padding:8px 0;max-height:52vh;overflow:auto;counter-reset:ln}
+.file div{padding:0 10px 0 0;white-space:pre;cursor:pointer;display:flex}
+.file div::before{counter-increment:ln;content:counter(ln);width:42px;text-align:right;padding-right:10px;color:#6f8f84;flex:none}
+.file div.auto{color:#9cc7b8;font-style:italic}
+.file div.sel{background:#2d5b51}
+.file div.err{background:#5a1a10}
+.readout{font-size:13px;min-height:19px}
+input[type=range]{width:100%;accent-color:#1d6a5a}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
+.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+@media(min-width:700px){.sheet{align-items:center}}
+.sheet .panel{width:min(640px,100%);max-height:86vh;overflow:auto;border-radius:16px 16px 0 0}
+@media(min-width:700px){.sheet .panel{border-radius:16px}}
+.pal h3{margin:12px 0 6px;font:600 13px system-ui;text-transform:uppercase;letter-spacing:1px;color:#6b5a32}
+.pal .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:7px}
+.pal button{text-align:left;background:#fffaf0;border:1.5px solid #c9b78c;border-radius:10px;padding:8px 10px;color:var(--ink)}
+.pal button b{display:block;font-size:14px}
+.pal button span{font-size:12px;color:#6b5a32}
+.lib{list-style:none;padding:0;margin:0}
+.lib li{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #d8c9a0}
+.lib li b{flex:1}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0e1f19;color:var(--gold);border:1.5px solid #8a6216;border-radius:10px;padding:9px 14px;font-size:14px;display:none;z-index:30;max-width:92vw;box-shadow:0 4px 12px #000a}
+.help{font-size:13px;color:#3d3220}
+.help code{background:#efe4c6;padding:0 4px;border-radius:4px}
+.hidden{display:none!important}
+@media(max-width:699px){
+ .top{padding:8px 10px;gap:6px}.top h1{font-size:18px;flex-basis:100%}
+ .tb{width:100%}.tb .btn{flex:1;padding:6px 4px;font-size:14px}
+ main{padding:10px 8px;gap:10px}
+ .steps{max-height:none;overflow:visible}
+ .step{grid-template-columns:30px minmax(0,1fr) 30px;gap:6px;padding:6px}
+ .chip{width:30px;height:30px;font-size:13px}
+ .tabs button{padding:6px 12px}
+}
+.fields .fl.motor{flex:0 0 92px}
+.fields .fl.amt{flex:1 1 90px}
+</style></head>
+<body>
+<header class="top">
+ <a id="monLink" href="/" class="hidden">◂ Cut monitor</a>
+ <h1>ELFOS Program Builder</h1>
+ <div class="tb">
+  <button class="btn ghost" id="bUndo" title="Undo (Ctrl+Z)">↶ Undo</button>
+  <button class="btn ghost" id="bNew">New…</button>
+  <button class="btn ghost" id="bOpen">Open…</button>
+  <button class="btn ghost" id="bLib">Library</button>
+  <button class="btn" id="bDown">⤓ Download</button>
+ </div>
+ <input type="file" id="fileIn" accept=".txt,.TXT,.prg,.PRG,text/plain" class="hidden">
+</header>
+
+<main>
+ <section class="left">
+  <details class="plate" id="setBox" open>
+   <summary>Settings <span class="sum" id="setSum"></span></summary>
+   <div class="form">
+    <label>File name (8.3)<input type="text" id="sFile" maxlength="12" autocapitalize="characters" spellcheck="false"></label>
+    <div class="fl">Program page: pattern runs<div class="seg" id="sMode"><button data-v="radial">Radial</button><button data-v="axial">Axial</button></div></div>
+    <div class="fl">Values in the file are<div class="seg" id="sUnits"><button data-v="seg">Segments</button><button data-v="act">Actual</button></div></div>
+    <div class="fl">Program page axis<div class="seg" id="sAxis"><button data-v="Z">Z</button><button data-v="X">X</button><button data-v="B">M3</button><button data-v="D">M4</button></div></div>
+    <label id="lLen">Length (one segment)<input type="number" id="sLen" step="any" min="0"></label>
+    <label>Count per 360°<input type="number" id="sCount" step="1" min="1"></label>
+    <label>Patterns to cut<input type="number" id="sPat" step="1" min="1"></label>
+   </div>
+   <div class="hint">These are set on the Nextion's Program page, not in the file. The builder uses them for the preview and the checks.</div>
+  </details>
+
+  <nav class="tabs" id="tabs">
+   <button data-t="draw" class="on">Draw</button><button data-t="steps">Steps</button><button data-t="file">File<span id="fBadge"></span></button>
+  </nav>
+
+  <div class="panel tabp" id="t-draw">
+   <div class="row" style="margin-bottom:8px">
+    <button class="btn small" id="dUndo">↶ Undo</button>
+    <button class="btn small ghost" id="dClear">Clear drawing</button>
+    <span class="spacer"></span>
+    <span class="row" style="gap:6px"><span style="font-size:12px;font-weight:600">Grid</span>
+    <div class="seg" id="dGrid" style="width:150px"><button data-v="1">1</button><button data-v="0.5">½</button><button data-v="0.25">¼</button></div></span>
+   </div>
+   <canvas id="draw"></canvas>
+   <div class="readout" id="dRead"></div>
+   <div class="hint">Drag from anywhere and let go on a grid point to add a move from the brass pen to that point: straight across is <b>S</b>, straight up or down is <b>A</b>, anything else is a diagonal <b>H/V</b>. The faint copies show the repeats either side, so you can see where the next one joins.</div>
+  </div>
+
+  <div class="panel tabp hidden" id="t-steps">
+   <div class="steps" id="stepList"></div>
+   <div class="row" style="margin-top:10px">
+    <button class="btn" id="bAdd">＋ Add step</button>
+    <span class="hint" id="addWhere"></span>
+   </div>
+  </div>
+
+  <div class="panel tabp hidden" id="t-file">
+   <ul class="probs" id="probs"></ul>
+   <div class="file" id="fileView"></div>
+   <div class="row" style="margin-top:10px">
+    <button class="btn" id="bDown2">⤓ Download</button>
+    <button class="btn ghost" id="bCopy">Copy text</button>
+    <button class="btn ghost" id="bEdit">Edit as text…</button>
+   </div>
+   <div class="hint">Lines in <i>italics</i> are worked out for you (WS/WA segment counts and the closing E). Copy the file to the microSD card, then choose it from the Program page's file list.</div>
+  </div>
+ </section>
+
+ <section class="right">
+  <div class="plate">
+   <div class="row"><h2 style="margin:0">Preview</h2><span class="spacer"></span>
+    <div class="seg" id="pView" style="width:190px"><button data-v="cyl">Cylinder</button><button data-v="face">Face</button></div></div>
+   <div class="panel" style="margin-top:10px;padding:8px">
+    <canvas id="prev"></canvas>
+    <div class="row" style="margin-top:8px">
+     <button class="btn small" id="pPlay">▶ Play</button>
+     <input type="range" id="pScrub" min="0" max="1000" value="1000" style="flex:1">
+    </div>
+    <div class="readout" id="pRead"></div>
+    <div class="legend"><span><i style="background:#f7e3ad"></i>cut</span><span><i style="background:repeating-linear-gradient(90deg,#9cc7b8 0 4px,transparent 4px 7px)"></i>cutter out</span><span><i style="background:#ff6a3d"></i>selected step</span><span id="pNote"></span></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<div class="sheet" id="shAdd"><div class="panel pal">
+ <div class="row"><h2 style="margin:0">Add a step</h2><span class="spacer"></span><button class="btn small ghost" data-close>Close</button></div>
+ <div id="palBody"></div>
+</div></div>
+
+<div class="sheet" id="shNew"><div class="panel pal">
+ <div class="row"><h2 style="margin:0">Start from…</h2><span class="spacer"></span><button class="btn small ghost" data-close>Close</button></div>
+ <div class="grid" id="tplList" style="margin-top:10px"></div>
+ <p class="hint">Starting a new program replaces the one on screen. Save it to the Library first if you want to keep it (Undo also brings it back).</p>
+</div></div>
+
+<div class="sheet" id="shLib"><div class="panel">
+ <div class="row"><h2 style="margin:0">Library</h2><span class="spacer"></span><button class="btn small" id="bSave">Save current</button><button class="btn small ghost" data-close>Close</button></div>
+ <p class="hint">Saved in this browser on this device.</p>
+ <ul class="lib" id="libList"></ul>
+</div></div>
+
+<div class="sheet" id="shText"><div class="panel">
+ <div class="row"><h2 style="margin:0">Edit as text</h2><span class="spacer"></span><button class="btn small" id="bApply">Apply</button><button class="btn small ghost" data-close>Cancel</button></div>
+ <p class="hint">Paste or edit a Program file. Apply reads it back into steps; WS, WA and E are worked out again for you.</p>
+ <textarea id="txt" rows="16" spellcheck="false" style="font:13px ui-monospace,Menlo,monospace"></textarea>
+</div></div>
+
+<div class="sheet" id="shAsk"><div class="panel">
+ <h2 id="askTitle">Are you sure?</h2>
+ <div class="help" id="askBody" style="white-space:pre-line"></div>
+ <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn ghost" id="askNo">Cancel</button><button class="btn" id="askYes">OK</button></div>
+</div></div>
+
+<div class="sheet" id="shNotes"><div class="panel">
+ <div class="row"><h2 style="margin:0" id="notesTitle">Opened</h2><span class="spacer"></span><button class="btn small ghost" data-close>OK</button></div>
+ <ul class="probs" id="notesList" style="margin-top:10px"></ul>
+</div></div>
+
+<div id="toast"></div>
+<script>
+// ELFOS Program Builder - core logic (no DOM).
+// Turns a list of friendly "steps" into an ELFOS Program file, reads files back into steps,
+// checks them against the firmware's rules, and traces the cutter path for the preview.
+// Everything here was checked against Ed's firmware (5Rose_C_Methods.ino: GetGreekKeyDataFromSD and
+// Program_FromFile), not just the manual. Where they disagree the firmware wins; see NOTES below.
+//
+// NOTES (firmware behaviour the builder relies on)
+//  - The file is the file: Radial/Axial and Segments/Actual are chosen on the Program page, not in the file.
+//    In Axial mode the firmware swaps A<->S and H<->V, so "S" moves the axis and "A" turns the spindle.
+//  - WS/WA are stored in an int, so they must be whole numbers.
+//  - H and T lines are parsed through a 20-byte buffer: at most 19 characters after the letter.
+//  - A blank line is a Bad Command. The file must end with E. At most 2100 lines are read.
+//  - NT (Index type) is 0 = Divisions, 1 = Degrees (the manual's 1/2 is wrong: BY_DEGREES is 1).
+//  - The firmware re-opens the file and reads from the top for every line, so long files run slowly.
+(function (root) {
+  'use strict';
+
+  const MAX_LINES = 2100;
+  const MAX_COMMENT = 25;
+  const SLOW_LINES = 300;
+
+  // ---- numbers -----------------------------------------------------------------------------------
+  function fmt(n) {
+    if (n === '' || n === null || n === undefined || !isFinite(+n)) return '0';
+    let v = Math.round(+n * 10000) / 10000;
+    if (Object.is(v, -0) || v === 0) return '0';
+    return String(v);
+  }
+  const num = (v, d = 0) => (v === '' || v === null || v === undefined || !isFinite(+v)) ? d : +v;
+  const blank = v => v === '' || v === null || v === undefined;
+
+  // ---- step catalogue ----------------------------------------------------------------------------
+  // Page cards: each field maps to one sub-command letter. A blank field means "leave the page as it is".
+  const PAGES = {
+    index: {
+      letter: 'N', title: 'Index page', run: 'N',
+      fields: [
+        { k: 'id', sub: 'J', label: 'Index set', type: 'select', options: [['', 'as set'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']] },
+        { k: 'type', sub: 'T', label: 'Type', type: 'select', options: [['', 'as set'], ['0', 'Divisions'], ['1', 'Degrees']] },
+        { k: 'size', sub: 'D', label: 'Divisions / degrees', type: 'num' },
+      ]
+    },
+    movepage: {
+      letter: 'F', title: 'Move page', run: 'F',
+      fields: [
+        { k: 'axis', sub: '*', label: 'Axis', type: 'select', options: [['', 'as set'], ['Z', 'Z 1'], ['Y', 'Z 2'], ['X', 'X 1'], ['W', 'X 2'], ['B', 'M3 1'], ['A', 'M3 2'], ['M', 'M4 1'], ['L', 'M4 2']] },
+        { k: 'dist', sub: 'D', label: 'Distance', type: 'num' },
+      ]
+    },
+    sync: {
+      letter: 'G', title: 'Sync page', run: 'G',
+      fields: [
+        { k: 'helix', sub: 'H', label: 'Helix', type: 'select', options: [['', 'as set'], ['0', 'Left hand'], ['1', 'Right hand']] },
+        { k: 'dist', sub: 'D', label: 'Distance', type: 'num' },
+        { k: 'revs', sub: 'R', label: 'Spindle revolutions', type: 'num' },
+      ]
+    },
+    recip: {
+      letter: 'V', title: 'Recip page', run: 'V',
+      fields: [
+        { k: 'ra', sub: 'T', label: 'Radial / Axial', type: 'select', options: [['', 'as set'], ['0', 'Radial'], ['1', 'Axial']] },
+        { k: 'style', sub: 'K', label: 'Style', type: 'select', options: [['', 'as set'], ['1', 'V'], ['2', 'Sawtooth'], ['3', 'Square']] },
+        { k: 'waves', sub: 'W', label: 'Waves', type: 'num' },
+        { k: 'spindle', sub: 'S', label: 'Spindle (amplitude)', type: 'num' },
+        { k: 'axisAmp', sub: 'A', label: 'Axis (amplitude)', type: 'num' },
+      ]
+    },
+    rose: {
+      letter: 'R', title: 'Rose page', run: 'R',
+      fields: [
+        { k: 'n', sub: 'N', label: 'n', type: 'num' },
+        { k: 'd', sub: 'D', label: 'd', type: 'num' },
+        { k: 'revs', sub: 'S', label: 'Spindle revolutions', type: 'num' },
+        { k: 'amp', sub: 'A', label: 'Axis amplitude', type: 'num' },
+      ]
+    },
+    multi: {
+      letter: 'Q', title: 'MultiSync page', run: 'Q',
+      // rows: [name, target, waves, dir, checked] sub-letters
+      rows: [['X', 'A', 'B', 'C', 'D'], ['Z', 'E', 'F', 'G', 'H'], ['M3', 'I', 'J', 'K', 'L'], ['M4', 'M', 'N', 'O', 'P'], ['Spindle', 'S', 'T', 'U', 'V']],
+      fields: []
+    },
+  };
+  (function buildMultiFields() {
+    for (const [name, t, w, d, c] of PAGES.multi.rows) {
+      PAGES.multi.fields.push(   // in the manual's order: target, waves, direction, selected
+        { k: name + 'target', sub: t, label: name + ' target', type: 'num', row: name, col: 'target' },
+        { k: name + 'waves', sub: w, label: name + ' waves', type: 'num', row: name, col: 'waves' },
+        { k: name + 'dir', sub: d, label: name + ' direction', type: 'select', options: [['', 'as set'], ['2', name === 'Spindle' ? 'CW' : 'Right / CW'], ['3', name === 'Spindle' ? 'CCW' : 'Left / CCW']], row: name, col: 'dir' },
+        { k: name + 'on', sub: c, label: name + ' selected', type: 'select', options: [['', 'as set'], ['1', 'Yes'], ['0', 'No']], row: name, col: 'on' },
+      );
+    }
+  })();
+  const PAGE_BY_LETTER = {};
+  for (const [kind, p] of Object.entries(PAGES)) PAGE_BY_LETTER[p.letter] = kind;
+
+  const MOTOR_NAMES = { Z: 'Z axis', X: 'X axis', B: 'M3', C: 'Spindle (C)', D: 'M4', S: 'Spindle' };
+  const ENABLE_NAMES = { S: 'Spindle', X: 'X axis', Z: 'Z axis', B: 'M3', D: 'M4', A: 'Program axis' };
+
+  // ---- emit --------------------------------------------------------------------------------------
+  // Pattern extent in file space (x = S, y = A), from the moves that make up the pattern.
+  function patternExtent(steps) {
+    let x = 0, y = 0, minX = 0, maxX = 0, minY = 0, maxY = 0, any = false;
+    for (const s of steps) {
+      let dx = 0, dy = 0;
+      if (s.kind === 'move') { if (s.axis === 'S' || s.axis === 'C') dx = num(s.v); else if (s.axis === 'A') dy = num(s.v); else continue; }
+      else if (s.kind === 'diag') { dx = num(s.v); dy = num(s.h); }
+      else continue;
+      any = true; x += dx; y += dy;
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    }
+    return { any, netX: x, netY: y, spanX: maxX - minX, spanY: maxY - minY, minX, maxX, minY, maxY };
+  }
+
+  // WS = how far one repeat advances in S (its span if it doesn't advance); WA likewise in A.
+  function segmentCounts(steps) {
+    const e = patternExtent(steps);
+    const r = v => Math.round(v * 10000) / 10000;
+    const ws = r(Math.abs(e.netX) > 1e-9 ? Math.abs(e.netX) : e.spanX);
+    const wa = r(Math.abs(e.netY) > 1e-9 ? Math.abs(e.netY) : e.spanY);
+    // What goes in the file: whole numbers, and never 0 (the firmware divides by them).
+    return { any: e.any, ws, wa, wsFile: Math.max(1, Math.round(ws)), waFile: Math.max(1, Math.round(wa)), extent: e };
+  }
+
+  function stepLines(s) {
+    switch (s.kind) {
+      case 'comment': return [';' + (s.text || '')];
+      case 'move': return [s.axis + fmt(s.v)];
+      case 'diag': return ['H' + fmt(s.h) + 'V' + fmt(s.v)];
+      case 'two': return ['T' + s.p + fmt(s.pv) + s.s + fmt(s.sv)];
+      case 'cutter': return [(s.dir === 'I' ? 'I' : 'O') + fmt(s.v)];
+      case 'pause': return ['P' + fmt(s.v)];
+      case 'enable': return ['K' + s.m + (num(s.on) ? '1' : '0')];
+      case 'radius': return [(s.m === 'L' ? 'LR' : 'JR') + fmt(s.v)];
+      case 'raw': return [s.text || ''];
+      default: {
+        const p = PAGES[s.kind];
+        if (!p) return [];
+        const out = [];
+        for (const f of p.fields) {
+          if (blank(s[f.k])) continue;
+          if (f.sub === '*') out.push(p.letter + s[f.k] + '1');
+          else out.push(p.letter + f.sub + (f.type === 'num' ? fmt(s[f.k]) : s[f.k]));
+        }
+        if (!blank(s.run) && num(s.run) !== 0) out.push(p.letter + p.run + (num(s.run) < 0 ? '-1' : '1'));
+        return out;
+      }
+    }
+  }
+
+  // Returns { text, lines:[{text, step}], problems:[{level, msg, step, line}], counts }
+  function emit(prog) {
+    const st = prog.settings || {};
+    const steps = prog.steps || [];
+    const lines = [];
+    const problems = [];
+    const add = (text, step) => lines.push({ text, step });
+    const counts = segmentCounts(steps);
+
+    // Leading comments stay at the top; the segment counts go straight after them.
+    let i = 0;
+    while (i < steps.length && steps[i].kind === 'comment') { add(stepLines(steps[i])[0], i); i++; }
+    if (counts.any) {
+      add('WS' + counts.wsFile, -1);
+      add('WA' + counts.waFile, -1);
+    }
+    for (; i < steps.length; i++) for (const l of stepLines(steps[i])) { add(l, i); if (steps[i].kind === 'raw') lines[lines.length - 1].raw = true; }
+    add('E', -1);
+
+    checkLines(lines, problems);
+    checkPattern(prog, counts, problems);
+    if (!validFilename(st.filename)) problems.push({ level: 'error', msg: 'File name must be 8.3: up to 8 letters or digits, a dot, then up to 3 (e.g. KEY2A.TXT).', step: -1 });
+
+    return { text: lines.map(l => l.text).join('\n') + '\n', lines, problems, counts };
+  }
+
+  function checkLines(lines, problems) {
+    lines.forEach((l, n) => {
+      const t = l.text, line = n + 1, step = l.step;
+      if (t === '') problems.push({ level: 'error', msg: 'Blank line: the firmware treats it as a Bad Command.', step, line });
+      if (t[0] === ';') {
+        if (t.length < 2) problems.push({ level: 'error', msg: 'A comment needs at least one character after the ";".', step, line });
+        if (t.length - 1 > MAX_COMMENT) problems.push({ level: 'warn', msg: `Comment is ${t.length - 1} characters; the Program page shows up to ${MAX_COMMENT}.`, step, line });
+      }
+      if ((t[0] === 'H' || t[0] === 'T') && t.length - (t[0] === 'T' ? 2 : 1) > 19) problems.push({ level: 'error', msg: 'Line too long for the firmware (19 characters after the command). Use fewer decimal places.', step, line });
+      if (t[0] === 'T') {
+        const m = /^T([BDSXZ])(-?[\d.]+)([BDSXZ])(-?[\d.]+)$/.exec(t);
+        if (!m) problems.push({ level: 'error', msg: 'Two-motor move must look like TZ2S-1 (motors B, D, S, X or Z).', step, line });
+        else if (m[1] === m[3]) problems.push({ level: 'warn', msg: 'Two-motor move uses the same motor twice.', step, line });
+        else if (m[2].length > 9 || m[4].length > 9) problems.push({ level: 'error', msg: 'Two-motor move: each number must be 9 characters or fewer.', step, line });
+      }
+      if (t[0] === 'H' && !/^H-?[\d.]+V-?[\d.]+$/.test(t)) problems.push({ level: 'error', msg: 'Diagonal move must look like H1V-2.', step, line });
+      if (t[0] === 'K' && !/^K[SXZBDA][01]$/.test(t)) problems.push({ level: 'error', msg: 'Enable/disable must be K plus S, X, Z, B, D or A, then 0 or 1.', step, line });
+      if (l.raw && t !== '') problems.push({ level: 'warn', msg: `"${t}" is written as-is; the builder can't check it.`, step, line });
+      if (t[0] !== ';' && t !== '' && !'ABCDEFGHIJKLNOPQRSTVWXZ'.includes(t[0])) problems.push({ level: 'error', msg: `"${t[0]}" isn't a command the firmware knows.`, step, line });
+    });
+    if (lines.length > MAX_LINES) problems.push({ level: 'error', msg: `${lines.length} lines: the firmware reads at most ${MAX_LINES}.`, step: -1 });
+    else if (lines.length > SLOW_LINES) problems.push({ level: 'warn', msg: `${lines.length} lines. The firmware re-reads the file from the top for every line, so it will pause between moves.`, step: -1 });
+  }
+
+  function checkPattern(prog, counts, problems) {
+    const st = prog.settings || {};
+    if (!counts.any) return;
+    const seg = st.units !== 'act';
+    const axial = st.mode === 'axial';
+    const e = counts.extent;
+    const along = axial ? e.netY : e.netX, alongName = axial ? 'A' : 'S';
+    const across = axial ? e.netX : e.netY, acrossName = axial ? 'S' : 'A';
+    if (seg && Math.abs(along) < 1e-9)
+      problems.push({ level: 'warn', msg: `In ${axial ? 'Axial' : 'Radial'} mode the pattern repeats around the work in ${alongName}, but this pattern doesn't advance in ${alongName}: every repeat will cut over the first.` + (Math.abs(across) > 1e-9 ? ` (It does advance in ${acrossName}: did you mean ${axial ? 'Radial' : 'Axial'}?)` : ''), step: -1 });
+    if (Math.abs(across) > 1e-9)
+      problems.push({ level: 'warn', msg: `Each repeat ends ${fmt(Math.abs(across))} ${acrossName} ${across > 0 ? 'above' : 'below'} where it started, so the pattern climbs as a spiral. Fine if that's intended.`, step: -1 });
+    const w = axial ? counts.wa : counts.ws, wName = axial ? 'WA' : 'WS';
+    if (seg && Math.abs(w - Math.round(w)) > 1e-6)
+      problems.push({ level: 'warn', msg: `${wName} must be a whole number but the pattern advances ${fmt(w)}. The file says ${wName}${Math.max(1, Math.round(w))}, so repeats won't line up exactly.`, step: -1 });
+  }
+
+  function validFilename(n) {
+    return typeof n === 'string' && /^[A-Za-z0-9_\-~!#$%&'(){}^@`]{1,8}(\.[A-Za-z0-9_\-~!#$%&'(){}^@`]{1,3})?$/.test(n);
+  }
+
+  // ---- parse -------------------------------------------------------------------------------------
+  // Returns { steps, notes:[string], fileCounts:{ws,wa} }
+  function parse(text) {
+    const notes = [];
+    const raw = String(text).replace(/\r/g, '').split('\n');
+    const steps = [];
+    const fileCounts = {};
+    let ended = false;
+    for (let n = 0; n < raw.length; n++) {
+      const t = raw[n];
+      if (ended) { if (t.trim()) notes.push(`Line ${n + 1} is after E; the firmware ignores it, so it was left out.`); continue; }
+      if (t === '') { if (n < raw.length - 1) notes.push(`Line ${n + 1} was blank (a Bad Command for the firmware) and was removed.`); continue; }
+      const c = t[0], rest = t.slice(1);
+      const numRe = /^-?(\d+\.?\d*|\.\d+)$/;
+      if (c === ';') { steps.push({ kind: 'comment', text: rest }); continue; }
+      if (c === 'E' || c === 'e') { ended = true; continue; }
+      if (c === 'W' && 'SABD'.includes(t[1])) {
+        if (t[1] === 'S' || t[1] === 'A') { fileCounts[t[1] === 'S' ? 'ws' : 'wa'] = +t.slice(2); continue; }
+        steps.push({ kind: 'raw', text: t }); continue;
+      }
+      if ('ASCZXBD'.includes(c) && numRe.test(rest)) { steps.push({ kind: 'move', axis: c, v: +rest }); continue; }
+      if ((c === 'I' || c === 'O') && numRe.test(rest)) { steps.push({ kind: 'cutter', dir: c, v: +rest }); continue; }
+      if (c === 'P' && numRe.test(rest)) { steps.push({ kind: 'pause', v: +rest }); continue; }
+      let m;
+      if (c === 'H' && (m = /^H(-?[\d.]+)V(-?[\d.]+)$/.exec(t))) { steps.push({ kind: 'diag', h: +m[1], v: +m[2] }); continue; }
+      if (c === 'T' && (m = /^T([BDSXZ])(-?[\d.]+)([BDSXZ])(-?[\d.]+)$/.exec(t))) { steps.push({ kind: 'two', p: m[1], pv: +m[2], s: m[3], sv: +m[4] }); continue; }
+      if (c === 'K' && (m = /^K([SXZBDA])(-?[\d.]+)$/.exec(t))) { steps.push({ kind: 'enable', m: m[1], on: +m[2] ? 1 : 0 }); continue; }
+      if ((c === 'J' || c === 'L') && t[1] === 'R' && numRe.test(t.slice(2))) { steps.push({ kind: 'radius', m: c, v: +t.slice(2) }); continue; }
+      if (PAGE_BY_LETTER[c]) {
+        const kind = PAGE_BY_LETTER[c], p = PAGES[kind], sub = t[1], val = t.slice(2);
+        if (c === 'N' && sub === 'T') notes.push(`Line ${n + 1} "${t}": the firmware reads NT0 as Divisions and NT1 as Degrees. Ed's manual says 1 and 2, so check this is what you meant.`);
+        let card = steps[steps.length - 1];
+        const fresh = !card || card.kind !== kind || !blank(card.run);
+        if (sub === p.run && numRe.test(val || '1')) {
+          if (fresh) { card = { kind }; steps.push(card); }
+          card.run = num(val, 1) < 0 ? -1 : 1; continue;
+        }
+        let f = p.fields.find(f => f.sub === sub);
+        if (kind === 'movepage' && !f && 'ZYXWBAML'.includes(sub)) f = p.fields[0];
+        if (f) {
+          const value = f.sub === '*' ? sub : (f.type === 'num' ? (numRe.test(val) ? +val : null) : String(num(val)));
+          if (value !== null && (f.type !== 'select' || f.options.some(o => o[0] === value))) {
+            if (fresh || !blank(card[f.k])) { card = { kind }; steps.push(card); }
+            card[f.k] = value; continue;
+          }
+        }
+      }
+      steps.push({ kind: 'raw', text: t });
+      notes.push(`Line ${n + 1} "${t}" isn't something the builder understands; it was kept as written.`);
+    }
+    if (!ended) notes.push('The file had no E line. The builder adds it.');
+    const c = segmentCounts(steps);
+    if (c.any) {
+      if ('ws' in fileCounts && fileCounts.ws !== c.wsFile) notes.push(`The file said WS${fileCounts.ws}; from its moves the builder works out WS${c.wsFile}.`);
+      if ('wa' in fileCounts && fileCounts.wa !== c.waFile) notes.push(`The file said WA${fileCounts.wa}; from its moves the builder works out WA${c.waFile}.`);
+    }
+    return { steps, notes, fileCounts };
+  }
+
+  // ---- trace -------------------------------------------------------------------------------------
+  // File-space path (x = S, y = A) of the pattern moves only: what the Draw grid shows.
+  function traceFile(steps) {
+    let x = 0, y = 0;
+    const segs = [];
+    steps.forEach((s, i) => {
+      let dx = 0, dy = 0;
+      if (s.kind === 'move') { if (s.axis === 'S' || s.axis === 'C') dx = num(s.v); else if (s.axis === 'A') dy = num(s.v); else return; }
+      else if (s.kind === 'diag') { dx = num(s.v); dy = num(s.h); }
+      else return;
+      segs.push({ x0: x, y0: y, x1: x + dx, y1: y + dy, step: i });
+      x += dx; y += dy;
+    });
+    return { segs, x, y };
+  }
+
+  // Physical path for the preview: a = degrees around the work, c = mm across (along the axis
+  // for a cylinder, out from the centre for a face). Repeats the file `patterns` times, as the
+  // firmware does, each repeat starting where the last ended.
+  function tracePhysical(prog) {
+    const st = prog.settings || {};
+    const steps = prog.steps || [];
+    const axial = st.mode === 'axial', seg = st.units !== 'act';
+    const counts = segmentCounts(steps);
+    const per360 = Math.max(1, num(st.count, 12));
+    const w = Math.max(1, Math.round(axial ? counts.wa : counts.ws) || 1);
+    const degPerSeg = seg ? 360 / (per360 * w) : 1;
+    const len = seg ? num(st.length, 1) : 1;
+    const active = st.axis || 'Z';
+    // Convert a file-space move (dS, dA) into (degrees, mm).
+    const fileToPhys = (dS, dA) => axial ? [dA * degPerSeg, dS * len] : [dS * degPerSeg, dA * len];
+    const passes = Math.max(1, Math.min(400, Math.round(num(st.patterns, per360))));
+    const segs = [], marks = [];
+    let a = 0, c = 0, pen = true, indexSize = null, indexType = null;
+    const rose = { n: null, d: null, revs: null, amp: null };
+    let unknownRuns = false;
+    for (let p = 0; p < passes; p++) {
+      steps.forEach((s, i) => {
+        let d = null;
+        switch (s.kind) {
+          case 'move':
+            if (s.axis === 'S' || s.axis === 'C') d = fileToPhys(num(s.v), 0);
+            else if (s.axis === 'A') d = fileToPhys(0, num(s.v));
+            else if (s.axis === active) d = [0, num(s.v) * len];
+            else if (p === 0) marks.push({ a, c, step: i, label: s.axis });
+            break;
+          case 'diag': d = fileToPhys(num(s.v), num(s.h)); break;
+          case 'two': {
+            let da = 0, dc = 0, ok = false;
+            for (const [m, v] of [[s.p, num(s.pv)], [s.s, num(s.sv)]]) {
+              if (m === 'S') { da += v * degPerSeg; ok = true; } else if (m === active) { dc += v * len; ok = true; }
+            }
+            if (ok) d = [da, dc]; else if (p === 0) marks.push({ a, c, step: i, label: 'T' });
+            break;
+          }
+          case 'cutter': pen = s.dir === 'I'; if (p === 0) marks.push({ a, c, step: i, label: s.dir === 'I' ? 'In' : 'Out' }); break;
+          case 'pause': if (p === 0) marks.push({ a, c, step: i, label: 'P' }); break;
+          case 'index':
+            if (!blank(s.type)) indexType = num(s.type);
+            if (!blank(s.size)) indexSize = num(s.size);
+            if (!blank(s.run) && num(s.run) !== 0) {
+              if (indexSize && indexType !== null) {
+                const deg = indexType === 1 ? indexSize : 360 / indexSize;
+                a += deg * (num(s.run) < 0 ? -1 : 1);
+              } else unknownRuns = true;
+            }
+            if (p === 0) marks.push({ a, c, step: i, label: 'N' });
+            break;
+          case 'rose':
+            for (const k of ['n', 'd', 'revs', 'amp']) if (!blank(s[k])) rose[k] = num(s[k]);
+            if (p === 0) marks.push({ a, c, step: i, label: 'R' });
+            if (!blank(s.run) && num(s.run) !== 0) {
+              // Firmware (SlideFunc_Axis): axis = amp/2 * cos(n/d * spindle angle), starting at the top of the wave.
+              if (rose.n && rose.d && rose.revs && rose.amp !== null) {
+                const dir = num(s.run) < 0 ? -1 : 1, k = rose.n / rose.d, half = rose.amp / 2;
+                const total = rose.revs * 360, n = Math.max(8, Math.min(4000, Math.ceil(total / 3)));
+                const a0 = a, c0 = c;
+                let pa = a, pc = c;
+                for (let j = 1; j <= n; j++) {
+                  const th = total * j / n;
+                  const na = a0 + dir * th, nc = c0 + dir * half * (Math.cos(k * th * Math.PI / 180) - 1);
+                  segs.push({ a0: pa, c0: pc, a1: na, c1: nc, step: i, pen, pass: p });
+                  pa = na; pc = nc;
+                }
+                a = pa; c = pc;
+              } else unknownRuns = true;
+            }
+            break;
+          default:
+            if (PAGES[s.kind] && !blank(s.run) && num(s.run) !== 0) unknownRuns = true;
+            if (p === 0 && s.kind !== 'comment') marks.push({ a, c, step: i, label: (PAGES[s.kind] || {}).letter || s.kind[0].toUpperCase() });
+        }
+        if (d) {
+          segs.push({ a0: a, c0: c, a1: a + d[0], c1: c + d[1], step: i, pen, pass: p });
+          a += d[0]; c += d[1];
+        }
+      });
+    }
+    return { segs, marks, degPerSeg, len, passes, unknownRuns, unknownIndex: unknownRuns };
+  }
+
+  // ---- describe (for the step list) --------------------------------------------------------------
+  function describe(s, st) {
+    const axial = (st || {}).mode === 'axial';
+    const sp = axial ? 'axis' : 'spindle', ax = axial ? 'spindle' : 'axis';
+    const sg = v => (num(v) < 0 ? '−' : '+') + fmt(Math.abs(num(v)));
+    switch (s.kind) {
+      case 'comment': return 'Comment';
+      case 'move':
+        if (s.axis === 'S') return `S ${sg(s.v)} (${sp})`;
+        if (s.axis === 'A') return `A ${sg(s.v)} (${ax})`;
+        return `${MOTOR_NAMES[s.axis] || s.axis} ${sg(s.v)}`;
+      case 'diag': return `Diagonal: A ${sg(s.h)}, S ${sg(s.v)}`;
+      case 'two': return `Two motors: ${MOTOR_NAMES[s.p] || s.p} ${sg(s.pv)} with ${MOTOR_NAMES[s.s] || s.s} ${sg(s.sv)}`;
+      case 'cutter': return s.dir === 'I' ? `Cutter in ${fmt(s.v)}` : `Cutter out ${fmt(s.v)}`;
+      case 'pause': return `Pause ${fmt(s.v)} s`;
+      case 'enable': return `${num(s.on) ? 'Enable' : 'Disable'} ${ENABLE_NAMES[s.m] || s.m}`;
+      case 'radius': return `${s.m === 'L' ? 'M4' : 'M3'} radius ${fmt(s.v)}`;
+      case 'raw': return 'As written';
+      default: {
+        const p = PAGES[s.kind];
+        if (!p) return s.kind;
+        const run = blank(s.run) || num(s.run) === 0 ? 'settings only' : (num(s.run) < 0 ? 'run −' : 'run +');
+        return `${p.title}: ${run}`;
+      }
+    }
+  }
+
+  // ---- templates ---------------------------------------------------------------------------------
+  const base = (filename, extra) => Object.assign({ filename, mode: 'radial', units: 'seg', axis: 'Z', length: 2, count: 12, patterns: 12, view: 'cyl' }, extra || {});
+  const TEMPLATES = [
+    { name: 'Blank', prog: { settings: base('NEW.TXT'), steps: [{ kind: 'comment', text: 'New pattern' }] } },
+    {
+      name: "Ed's pattern 2a (from the manual)",
+      prog: { settings: base('KEY2A.TXT'), steps: parse(';Pattern 2a\nWS3\nWA2\nA2\nS-2\nA-1\nS1\nA-1\nS-2\nE\n').steps }
+    },
+    {
+      name: 'Square wave',
+      prog: { settings: base('SQUARE.TXT', { count: 18, patterns: 18 }), steps: parse(';Square wave\nA1\nS1\nA-1\nS1\nE\n').steps }
+    },
+    {
+      name: 'Deep hook (three levels)',
+      prog: { settings: base('HOOK3.TXT', { count: 9, patterns: 9 }), steps: parse(';Deep hook\nA3\nS3\nA-2\nS-2\nA-1\nS3\nE\n').steps }
+    },
+    {
+      name: 'Zigzag (diagonal moves)',
+      prog: { settings: base('ZIGZAG.TXT', { count: 16, patterns: 16 }), steps: parse(';Zigzag\nH1V1\nH-1V1\nE\n').steps }
+    },
+    {
+      name: 'Rose, then index (page commands)',
+      prog: {
+        settings: base('ROSEIDX.TXT', { units: 'act', count: 24, patterns: 24, view: 'face' }),
+        steps: parse(';Rose then index 15 deg\n;Check values first\nRN3\nRD1\nRS1\nRA1\nRR1\nNJ1\nNT1\nND15\nNN1\nE\n').steps
+      }
+    },
+  ];
+
+  const Core = { fmt, num, blank, emit, parse, traceFile, tracePhysical, segmentCounts, describe, validFilename, stepLines, PAGES, MOTOR_NAMES, ENABLE_NAMES, TEMPLATES, MAX_COMMENT };
+  if (typeof module !== 'undefined' && module.exports) module.exports = Core;
+  else root.Core = Core;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+// ELFOS Program Builder - user interface. Needs Core (core.js).
+(function () {
+  'use strict';
+  const C = window.Core;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  // ---- storage (may be unavailable: private mode, some embedded views) ----------------------------
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  };
+  const KEY_CUR = 'elfos-builder-current', KEY_LIB = 'elfos-builder-library';
+
+  // ---- state -------------------------------------------------------------------------------------
+  let prog = store.get(KEY_CUR, null) || clone(C.TEMPLATES[1].prog);
+  let sel = -1;              // selected step index
+  let grid = 1;              // draw grid step
+  let tab = 'draw';
+  const undoStack = [];
+  let lastEmit = null;
+
+  function snapshot() {
+    const s = JSON.stringify(prog);
+    if (undoStack[undoStack.length - 1] !== s) { undoStack.push(s); if (undoStack.length > 80) undoStack.shift(); }
+    $('bUndo').disabled = $('dUndo').disabled = false;
+  }
+  function undo() {
+    if (!undoStack.length) return;
+    let s = undoStack.pop();
+    if (s === JSON.stringify(prog) && undoStack.length) s = undoStack.pop();
+    prog = JSON.parse(s);
+    if (sel >= prog.steps.length) sel = -1;
+    renderAll();
+    $('bUndo').disabled = $('dUndo').disabled = !undoStack.length;
+  }
+
+  let saveTimer = 0;
+  function changed(structural) {
+    if (structural) renderSteps();
+    renderSettingsSummary();
+    renderFile();
+    drawGrid();
+    renderPreview(true);
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => store.set(KEY_CUR, prog), 300);
+  }
+  function renderAll() { renderSettings(); changed(true); }
+
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.style.display = 'block';
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 2600);
+  }
+
+  // ---- settings ----------------------------------------------------------------------------------
+  function segButtons(id, get, set) {
+    const box = $(id);
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      set(b.dataset.v);
+      [...box.children].forEach(x => x.classList.toggle('on', x === b));
+    });
+    box.sync = () => [...box.children].forEach(x => x.classList.toggle('on', x.dataset.v === String(get())));
+  }
+  const st = () => prog.settings;
+  segButtons('sMode', () => st().mode, v => { snapshot(); st().mode = v; changed(true); });
+  segButtons('sUnits', () => st().units, v => { snapshot(); st().units = v; renderSettings(); changed(false); });
+  segButtons('sAxis', () => st().axis, v => { snapshot(); st().axis = v; changed(true); });
+  segButtons('pView', () => st().view, v => { st().view = v; changed(false); });
+  segButtons('dGrid', () => grid, v => { grid = +v; drawGrid(); });
+
+  function renderSettings() {
+    const s = st();
+    $('sFile').value = s.filename || '';
+    $('sLen').value = s.length; $('sCount').value = s.count; $('sPat').value = s.patterns;
+    ['sMode', 'sUnits', 'sAxis', 'pView', 'dGrid'].forEach(id => $(id).sync());
+    $('lLen').classList.toggle('hidden', s.units === 'act');
+    $('sFile').classList.toggle('bad', !C.validFilename(s.filename));
+    renderSettingsSummary();
+  }
+  function renderSettingsSummary() {
+    const s = st();
+    const ax = { Z: 'Z', X: 'X', B: 'M3', D: 'M4' }[s.axis] || s.axis;
+    $('setSum').textContent = `${s.filename || '(no name)'} · ${s.mode === 'axial' ? 'Axial' : 'Radial'} · ${s.units === 'act' ? 'Actual' : 'Segments'} · ${ax}`;
+  }
+  $('sFile').addEventListener('focus', snapshot);
+  $('sFile').addEventListener('input', e => {
+    st().filename = e.target.value.toUpperCase().replace(/\s/g, '');
+    if (e.target.value !== st().filename) e.target.value = st().filename;
+    e.target.classList.toggle('bad', !C.validFilename(st().filename));
+    changed(false);
+  });
+  for (const [id, k] of [['sLen', 'length'], ['sCount', 'count'], ['sPat', 'patterns']]) {
+    $(id).addEventListener('focus', snapshot);
+    $(id).addEventListener('input', e => { if (e.target.value !== '') { st()[k] = +e.target.value; changed(false); } });
+  }
+
+  // ---- tabs --------------------------------------------------------------------------------------
+  $('tabs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    tab = b.dataset.t;
+    [...$('tabs').children].forEach(x => x.classList.toggle('on', x === b));
+    ['draw', 'steps', 'file'].forEach(t => $('t-' + t).classList.toggle('hidden', t !== tab));
+    if (tab === 'draw') drawGrid();
+    if (tab === 'steps' && sel >= 0) scrollToStep(sel);
+  });
+  function showTab(t) { $('tabs').querySelector(`[data-t="${t}"]`).click(); }
+
+  // ---- steps list --------------------------------------------------------------------------------
+  const MOVE_AXES = [['S', 'S'], ['A', 'A'], ['C', 'C (spindle)'], ['Z', 'Z'], ['X', 'X'], ['B', 'M3 (B)'], ['D', 'M4 (D)']];
+  const TWO_IDS = [['S', 'Spindle'], ['Z', 'Z'], ['X', 'X'], ['B', 'M3'], ['D', 'M4']];
+  const RUN_OPTS = kind => kind === 'index'
+    ? [['', "Don't run"], ['1', 'Run CW'], ['-1', 'Run CCW']]
+    : [['', "Don't run"], ['1', 'Run + (away from headstock)'], ['-1', 'Run − (towards headstock)']];
+
+  function chipFor(s) {
+    if (s.kind === 'comment') return ['note', ';'];
+    if (s.kind === 'move') return ['', s.axis];
+    if (s.kind === 'diag') return ['', 'H'];
+    if (s.kind === 'two') return ['', 'T'];
+    if (s.kind === 'cutter') return ['', s.dir];
+    if (s.kind === 'pause') return ['', 'P'];
+    if (s.kind === 'enable') return ['', 'K'];
+    if (s.kind === 'radius') return ['', s.m === 'L' ? 'L' : 'J'];
+    if (s.kind === 'raw') return ['note', '?'];
+    return ['page', (C.PAGES[s.kind] || {}).letter || '?'];
+  }
+
+  const numField = (k, label, v, extra = '', cls = '') => `<label class="fl ${cls}">${esc(label)}<input type="number" step="any" data-k="${k}" value="${v === '' || v == null ? '' : esc(v)}" ${extra}></label>`;
+  const selField = (k, label, opts, v, cls = '') => `<label class="fl ${cls}">${esc(label)}<select data-k="${k}">${opts.map(([o, t]) => `<option value="${esc(o)}"${String(v ?? '') === o ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+  const txtField = (k, label, v, max) => `<label class="fl wide">${esc(label)}<input type="text" data-k="${k}" value="${esc(v || '')}" ${max ? `maxlength="${max}"` : ''} spellcheck="false"></label>`;
+
+  function fieldsFor(s) {
+    switch (s.kind) {
+      case 'comment': return txtField('text', `Comment (up to ${C.MAX_COMMENT} characters)`, s.text, C.MAX_COMMENT);
+      case 'move': return selField('axis', 'Motor', MOVE_AXES, s.axis, 'motor') + numField('v', 'Amount', s.v, '', 'amt');
+      case 'diag': return numField('h', 'H: A part', s.h) + numField('v', 'V: S part', s.v);
+      case 'two': return selField('p', 'First motor', TWO_IDS, s.p) + numField('pv', 'Amount', s.pv) + selField('s', 'Second motor', TWO_IDS, s.s) + numField('sv', 'Amount', s.sv);
+      case 'cutter': return selField('dir', 'Cutter', [['I', 'In (into the work)'], ['O', 'Out (away from the work)']], s.dir) + numField('v', 'Amount', s.v);
+      case 'pause': return numField('v', 'Seconds', s.v, 'min="0"');
+      case 'enable': return selField('m', 'Motor', Object.entries(C.ENABLE_NAMES), s.m) + selField('on', 'Set to', [['1', 'Enabled'], ['0', 'Disabled']], String(s.on ?? 1));
+      case 'radius': return selField('m', 'Motor', [['J', 'M3'], ['L', 'M4']], s.m) + numField('v', 'Radius', s.v);
+      case 'raw': return txtField('text', 'Line, exactly as written', s.text);
+      case 'multi': {
+        const p = C.PAGES.multi;
+        let h = '<table class="mtab"><tr><th></th><th>Selected</th><th>Direction</th><th>Target</th><th>Waves</th></tr>';
+        for (const [name] of p.rows) {
+          h += `<tr><th>${name}</th>`;
+          for (const col of ['on', 'dir', 'target', 'waves']) {
+            const f = p.fields.find(f => f.row === name && f.col === col);
+            const v = s[f.k];
+            h += '<td>' + (f.type === 'select'
+              ? `<select data-k="${f.k}">${f.options.map(([o, t]) => `<option value="${o}"${String(v ?? '') === o ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`
+              : `<input type="number" step="any" data-k="${f.k}" value="${v === '' || v == null ? '' : esc(v)}" placeholder="as set">`) + '</td>';
+          }
+          h += '</tr>';
+        }
+        return h + '</table>' + selField('run', 'Then', RUN_OPTS('multi'), s.run);
+      }
+      default: {
+        const p = C.PAGES[s.kind]; if (!p) return '';
+        return p.fields.map(f => f.type === 'select' ? selField(f.k, f.label, f.options, s[f.k])
+          : numField(f.k, f.label, s[f.k], 'placeholder="as set"')).join('') + selField('run', 'Then', RUN_OPTS(s.kind), s.run == null ? '' : String(s.run));
+      }
+    }
+  }
+
+  function stepErrors() {
+    const bad = new Set();
+    if (lastEmit) for (const p of lastEmit.problems) if (p.level === 'error' && p.step >= 0) bad.add(p.step);
+    return bad;
+  }
+
+  function renderSteps() {
+    const list = $('stepList');
+    const bad = stepErrors();
+    list.innerHTML = prog.steps.map((s, i) => {
+      const [cls, ch] = chipFor(s);
+      const desc = s.kind === 'comment' ? esc(s.text || 'Comment') : esc(C.describe(s, st()));
+      return `<div class="step${i === sel ? ' sel' : ''}${bad.has(i) ? ' err' : ''}" data-i="${i}">
+        <div class="chip ${cls}">${esc(ch)}</div>
+        <div><div class="desc" data-act="sel">${desc}</div><div class="fields">${fieldsFor(s)}</div></div>
+        <div class="ops"><button data-act="up" title="Move up">↑</button><button data-act="down" title="Move down">↓</button><button data-act="del" title="Delete">✕</button></div></div>`;
+    }).join('') || '<div class="hint">No steps yet. Draw a pattern on the Draw tab, or add a step below.</div>';
+    $('addWhere').textContent = sel >= 0 ? `Adds after step ${sel + 1}.` : 'Adds at the end.';
+  }
+
+  function updateDesc(i) {
+    const el = $('stepList').querySelector(`.step[data-i="${i}"] .desc`);
+    const s = prog.steps[i];
+    if (el) el.textContent = s.kind === 'comment' ? (s.text || 'Comment') : C.describe(s, st());
+  }
+
+  $('stepList').addEventListener('click', e => {
+    const card = e.target.closest('.step'); if (!card) return;
+    const i = +card.dataset.i, act = (e.target.closest('[data-act]') || {}).dataset?.act;
+    if (act === 'up' && i > 0) { snapshot(); [prog.steps[i - 1], prog.steps[i]] = [prog.steps[i], prog.steps[i - 1]]; sel = i - 1; changed(true); }
+    else if (act === 'down' && i < prog.steps.length - 1) { snapshot(); [prog.steps[i + 1], prog.steps[i]] = [prog.steps[i], prog.steps[i + 1]]; sel = i + 1; changed(true); }
+    else if (act === 'del') { snapshot(); prog.steps.splice(i, 1); if (sel >= prog.steps.length) sel = prog.steps.length - 1; if (sel === i) sel = -1; changed(true); }
+    else if (act === 'sel' || !e.target.closest('input,select,button')) select(i === sel ? -1 : i, false);
+  });
+  $('stepList').addEventListener('focusin', e => {
+    if (e.target.matches('[data-k]')) { snapshot(); const i = +e.target.closest('.step').dataset.i; if (i !== sel) select(i, false, true); }
+  });
+  const onField = e => {
+    const el = e.target; if (!el.matches('[data-k]')) return;
+    const i = +el.closest('.step').dataset.i, s = prog.steps[i], k = el.dataset.k;
+    let v = el.value;
+    if (el.type === 'number') { if (v === '' || v === '-') { v = ''; } else v = +v; }
+    if (s.kind === 'move' || s.kind === 'diag' || s.kind === 'two' || s.kind === 'cutter' || s.kind === 'pause' || s.kind === 'radius') if (v === '' && el.type === 'number') v = 0;
+    if (k === 'run') v = v === '' ? '' : +v;
+    if (s.kind === 'enable' && k === 'on') v = +v;
+    s[k] = v;
+    updateDesc(i);
+    changed(el.tagName === 'SELECT' && (s.kind === 'move'));
+  };
+  $('stepList').addEventListener('input', onField);
+  $('stepList').addEventListener('change', e => { if (e.target.tagName === 'SELECT') onField(e); });
+
+  function select(i, scroll, quiet) {
+    sel = i;
+    $('stepList').querySelectorAll('.step').forEach(el => el.classList.toggle('sel', +el.dataset.i === sel));
+    $('addWhere').textContent = sel >= 0 ? `Adds after step ${sel + 1}.` : 'Adds at the end.';
+    if (scroll && sel >= 0) scrollToStep(sel);
+    renderFile(); drawGrid(); renderPreview(false);
+    if (!quiet && sel >= 0) $('pRead').textContent = `Step ${sel + 1}: ${C.describe(prog.steps[sel], st())}`;
+  }
+  function scrollToStep(i) {
+    const el = $('stepList').querySelector(`.step[data-i="${i}"]`);
+    if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  // ---- add-step palette --------------------------------------------------------------------------
+  const PALETTE = [
+    ['Pattern moves', [
+      ['S move', 'Along the pattern: spindle in Radial, axis in Axial', () => ({ kind: 'move', axis: 'S', v: 1 })],
+      ['A move', 'Across the pattern: axis in Radial, spindle in Axial', () => ({ kind: 'move', axis: 'A', v: 1 })],
+      ['Diagonal (H/V)', 'A and S together, in a straight line', () => ({ kind: 'diag', h: 1, v: 1 })],
+      ['Two motors (T)', 'Any two motors together', () => ({ kind: 'two', p: 'Z', pv: 1, s: 'S', sv: 1 })],
+      ['One motor', 'Z, X, M3, M4 or the spindle (C) on its own', () => ({ kind: 'move', axis: 'Z', v: 1 })],
+    ]],
+    ['Cutter and timing', [
+      ['Cutter in', 'Feed the cutter into the work', () => ({ kind: 'cutter', dir: 'I', v: 1 })],
+      ['Cutter out', 'Withdraw the cutter', () => ({ kind: 'cutter', dir: 'O', v: 1 })],
+      ['Pause', 'Wait a number of seconds', () => ({ kind: 'pause', v: 2 })],
+    ]],
+    ['Run another page', [
+      ['Index', 'Set up the Index page and/or index', () => ({ kind: 'index', id: '1', type: '0', size: 24, run: 1 })],
+      ['Move', 'Set up the Move page and/or move', () => ({ kind: 'movepage', axis: 'Z', dist: 1, run: 1 })],
+      ['Sync', 'Set up the Sync page and/or cut a helix', () => ({ kind: 'sync', helix: '1', dist: 10, revs: 1, run: 1 })],
+      ['Recip', 'Set up the Recip page and/or reciprocate', () => ({ kind: 'recip', ra: '0', style: '1', waves: 6, spindle: 10, axisAmp: 1, run: 1 })],
+      ['Rose', 'Set up the Rose page and/or cut a rose', () => ({ kind: 'rose', n: 3, d: 1, revs: 1, amp: 1, run: 1 })],
+      ['MultiSync', 'Set up the MultiSync page and/or run it', () => ({ kind: 'multi', run: 1 })],
+    ]],
+    ['Settings and notes', [
+      ['Enable / disable motor', 'Switch a stepper on or off', () => ({ kind: 'enable', m: 'S', on: 0 })],
+      ['M3 / M4 radius', 'Set the radius used for a radial M3 or M4', () => ({ kind: 'radius', m: 'J', v: 10 })],
+      ['Comment', 'A note, shown on the Program page as it runs', () => ({ kind: 'comment', text: 'Note' })],
+      ['Line as written', 'Type any line yourself', () => ({ kind: 'raw', text: '' })],
+    ]],
+  ];
+  $('palBody').innerHTML = PALETTE.map(([g, items], gi) => `<h3>${g}</h3><div class="grid">${items.map(([n, d], ii) => `<button data-g="${gi}" data-i="${ii}"><b>${n}</b><span>${d}</span></button>`).join('')}</div>`).join('');
+  $('palBody').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    insertStep(PALETTE[+b.dataset.g][1][+b.dataset.i][2]());
+    close('shAdd');
+  });
+  function insertStep(step) {
+    snapshot();
+    const at = sel >= 0 ? sel + 1 : prog.steps.length;
+    prog.steps.splice(at, 0, step);
+    sel = at;
+    changed(true);
+    showTab('steps');
+    setTimeout(() => scrollToStep(at), 30);
+  }
+  $('bAdd').onclick = () => open('shAdd');
+
+  // ---- sheets ------------------------------------------------------------------------------------
+  function open(id) { $(id).classList.add('on'); }
+  function close(id) { $(id).classList.remove('on'); }
+  document.querySelectorAll('.sheet').forEach(sh => sh.addEventListener('click', e => {
+    if (e.target === sh || e.target.closest('[data-close]')) close(sh.id);
+  }));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.querySelectorAll('.sheet.on').forEach(s => close(s.id));
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.target.matches('input,textarea')) { e.preventDefault(); undo(); }
+  });
+
+  // ---- file view ---------------------------------------------------------------------------------
+  function renderFile() {
+    lastEmit = C.emit(normalised());
+    const r = lastEmit;
+    const errs = r.problems.filter(p => p.level === 'error'), warns = r.problems.filter(p => p.level === 'warn');
+    $('fBadge').innerHTML = errs.length ? `<span class="badge">${errs.length}</span>` : warns.length ? `<span class="badge w">${warns.length}</span>` : '';
+    $('probs').innerHTML = r.problems.length
+      ? r.problems.map((p, n) => `<li class="${p.level}" data-n="${n}">${p.level === 'error' ? '✖' : '⚠'} ${p.line ? `Line ${p.line}: ` : ''}${esc(p.msg)}</li>`).join('')
+      : `<li class="ok">✔ Ready to cut: ${r.lines.length} lines, no problems found.</li>`;
+    const badLines = new Set(errs.map(p => p.line));
+    $('fileView').innerHTML = r.lines.map((l, n) =>
+      `<div data-s="${l.step}" class="${l.step < 0 ? 'auto' : ''}${l.step === sel && sel >= 0 ? ' sel' : ''}${badLines.has(n + 1) ? ' err' : ''}">${esc(l.text) || ' '}</div>`).join('');
+  }
+  const normalised = () => prog;
+  $('fileView').addEventListener('click', e => {
+    const d = e.target.closest('div[data-s]'); if (!d) return;
+    const i = +d.dataset.s; if (i >= 0) select(i, true);
+  });
+  $('probs').addEventListener('click', e => {
+    const li = e.target.closest('li[data-n]'); if (!li) return;
+    const p = lastEmit.problems[+li.dataset.n];
+    if (p.step >= 0) { select(p.step, false); showTab('steps'); setTimeout(() => scrollToStep(p.step), 30); }
+    else if (/File name/.test(p.msg)) { $('setBox').open = true; $('sFile').focus(); }
+  });
+
+  // In-page yes/no (window.confirm is blocked inside some hosts).
+  function ask(title, body, yes) {
+    $('askTitle').textContent = title; $('askBody').textContent = body; $('askYes').textContent = yes || 'OK';
+    open('shAsk');
+    return new Promise(res => {
+      const done = v => { close('shAsk'); $('askYes').onclick = $('askNo').onclick = null; res(v); };
+      $('askYes').onclick = () => done(true); $('askNo').onclick = () => done(false);
+    });
+  }
+  // Inside a Claude artifact, files are saved through the host's downloads capability; elsewhere (the ESP32,
+  // a local file) a normal browser download works.
+  let hostDownloads;   // undefined: not in a host; null: host without downloads; object: use it
+  if (window.claude && typeof window.claude.use === 'function') {
+    hostDownloads = null;
+    try { window.claude.use('downloads').then(d => { hostDownloads = d; }, () => {}); } catch (e) {}
+  }
+  async function download() {
+    const r = C.emit(normalised());
+    const errs = r.problems.filter(p => p.level === 'error');
+    if (errs.length && !await ask('Download anyway?', `There ${errs.length === 1 ? 'is 1 problem' : `are ${errs.length} problems`} the firmware will stop on:\n\n${errs.map(p => '• ' + p.msg).join('\n')}`, 'Download anyway')) return;
+    const name = st().filename || 'PROGRAM.TXT';
+    if (hostDownloads !== undefined) {
+      if (!hostDownloads) { toast('Saving files isn’t available here: use Copy text instead.'); return; }
+      // The host only saves known extensions, so a name without .TXT gets one.
+      const saveName = /\.txt$/i.test(name) ? name : name.replace(/\.[^.]*$/, '') + '.TXT';
+      try {
+        await hostDownloads.save({ filename: saveName, data: r.text });
+        toast(`Saved ${saveName}. Copy it to the microSD card.` + (saveName !== name ? ` (Rename it ${name} if you need that name.)` : ''));
+      } catch (e) {
+        if (e && e.code === 'declined') return;
+        toast('Couldn’t save the file here: use Copy text instead.');
+      }
+      return;
+    }
+    const blob = new Blob([r.text], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast(`Downloaded ${name}. Copy it to the microSD card.`);
+  }
+  $('bDown').onclick = $('bDown2').onclick = download;
+  $('bCopy').onclick = async () => {
+    const t = C.emit(normalised()).text;
+    try { await navigator.clipboard.writeText(t); toast('Copied.'); }
+    catch (e) { $('txt').value = t; open('shText'); $('txt').select(); toast('Select and copy the text.'); }
+  };
+  $('bEdit').onclick = () => { $('txt').value = C.emit(normalised()).text; open('shText'); };
+  $('bApply').onclick = () => { snapshot(); loadText($('txt').value, null); close('shText'); };
+
+  function loadText(text, filename) {
+    const r = C.parse(text);
+    prog.steps = r.steps;
+    if (filename) {
+      const up = filename.toUpperCase();
+      if (C.validFilename(up)) prog.settings.filename = up;
+    }
+    sel = -1;
+    renderAll();
+    if (r.notes.length) {
+      $('notesTitle').textContent = filename ? `Opened ${filename}` : 'Read the text';
+      $('notesList').innerHTML = r.notes.map(n => `<li class="warn">${esc(n)}</li>`).join('');
+      open('shNotes');
+    } else toast(`Read ${r.steps.length} steps.`);
+  }
+
+  // ---- open / new / library ----------------------------------------------------------------------
+  $('bOpen').onclick = () => $('fileIn').click();
+  $('fileIn').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    snapshot();
+    loadText(await f.text(), f.name);
+    e.target.value = '';
+  };
+  $('tplList').innerHTML = C.TEMPLATES.map((t, i) => `<button data-i="${i}"><b>${esc(t.name)}</b><span>${esc(t.prog.settings.filename)}</span></button>`).join('');
+  $('tplList').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    snapshot();
+    prog = clone(C.TEMPLATES[+b.dataset.i].prog);
+    sel = -1; renderAll(); close('shNew');
+  });
+  $('bNew').onclick = () => open('shNew');
+
+  function renderLib() {
+    const lib = store.get(KEY_LIB, {});
+    const names = Object.keys(lib).sort();
+    $('libList').innerHTML = names.length ? names.map(n => `<li><b>${esc(n)}</b><span class="hint">${new Date(lib[n].saved).toLocaleDateString()}</span><button class="btn small" data-load="${esc(n)}">Open</button><button class="btn small ghost" data-del="${esc(n)}">Delete</button></li>`).join('')
+      : '<li class="hint">Nothing saved yet.</li>';
+  }
+  $('bLib').onclick = () => { renderLib(); open('shLib'); };
+  $('bSave').onclick = () => {
+    const lib = store.get(KEY_LIB, {});
+    const n = st().filename || 'UNTITLED';
+    lib[n] = { saved: Date.now(), prog };
+    if (store.set(KEY_LIB, lib)) { renderLib(); toast(`Saved ${n}.`); } else toast("This browser won't let the page save. Use Download instead.");
+  };
+  $('libList').addEventListener('click', e => {
+    const lib = store.get(KEY_LIB, {});
+    const l = e.target.dataset.load, d = e.target.dataset.del;
+    if (l && lib[l]) { snapshot(); prog = clone(lib[l].prog); sel = -1; renderAll(); close('shLib'); toast(`Opened ${l}.`); }
+    if (d) ask('Delete from the library?', `${d} will be removed from this browser's library.`, 'Delete').then(ok => {
+      if (!ok) return; const l2 = store.get(KEY_LIB, {}); delete l2[d]; store.set(KEY_LIB, l2); renderLib();
+    });
+  });
+
+  // ---- canvas helpers ----------------------------------------------------------------------------
+  function fitCanvas(cv, cssH) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const w = cv.clientWidth || 300, h = cssH || cv.clientHeight || 200;
+    if (cssH) cv.style.height = cssH + 'px';
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { g, w, h };
+  }
+
+  // ---- draw tab ----------------------------------------------------------------------------------
+  const dv = { hover: null, down: false, view: null };
+  function drawView() {
+    const tr = C.traceFile(prog.steps);
+    let minX = 0, maxX = 0, minY = 0, maxY = 0;
+    const take = (x, y) => { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); };
+    for (const s of tr.segs) { take(s.x0, s.y0); take(s.x1, s.y1); take(s.x1 + tr.x, s.y1 + tr.y); take(s.x0 - tr.x, s.y0 - tr.y); }
+    const pad = 2;
+    minX -= pad; maxX += pad; minY -= pad; maxY += pad;
+    // At least a comfortable working area, centred on the drawing.
+    const wantW = Math.max(maxX - minX, 12), wantH = Math.max(maxY - minY, 7);
+    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+    return { tr, minX: cx - wantW / 2, maxX: cx + wantW / 2, minY: cy - wantH / 2, maxY: cy + wantH / 2 };
+  }
+  function drawGrid() {
+    if (tab !== 'draw') return;
+    const cv = $('draw'), { g, w, h } = fitCanvas(cv);
+    const v = drawView();
+    // Keep the aspect: one unit is the same size both ways.
+    let sc = Math.min(w / (v.maxX - v.minX), h / (v.maxY - v.minY));
+    const ox = w / 2 - sc * (v.minX + v.maxX) / 2, oy = h / 2 + sc * (v.minY + v.maxY) / 2;
+    const X = x => ox + x * sc, Y = y => oy - y * sc;
+    dv.view = { sc, ox, oy, X, Y, tr: v.tr };
+    g.clearRect(0, 0, w, h);
+    // grid
+    const x0 = Math.floor((0 - ox) / sc / grid) * grid, x1 = Math.ceil((w - ox) / sc / grid) * grid;
+    const y0 = Math.floor((oy - h) / sc / grid) * grid, y1 = Math.ceil(oy / sc / grid) * grid;
+    for (let x = x0; x <= x1 + 1e-9; x += grid) {
+      const major = Math.abs(x - Math.round(x)) < 1e-9;
+      g.strokeStyle = Math.abs(x) < 1e-9 ? '#5f9c8c' : major ? '#2f6458' : '#244f46'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(X(x), 0); g.lineTo(X(x), h); g.stroke();
+    }
+    for (let y = y0; y <= y1 + 1e-9; y += grid) {
+      const major = Math.abs(y - Math.round(y)) < 1e-9;
+      g.strokeStyle = Math.abs(y) < 1e-9 ? '#5f9c8c' : major ? '#2f6458' : '#244f46';
+      g.beginPath(); g.moveTo(0, Y(y)); g.lineTo(w, Y(y)); g.stroke();
+    }
+    // axis labels
+    const axial = st().mode === 'axial';
+    g.fillStyle = '#9cc7b8'; g.font = '12px system-ui';
+    g.fillText(`S →  (${axial ? 'axis' : 'spindle'})`, w - 120, h - 8);
+    g.save(); g.translate(14, 110); g.rotate(-Math.PI / 2); g.fillText(`A →  (${axial ? 'spindle' : 'axis'})`, 0, 0); g.restore();
+    // ghosts of the neighbouring repeats
+    const tr = v.tr;
+    const path = (dx, dy, style, width, dash) => {
+      g.strokeStyle = style; g.lineWidth = width; g.setLineDash(dash || []); g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath();
+      tr.segs.forEach((s, n) => { if (n === 0) g.moveTo(X(s.x0 + dx), Y(s.y0 + dy)); g.lineTo(X(s.x1 + dx), Y(s.y1 + dy)); });
+      g.stroke(); g.setLineDash([]);
+    };
+    if (tr.segs.length && (Math.abs(tr.x) > 1e-9 || Math.abs(tr.y) > 1e-9)) {
+      path(tr.x, tr.y, '#f7e3ad44', 3, [6, 5]);
+      path(-tr.x, -tr.y, '#f7e3ad33', 3, [6, 5]);
+    }
+    path(0, 0, '#f7e3ad', 4);
+    // selected step
+    for (const s of tr.segs) if (s.step === sel) {
+      g.strokeStyle = '#ff6a3d'; g.lineWidth = 5; g.beginPath(); g.moveTo(X(s.x0), Y(s.y0)); g.lineTo(X(s.x1), Y(s.y1)); g.stroke();
+    }
+    // start and pen
+    g.fillStyle = '#9cc7b8'; g.beginPath(); g.arc(X(0), Y(0), 4, 0, 7); g.fill();
+    // rubber band
+    if (dv.hover) {
+      const [hx, hy] = dv.hover;
+      if (Math.abs(hx - tr.x) > 1e-9 || Math.abs(hy - tr.y) > 1e-9) {
+        g.strokeStyle = '#ffd36a'; g.lineWidth = 3; g.setLineDash([4, 4]);
+        g.beginPath(); g.moveTo(X(tr.x), Y(tr.y)); g.lineTo(X(hx), Y(hy)); g.stroke(); g.setLineDash([]);
+        g.fillStyle = '#ffd36a'; g.beginPath(); g.arc(X(hx), Y(hy), 5, 0, 7); g.fill();
+        const lbl = moveLabel(hx - tr.x, hy - tr.y);
+        g.font = '600 13px system-ui'; const tw = g.measureText(lbl).width;
+        const lx = Math.min(w - tw - 10, X(hx) + 10), ly = Math.max(18, Y(hy) - 10);
+        g.fillStyle = '#0e1f19dd'; g.fillRect(lx - 5, ly - 14, tw + 10, 19);
+        g.fillStyle = '#ffd36a'; g.fillText(lbl, lx, ly);
+      }
+    }
+    // pen
+    g.fillStyle = '#e0b048'; g.strokeStyle = '#4a3208'; g.lineWidth = 2;
+    g.beginPath(); g.arc(X(tr.x), Y(tr.y), 7, 0, 7); g.fill(); g.stroke();
+    const net = `This repeat ends at S ${C.fmt(tr.x)}, A ${C.fmt(tr.y)}.`;
+    const c = C.segmentCounts(prog.steps);
+    $('dRead').textContent = tr.segs.length ? `${net} Segment counts: WS${c.wsFile}, WA${c.waFile}.` : 'Nothing drawn yet: start from the brass pen.';
+  }
+  function moveLabel(dx, dy) {
+    const f = C.fmt;
+    if (Math.abs(dy) < 1e-9) return `S${f(dx)}`;
+    if (Math.abs(dx) < 1e-9) return `A${f(dy)}`;
+    return `H${f(dy)}V${f(dx)}`;
+  }
+  function nodeAt(e) {
+    const cv = $('draw'), r = cv.getBoundingClientRect(), v = dv.view; if (!v) return null;
+    const x = (e.clientX - r.left - v.ox) / v.sc, y = (v.oy - (e.clientY - r.top)) / v.sc;
+    return [Math.round(x / grid) * grid, Math.round(y / grid) * grid];
+  }
+  const cvD = $('draw');
+  cvD.addEventListener('pointerdown', e => { dv.down = true; cvD.setPointerCapture(e.pointerId); dv.hover = nodeAt(e); drawGrid(); });
+  cvD.addEventListener('pointermove', e => { const n = nodeAt(e); if (!dv.hover || !n || n[0] !== dv.hover[0] || n[1] !== dv.hover[1]) { dv.hover = n; drawGrid(); } });
+  cvD.addEventListener('pointerup', e => {
+    if (!dv.down) return; dv.down = false;
+    const n = nodeAt(e), tr = dv.view.tr;
+    if (n) {
+      const dx = +(n[0] - tr.x).toFixed(4), dy = +(n[1] - tr.y).toFixed(4);
+      if (Math.abs(dx) > 1e-9 || Math.abs(dy) > 1e-9) {
+        snapshot();
+        const step = Math.abs(dy) < 1e-9 ? { kind: 'move', axis: 'S', v: dx } : Math.abs(dx) < 1e-9 ? { kind: 'move', axis: 'A', v: dy } : { kind: 'diag', h: dy, v: dx };
+        // Merge with the previous move if it continues in the same direction.
+        const last = prog.steps[prog.steps.length - 1];
+        if (last && step.kind === 'move' && last.kind === 'move' && last.axis === step.axis && Math.sign(last.v) === Math.sign(step.v)) last.v = +(C.num(last.v) + step.v).toFixed(4);
+        else prog.steps.push(step);
+        sel = -1;
+        changed(true);
+      }
+    }
+    if (e.pointerType !== 'mouse') dv.hover = null;
+    drawGrid();
+  });
+  cvD.addEventListener('pointerleave', () => { if (!dv.down) { dv.hover = null; drawGrid(); } });
+  $('dUndo').onclick = $('bUndo').onclick = undo;
+  $('dClear').onclick = () => {
+    if (!prog.steps.some(s => s.kind === 'move' && 'SAC'.includes(s.axis) || s.kind === 'diag')) return;
+    snapshot();
+    prog.steps = prog.steps.filter(s => !(s.kind === 'move' && 'SAC'.includes(s.axis) || s.kind === 'diag'));
+    sel = -1; changed(true); toast('Drawing cleared (Undo brings it back).');
+  };
+
+  // ---- preview -----------------------------------------------------------------------------------
+  const pv = { t: 1, playing: false, raf: 0, trace: null };
+  function renderPreview(recompute) {
+    if (recompute || !pv.trace) pv.trace = C.tracePhysical(normalised());
+    const tr = pv.trace;
+    const cv = $('prev');
+    const face = st().view === 'face';
+    const w = cv.clientWidth || 400;
+    // Extent
+    let cMin = 0, cMax = 0;
+    for (const s of tr.segs) { cMin = Math.min(cMin, s.c0, s.c1); cMax = Math.max(cMax, s.c0, s.c1); }
+    if (cMax - cMin < 1e-9) { cMin -= 1; cMax += 1; }
+    let H;
+    if (face) H = Math.min(w, 460);
+    else {
+      const sx = (w - 38) / 360, natural = st().units === 'act' ? 220 : (cMax - cMin) * sx * tr.degPerSeg / tr.len + 36;
+      H = Math.max(110, Math.min(320, natural + 24));
+    }
+    const { g, h } = fitCanvas(cv, H);
+    g.clearRect(0, 0, w, h);
+    const nTotal = tr.segs.length;
+    const upto = pv.t * nTotal;
+    let cur = null;
+    const colour = (s, k) => s.step === sel && sel >= 0 ? '#ff6a3d' : (k > upto ? '#f7e3ad30' : (s.pen ? '#f7e3ad' : '#9cc7b8'));
+    if (!face) {
+      const m = 28, top = 14, bot = 22;
+      const sx = (w - m - 10) / 360;
+      const fit = (h - top - bot) / (cMax - cMin);
+      // Segments: draw a segment the same size both ways, so the pattern keeps its true shape.
+      const sy = st().units === 'act' ? fit : Math.min(fit, sx * tr.degPerSeg / tr.len);
+      const cMid = (cMin + cMax) / 2, yMid = (h - bot + top) / 2;
+      const X = a => m + a * sx, Y = c => yMid - (c - cMid) * sy;
+      // ruler
+      g.strokeStyle = '#2f6458'; g.fillStyle = '#9cc7b8'; g.font = '11px system-ui'; g.lineWidth = 1;
+      for (let d = 0; d <= 360; d += 45) { g.beginPath(); g.moveTo(X(d), top); g.lineTo(X(d), h - bot); g.stroke(); g.fillText(d + '°', X(d) - 8, h - 6); }
+      g.save(); g.beginPath(); g.rect(m, 0, w - m - 10, h); g.clip();
+      let aMin = 0, aMax = 0; for (const s of tr.segs) { aMin = Math.min(aMin, s.a0, s.a1); aMax = Math.max(aMax, s.a0, s.a1); }
+      const k0 = Math.floor(aMin / 360) - 1, k1 = Math.ceil(aMax / 360);
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      tr.segs.forEach((s, k) => {
+        const frac = Math.max(0, Math.min(1, upto - k));
+        if (frac <= 0 && k > upto) { /* still draw dim */ }
+        g.strokeStyle = colour(s, k + 1); g.lineWidth = s.step === sel ? 3.5 : 2.2; g.setLineDash(s.pen ? [] : [4, 3]);
+        for (let kk = k0; kk <= k1; kk++) {
+          const off = -kk * 360;
+          g.beginPath(); g.moveTo(X(s.a0 + off), Y(s.c0)); g.lineTo(X(s.a1 + off), Y(s.c1)); g.stroke();
+        }
+        if (k < upto && k + 1 >= upto) cur = [s.a0 + (s.a1 - s.a0) * frac, s.c0 + (s.c1 - s.c0) * frac];
+      });
+      g.setLineDash([]); g.restore();
+      if (pv.t >= 1 && tr.segs.length) { const s = tr.segs[tr.segs.length - 1]; cur = [s.a1, s.c1]; }
+      if (cur) { const a = ((cur[0] % 360) + 360) % 360; dot(g, X(a), Y(cur[1])); }
+      if (h >= 170) { g.fillStyle = '#9cc7b8'; g.save(); g.translate(11, h / 2 + 30); g.rotate(-Math.PI / 2);
+      g.fillText(st().units === 'act' ? 'along the axis' : `along the axis (×${C.fmt(tr.len)})`, 0, 0); g.restore(); }
+    } else {
+      const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 12, r0 = R * 0.38;
+      const rr = c => r0 + (c - cMin) / (cMax - cMin) * (R - r0);
+      const P = (a, c) => { const t = (a - 90) * Math.PI / 180; return [cx + rr(c) * Math.cos(t), cy + rr(c) * Math.sin(t)]; };
+      g.strokeStyle = '#2f6458'; g.lineWidth = 1;
+      for (const r of [r0, R]) { g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); }
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      tr.segs.forEach((s, k) => {
+        g.strokeStyle = colour(s, k + 1); g.lineWidth = s.step === sel ? 3.5 : 2; g.setLineDash(s.pen ? [] : [4, 3]);
+        const n = Math.max(1, Math.ceil(Math.abs(s.a1 - s.a0) / 2));
+        g.beginPath();
+        for (let j = 0; j <= n; j++) { const f = j / n; const [x, y] = P(s.a0 + (s.a1 - s.a0) * f, s.c0 + (s.c1 - s.c0) * f); j ? g.lineTo(x, y) : g.moveTo(x, y); }
+        g.stroke();
+        const frac = Math.max(0, Math.min(1, upto - k));
+        if (k < upto && k + 1 >= upto) cur = [s.a0 + (s.a1 - s.a0) * frac, s.c0 + (s.c1 - s.c0) * frac];
+      });
+      g.setLineDash([]);
+      if (pv.t >= 1 && tr.segs.length) { const s = tr.segs[tr.segs.length - 1]; cur = [s.a1, s.c1]; }
+      if (cur) { const [x, y] = P(cur[0], cur[1]); dot(g, x, y); }
+    }
+    // markers for page commands etc. (first repeat only)
+    const notes = [];
+    if (tr.unknownRuns) notes.push('Some page runs (Move, Sync, Recip, MultiSync, or a Rose/Index without all its values) aren’t drawn.');
+    if (!tr.segs.length) notes.push('No pattern moves to draw.');
+    $('pNote').textContent = notes.join(' ');
+    if (!pv.playing && sel < 0) {
+      const c = lastEmit ? lastEmit.counts : C.segmentCounts(prog.steps);
+      $('pRead').textContent = tr.segs.length
+        ? `${tr.passes} repeat${tr.passes === 1 ? '' : 's'}` + (st().units === 'act' ? '.' : `; one segment = ${C.fmt(tr.degPerSeg)}° around and ${C.fmt(tr.len)} along.`)
+        : '';
+    }
+  }
+  function dot(g, x, y) {
+    g.fillStyle = '#e0b048'; g.strokeStyle = '#4a3208'; g.lineWidth = 2;
+    g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.stroke();
+  }
+  $('pScrub').addEventListener('input', e => {
+    stopPlay(); pv.t = +e.target.value / 1000; renderPreview(false);
+    const tr = pv.trace, k = Math.min(tr.segs.length - 1, Math.floor(pv.t * tr.segs.length));
+    if (k >= 0 && pv.t < 1) { const s = tr.segs[k]; $('pRead').textContent = `Repeat ${s.pass + 1}, step ${s.step + 1}: ${C.describe(prog.steps[s.step], st())}`; }
+  });
+  function stopPlay() { pv.playing = false; cancelAnimationFrame(pv.raf); $('pPlay').textContent = '▶ Play'; }
+  $('pPlay').onclick = () => {
+    if (pv.playing) return stopPlay();
+    pv.playing = true; $('pPlay').textContent = '❚❚ Pause';
+    if (pv.t >= 1) pv.t = 0;
+    const n = Math.max(1, pv.trace.segs.length);
+    const dur = Math.min(20000, Math.max(5000, n * 120));
+    let last = performance.now();
+    const tick = now => {
+      pv.t = Math.min(1, pv.t + (now - last) / dur); last = now;
+      $('pScrub').value = Math.round(pv.t * 1000);
+      renderPreview(false);
+      const k = Math.min(n - 1, Math.floor(pv.t * n)), s = pv.trace.segs[k];
+      if (s) $('pRead').textContent = `Repeat ${s.pass + 1}, step ${s.step + 1}: ${C.describe(prog.steps[s.step], st())}`;
+      if (pv.t < 1 && pv.playing) pv.raf = requestAnimationFrame(tick); else stopPlay();
+    };
+    pv.raf = requestAnimationFrame(tick);
+  };
+
+  // ---- start ------------------------------------------------------------------------------------
+  if (/^\/builder/.test(location.pathname)) $('monLink').classList.remove('hidden');
+  if (!prog.settings) prog = clone(C.TEMPLATES[1].prog);
+  $('bUndo').disabled = $('dUndo').disabled = true;
+  let rz = 0;
+  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawGrid(); renderPreview(false); }, 80); });
+  if (window.matchMedia && matchMedia('(max-width:699px)').matches) $('setBox').open = false;
+  renderAll();
+})();
+
+</script>
+</body></html>

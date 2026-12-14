@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELFOS Program Builder</title>
+<meta name="claude:search" content="A program builder for the ELFOS rose engine controller: draw Greek key and meander patterns on a grid or build a list of steps, preview the cut on a cylinder or face, and download the Program file for the microSD card. Brass-and-verdigris steampunk styling. Also called a Greek key generator or meander pattern editor.">
+<style>
+:root{--pat:#20443d;--pat2:#2b574d;--pat3:#3a7266;--ivory:#f7f0dc;--ivory2:#e9dfc2;--ink:#2a1a06;--gold:#f3d78a;
+ --brass:linear-gradient(#f6dc92,#d9ad4f 55%,#a57a24);--edge:#4a3208;--red:#9a1f10;--amber:#b8730f;--mut:#cfe3d8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--pat);color:var(--gold);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background-image:radial-gradient(circle at 25% 10%,var(--pat3) 0,var(--pat) 60%);background-attachment:fixed;min-height:100vh}
+h1,h2,.sc{font-family:Georgia,"Times New Roman",serif;font-variant:small-caps;letter-spacing:1px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#0f2622cc;border-bottom:2px solid #8a6216;position:sticky;top:0;z-index:5;backdrop-filter:blur(4px)}
+.top h1{margin:0;font-size:21px;flex:1;white-space:nowrap;text-shadow:1px 1px 0 #000}
+.top a{color:var(--mut);text-decoration:none;font-size:13px}
+.tb{display:flex;gap:6px;flex-wrap:wrap}
+.btn{background:var(--brass);color:var(--ink);border:1.5px solid var(--edge);border-radius:9px;padding:6px 11px;font-weight:600;box-shadow:0 2px 3px #0006;white-space:nowrap}
+.btn:active{transform:translateY(1px);box-shadow:0 1px 1px #0006}
+.btn.ghost{background:#0e1f19;color:var(--gold);border-color:#8a6216}
+.btn.small{padding:3px 8px;font-size:13px}
+.btn[disabled]{opacity:.45}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:14px;max-width:1300px;margin:0 auto}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.right{position:sticky;top:70px;align-self:start}}
+.plate{background:var(--brass);border:2px solid var(--edge);border-radius:14px;padding:12px;color:var(--ink);box-shadow:0 3px 8px #0008}
+.panel{background:var(--ivory);color:var(--ink);border:2px solid #8a6216;border-radius:12px;padding:12px;box-shadow:inset 0 0 0 3px var(--ivory2)}
+.plate h2,.panel h2{margin:0 0 8px;font-size:17px}
+details.plate>summary{cursor:pointer;list-style:none;font-weight:600;display:flex;gap:8px;align-items:center}
+details.plate>summary::before{content:"▸";transition:transform .2s}
+details.plate[open]>summary::before{transform:rotate(90deg)}
+.sum{font-weight:400;font-size:13px;opacity:.8}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.form label,.fl{display:flex;flex-direction:column;font-size:12px;font-weight:600;gap:3px}
+input[type=text],input[type=number],select,textarea{background:#fffaf0;border:1.5px solid #8a6216;border-radius:7px;padding:6px 8px;color:var(--ink);min-width:0;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #1d6a5a;outline-offset:1px}
+input.bad{border-color:var(--red);background:#ffe9e4}
+.seg{display:flex;border:1.5px solid var(--edge);border-radius:8px;overflow:hidden;background:#fffaf0}
+.seg button{flex:1;border:0;background:none;padding:6px 6px;color:var(--ink);font-weight:600;font-size:13px}
+.seg button+button{border-left:1px solid #8a6216}
+.seg button.on{background:#1d4f45;color:var(--gold)}
+.hint{font-size:12px;color:#5b4a2a;margin-top:6px}
+.tabs{display:flex;gap:4px;margin:14px 0 -2px 6px}
+.tabs button{border:2px solid #8a6216;border-bottom:0;border-radius:10px 10px 0 0;background:#0e1f19;color:var(--gold);padding:7px 16px;font-family:Georgia,serif;font-variant:small-caps;font-size:16px;position:relative}
+.tabs button.on{background:var(--ivory);color:var(--ink)}
+.badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font:600 11px/18px system-ui;margin-left:4px;font-variant:normal}
+.badge.w{background:var(--amber)}
+.tabp{border-top-left-radius:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+canvas{display:block;width:100%;touch-action:none;border-radius:9px}
+#draw{background:#163a33;border:2px solid #8a6216;aspect-ratio:4/3;cursor:crosshair}
+#prev{background:#163a33;border:2px solid #8a6216}
+.steps{display:flex;flex-direction:column;gap:6px;max-height:62vh;overflow:auto;padding:2px}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:start;background:#fffaf0;border:1.5px solid #c9b78c;border-radius:10px;padding:7px}
+.step.sel{border-color:#1d6a5a;box-shadow:0 0 0 2px #1d6a5a55}
+.step.err{border-color:var(--red)}
+.chip{width:34px;height:34px;border-radius:50%;background:var(--brass);border:1.5px solid var(--edge);display:grid;place-items:center;font:700 14px Georgia,serif;color:var(--ink)}
+.chip.page{background:#1d4f45;color:var(--gold)}
+.chip.note{background:#e9dfc2}
+.desc{font-weight:600;font-size:14px;cursor:pointer}
+.fields{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.fields .fl{flex:1 1 110px;max-width:220px}
+.fields .fl.wide{flex-basis:100%;max-width:none}
+.ops{display:flex;flex-direction:column;gap:3px}
+.ops button{width:28px;height:24px;border:1px solid #b9a77a;border-radius:6px;background:#f3ead2;color:var(--ink);font-size:13px;line-height:1;padding:0}
+.mtab{border-collapse:collapse;width:100%;font-size:12px}
+.mtab td,.mtab th{padding:2px 3px;text-align:left}
+.mtab select,.mtab input{padding:3px 4px;font-size:12px}
+.probs{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:5px}
+.probs li{padding:6px 9px;border-radius:8px;font-size:13px;cursor:pointer;border-left:5px solid}
+.probs li.error{background:#ffe3dc;border-color:var(--red)}
+.probs li.warn{background:#fff1d6;border-color:var(--amber)}
+.probs li.ok{background:#e0f1e8;border-color:#2f6a22;cursor:default}
+.file{font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;background:#0e1f19;color:#f7e3ad;border-radius:9px;padding:8px 0;max-height:52vh;overflow:auto;counter-reset:ln}
+.file div{padding:0 10px 0 0;white-space:pre;cursor:pointer;display:flex}
+.file div::before{counter-increment:ln;content:counter(ln);width:42px;text-align:right;padding-right:10px;color:#6f8f84;flex:none}
+.file div.auto{color:#9cc7b8;font-style:italic}
+.file div.sel{background:#2d5b51}
+.file div.err{background:#5a1a10}
+.readout{font-size:13px;min-height:19px}
+input[type=range]{width:100%;accent-color:#1d6a5a}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
+.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+@media(min-width:700px){.sheet{align-items:center}}
+.sheet .panel{width:min(640px,100%);max-height:86vh;overflow:auto;border-radius:16px 16px 0 0}
+@media(min-width:700px){.sheet .panel{border-radius:16px}}
+.pal h3{margin:12px 0 6px;font:600 13px system-ui;text-transform:uppercase;letter-spacing:1px;color:#6b5a32}
+.pal .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:7px}
+.pal button{text-align:left;background:#fffaf0;border:1.5px solid #c9b78c;border-radius:10px;padding:8px 10px;color:var(--ink)}
+.pal button b{display:block;font-size:14px}
+.pal button span{font-size:12px;color:#6b5a32}
+.lib{list-style:none;padding:0;margin:0}
+.lib li{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #d8c9a0}
+.lib li b{flex:1}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0e1f19;color:var(--gold);border:1.5px solid #8a6216;border-radius:10px;padding:9px 14px;font-size:14px;display:none;z-index:30;max-width:92vw;box-shadow:0 4px 12px #000a}
+.help{font-size:13px;color:#3d3220}
+.help code{background:#efe4c6;padding:0 4px;border-radius:4px}
+.hidden{display:none!important}
+@media(max-width:699px){
+ .top{padding:8px 10px;gap:6px}.top h1{font-size:18px;flex-basis:100%}
+ .tb{width:100%}.tb .btn{flex:1;padding:6px 4px;font-size:14px}
+ main{padding:10px 8px;gap:10px}
+ .steps{max-height:none;overflow:visible}
+ .step{grid-template-columns:30px minmax(0,1fr) 30px;gap:6px;padding:6px}
+ .chip{width:30px;height:30px;font-size:13px}
+ .tabs button{padding:6px 12px}
+}
+.fields .fl.motor{flex:0 0 92px}
+.fields .fl.amt{flex:1 1 90px}
+</style></head>
+<body>
+<header class="top">
+ <a id="monLink" href="/" class="hidden">◂ Cut monitor</a>
+ <h1>ELFOS Program Builder</h1>
+ <div class="tb">
+  <button class="btn ghost" id="bUndo" title="Undo (Ctrl+Z)">↶ Undo</button>
+  <button class="btn ghost" id="bNew">New…</button>
+  <button class="btn ghost" id="bOpen">Open…</button>
+  <button class="btn ghost" id="bLib">Library</button>
+  <button class="btn" id="bDown">⤓ Download</button>
+ </div>
+ <input type="file" id="fileIn" accept=".txt,.TXT,.prg,.PRG,text/plain" class="hidden">
+</header>
+
+<main>
+ <section class="left">
+  <details class="plate" id="setBox" open>
+   <summary>Settings <span class="sum" id="setSum"></span></summary>
+   <div class="form">
+    <label>File name (8.3)<input type="text" id="sFile" maxlength="12" autocapitalize="characters" spellcheck="false"></label>
+    <div class="fl">Program page: pattern runs<div class="seg" id="sMode"><button data-v="radial">Radial</button><button data-v="axial">Axial</button></div></div>
+    <div class="fl">Values in the file are<div class="seg" id="sUnits"><button data-v="seg">Segments</button><button data-v="act">Actual</button></div></div>
+    <div class="fl">Program page axis<div class="seg" id="sAxis"><button data-v="Z">Z</button><button data-v="X">X</button><button data-v="B">M3</button><button data-v="D">M4</button></div></div>
+    <label id="lLen">Length (one segment)<input type="number" id="sLen" step="any" min="0"></label>
+    <label>Count per 360°<input type="number" id="sCount" step="1" min="1"></label>
+    <label>Patterns to cut<input type="number" id="sPat" step="1" min="1"></label>
+   </div>
+   <div class="hint">These are set on the Nextion's Program page, not in the file. The builder uses them for the preview and the checks.</div>
+  </details>
+
+  <nav class="tabs" id="tabs">
+   <button data-t="draw" class="on">Draw</button><button data-t="steps">Steps</button><button data-t="file">File<span id="fBadge"></span></button>
+  </nav>
+
+  <div class="panel tabp" id="t-draw">
+   <div class="row" style="margin-bottom:8px">
+    <button class="btn small" id="dUndo">↶ Undo</button>
+    <button class="btn small ghost" id="dClear">Clear drawing</button>
+    <span class="spacer"></span>
+    <span class="row" style="gap:6px"><span style="font-size:12px;font-weight:600">Grid</span>
+    <div class="seg" id="dGrid" style="width:150px"><button data-v="1">1</button><button data-v="0.5">½</button><button data-v="0.25">¼</button></div></span>
+   </div>
+   <canvas id="draw"></canvas>
+   <div class="readout" id="dRead"></div>
+   <div class="hint">Drag from anywhere and let go on a grid point to add a move from the brass pen to that point: straight across is <b>S</b>, straight up or down is <b>A</b>, anything else is a diagonal <b>H/V</b>. The faint copies show the repeats either side, so you can see where the next one joins.</div>
+  </div>
+
+  <div class="panel tabp hidden" id="t-steps">
+   <div class="steps" id="stepList"></div>
+   <div class="row" style="margin-top:10px">
+    <button class="btn" id="bAdd">＋ Add step</button>
+    <span class="hint" id="addWhere"></span>
+   </div>
+  </div>
+
+  <div class="panel tabp hidden" id="t-file">
+   <ul class="probs" id="probs"></ul>
+   <div class="file" id="fileView"></div>
+   <div class="row" style="margin-top:10px">
+    <button class="btn" id="bDown2">⤓ Download</button>
+    <button class="btn ghost" id="bCopy">Copy text</button>
+    <button class="btn ghost" id="bEdit">Edit as text…</button>
+   </div>
+   <div class="hint">Lines in <i>italics</i> are worked out for you (WS/WA segment counts and the closing E). Copy the file to the microSD card, then choose it from the Program page's file list.</div>
+  </div>
+ </section>
+
+ <section class="right">
+  <div class="plate">
+   <div class="row"><h2 style="margin:0">Preview</h2><span class="spacer"></span>
+    <div class="seg" id="pView" style="width:190px"><button data-v="cyl">Cylinder</button><button data-v="face">Face</button></div></div>
+   <div class="panel" style="margin-top:10px;padding:8px">
+    <canvas id="prev"></canvas>
+    <div class="row" style="margin-top:8px">
+     <button class="btn small" id="pPlay">▶ Play</button>
+     <input type="range" id="pScrub" min="0" max="1000" value="1000" style="flex:1">
+    </div>
+    <div class="readout" id="pRead"></div>
+    <div class="legend"><span><i style="background:#f7e3ad"></i>cut</span><span><i style="background:repeating-linear-gradient(90deg,#9cc7b8 0 4px,transparent 4px 7px)"></i>cutter out</span><span><i style="background:#ff6a3d"></i>selected step</span><span id="pNote"></span></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<div class="sheet" id="shAdd"><div class="panel pal">
+ <div class="row"><h2 style="margin:0">Add a step</h2><span class="spacer"></span><button class="btn small ghost" data-close>Close</button></div>
+ <div id="palBody"></div>
+</div></div>
+
+<div class="sheet" id="shNew"><div class="panel pal">
+ <div class="row"><h2 style="margin:0">Start from…</h2><span class="spacer"></span><button class="btn small ghost" data-close>Close</button></div>
+ <div class="grid" id="tplList" style="margin-top:10px"></div>
+ <p class="hint">Starting a new program replaces the one on screen. Save it to the Library first if you want to keep it (Undo also brings it back).</p>
+</div></div>
+
+<div class="sheet" id="shLib"><div class="panel">
+ <div class="row"><h2 style="margin:0">Library</h2><span class="spacer"></span><button class="btn small" id="bSave">Save current</button><button class="btn small ghost" data-close>Close</button></div>
+ <p class="hint">Saved in this browser on this device.</p>
+ <ul class="lib" id="libList"></ul>
+</div></div>
+
+<div class="sheet" id="shText"><div class="panel">
+ <div class="row"><h2 style="margin:0">Edit as text</h2><span class="spacer"></span><button class="btn small" id="bApply">Apply</button><button class="btn small ghost" data-close>Cancel</button></div>
+ <p class="hint">Paste or edit a Program file. Apply reads it back into steps; WS, WA and E are worked out again for you.</p>
+ <textarea id="txt" rows="16" spellcheck="false" style="font:13px ui-monospace,Menlo,monospace"></textarea>
+</div></div>
+
+<div class="sheet" id="shAsk"><div class="panel">
+ <h2 id="askTitle">Are you sure?</h2>
+ <div class="help" id="askBody" style="white-space:pre-line"></div>
+ <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn ghost" id="askNo">Cancel</button><button class="btn" id="askYes">OK</button></div>
+</div></div>
+
+<div class="sheet" id="shNotes"><div class="panel">
+ <div class="row"><h2 style="margin:0" id="notesTitle">Opened</h2><span class="spacer"></span><button class="btn small ghost" data-close>OK</button></div>
+ <ul class="probs" id="notesList" style="margin-top:10px"></ul>
+</div></div>
+
+<div id="toast"></div>
+<script>
+/*CORE*/
+</script>
+<script>
+/*UI*/
+</script>
+</body></html>

@@ -22,6 +22,7 @@
 #include "secrets_example.h"
 #endif
 #include "page.h"        // the web page (HTML in a string)
+#include "builder_page.h" // the Program Builder, gzipped (made by web/build.py)
 
 // ---- pins (Heltec Wireless Stick Lite V1) ----
 // GPIO13 is free on the V1 (the LoRa radio uses 5, 14, 18, 19, 26, 27) and is not a start-up strapping pin.
@@ -63,10 +64,24 @@ static void handleStatus() {
   server.send(200, "application/json", json);
 }
 
+// The Program Builder: one gzipped page. Every browser in use understands gzip. The ETag lets a phone that
+// already has this version skip the download.
+void handleBuilder() {
+  if (server.header("If-None-Match") == BUILDER_ETAG) {
+    server.send(304);
+    return;
+  }
+  server.sendHeader("Content-Encoding", "gzip");
+  server.sendHeader("ETag", BUILDER_ETAG);
+  server.sendHeader("Cache-Control", "no-cache");   // always check the ETag, so a re-flash shows at once
+  server.send_P(200, "text/html", (const char*)BUILDER_GZ, BUILDER_GZ_LEN);
+}
+
 void setup() {
   Serial.begin(115200);
   pinMode(PIN_LED, OUTPUT);
-  Tap.setRxBufferSize(4096);
+  // 16 KB holds ~180 ms of the busiest possible traffic, so nothing is lost while a web page is being sent.
+  Tap.setRxBufferSize(16384);
   Tap.begin(TAP_BAUD, SERIAL_8N1, PIN_TAP_RX, -1);   // -1: no TX pin, listen only
 
   WiFi.mode(WIFI_STA);
@@ -86,6 +101,9 @@ void setup() {
 
   server.on("/", [] { server.send(200, "text/html", PAGE_HTML); });
   server.on("/status", handleStatus);
+  server.on("/builder", handleBuilder);
+  const char* keep[] = {"If-None-Match"};
+  server.collectHeaders(keep, 1);
   server.begin();
 }
 

@@ -21,6 +21,16 @@ pin numbers at the top of the sketch.
 
 Main and One run continuously with no progress bar, so the monitor shows their mode but not a percentage.
 
+## Program Builder
+
+The monitor also serves the **Program Builder** at `/builder`, with a link at the bottom of the monitor page. It's
+a page for drawing Greek keys and building Program files, with a live preview and the firmware's rules checked for
+you. It's also a standalone file, `web/builder.html`, that works in any browser without the monitor. See
+`web/README.md`.
+
+The monitor stays listen-only. The builder makes a file you download and copy to the microSD card; nothing is sent
+to the controller.
+
 ## Wiring
 
 The Nextion plugs into the controller board's **J21 "SERIAL 2/3"** header, a 4-pin header near the Teensy's USB
