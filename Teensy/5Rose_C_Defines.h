@@ -635,6 +635,7 @@ bool eStopTriggered = false;
 uint32_t motorCount = 5;
 int pageCallerId = 20;
 int serialId = 9; // Initialize with unused serial id.  Serial: 0 (Usb cable to PC), Serial1: 1, Serial2: 2, Serial3: 3
+bool serial1IsNextion = false; // Set by SerialInitialize. When false, Serial1 (J20) carries file transfers (ElfosFileRx.h).
 byte incomingByte = 0;	// store incoming Serial data
 
 

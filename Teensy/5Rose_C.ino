@@ -22,6 +22,7 @@
 //#include "C:\arduino\hardware\teensy\avr\libraries\TeensyStep-master\src\TeensyStep.h" //  https://github.com/luni64/TeensyStep
 //#include "C:\arduino\libraries\IniFile-master\src\IniFile.h" // https://github.com/stevemarple/IniFile
 #include <IniFile.h>
+#include "ElfosFileRx.h" // Receive Program files over Serial1 (J20) from the Wi-Fi monitor
 //#include <MemoryFree.h>
 
 
@@ -503,7 +504,13 @@ void loop()
 	const char* rose_D_Char = "d: ";
 	const char* rose_N_Char = "n: ";
 
-	if (Serial1.available() > 0)
+	// Serial1 (J20) carries file transfers unless the Nextion is on it. Handle those first, without touching serialId.
+	if (!serial1IsNextion)
+	{
+		ElfosFileRx::poll(Serial1);
+	}
+
+	if (serial1IsNextion && Serial1.available() > 0)
 	{
 		serialId = 1;
 #ifdef DEBUG
@@ -537,7 +544,7 @@ void loop()
 	// All Nextion incoming data packets are terminated with one 0xFF byte
 
 	int serialPortAvailable = 0;
-	if ((Serial1.available() > 0) || (Serial3.available() > 0))
+	if ((serial1IsNextion && Serial1.available() > 0) || (Serial3.available() > 0))
 	{
 		serialPortAvailable = 1;
 	}
