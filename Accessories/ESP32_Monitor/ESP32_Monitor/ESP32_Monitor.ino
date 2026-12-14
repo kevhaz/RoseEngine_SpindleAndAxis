@@ -41,7 +41,7 @@ const int PIN_LINK_A = 32, PIN_LINK_B = 33;
 
 HardwareSerial Tap(1);
 HardwareSerial LinkPort(2);
-ElfosLink link(LinkPort);
+ElfosLink teensyLink(LinkPort);
 int linkWay = 0;   // 0 = not found yet, 1 = TX on A, 2 = TX on B
 elfos::Tap tap;
 WebServer server(80);
@@ -88,11 +88,11 @@ static void linkPins(int way) {
 
 static bool linkReady(String &err) {
   if (linkWay) {
-    if (link.ping(err)) return true;
+    if (teensyLink.ping(err)) return true;
   }
   for (int way = 1; way <= 2; way++) {
     linkPins(way);
-    if (link.ping(err)) {
+    if (teensyLink.ping(err)) {
       linkWay = way;
       Serial.printf("J20 link found (TX on GPIO%d)\n", way == 1 ? PIN_LINK_A : PIN_LINK_B);
       return true;
@@ -134,7 +134,7 @@ static void handleExists() {
   String name = server.arg("name"), err;
   long size = 0;
   if (!linkReady(err)) return sendJson(503, jsonErr(err));
-  int r = link.exists(name.c_str(), size, err);
+  int r = teensyLink.exists(name.c_str(), size, err);
   if (r < 0) return sendJson(502, jsonErr(err));
   sendJson(200, String("{\"ok\":true,\"exists\":") + (r ? "true" : "false") + ",\"size\":" + size + "}");
 }
@@ -145,7 +145,7 @@ static void handleSend() {
   const String &body = server.arg("plain");
   if (!body.length()) return sendJson(400, jsonErr("empty"));
   if (!linkReady(err)) return sendJson(503, jsonErr(err));
-  if (!link.send(name.c_str(), (const uint8_t *)body.c_str(), body.length(), err)) return sendJson(502, jsonErr(err));
+  if (!teensyLink.send(name.c_str(), (const uint8_t *)body.c_str(), body.length(), err)) return sendJson(502, jsonErr(err));
   Serial.printf("Saved %s (%u bytes) to the SD card\n", name.c_str(), body.length());
   sendJson(200, String("{\"ok\":true,\"size\":") + body.length() + "}");
 }
