@@ -112,15 +112,18 @@ def rosette(s, cx, cy, R, k=12, rings=13, d_profile=False, twist=0.0):
 
 
 def save_set(prefix, build, protect, OUT, black=()):
-    """write <prefix>_base/normal/pressed.png; protect = radio squares kept pure white"""
+    """write <prefix>_base/normal/pressed.png; protect = flat areas kept un-dithered: radio squares (white) or (rect, colour)"""
     from PIL import ImageDraw
     os.makedirs(OUT, exist_ok=True)
     for kind in ('base', 'normal', 'pressed'):
         im = build(kind)
         d = ImageDraw.Draw(im)
-        for (x, y, w, h) in protect:
-            d.rectangle((x, y, x + w - 1, y + h - 1), fill=(255, 255, 255))
-        to565(im, list(protect)).save(f'{OUT}/{prefix}_{kind}.png')
+        rects = []
+        for pr in protect:                         # (x, y, w, h) -> white, or (x, y, w, h, (r, g, b))
+            x, y, w, h = pr[:4]
+            d.rectangle((x, y, x + w - 1, y + h - 1), fill=pr[4] if len(pr) > 4 else (255, 255, 255))
+            rects.append((x, y, w, h))
+        to565(im, rects).save(f'{OUT}/{prefix}_{kind}.png')
         print('wrote', prefix, kind)
 
 

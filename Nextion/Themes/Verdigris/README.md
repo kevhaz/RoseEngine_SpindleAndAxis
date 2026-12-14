@@ -22,7 +22,8 @@ component ignores `bco`.
 | Number pad | pageNumberPad | `screens/NumberPad` | THEME_NUMPAD_GUIDE.md | New layout, adds a Delete key (`bDel`) |
 | Move | pageMove | `screens/Move` | THEME_MOVE_GUIDE.md | Cross-slide and brass-rule artwork |
 | Sync | pageSync | `screens/Sync` | THEME_SYNC_GUIDE.md | Second-level menu bar (Sync / Recip / Rose / Greek Key / Program) |
-| MultiSync, More, Recip, Rose, Greek Key, Program, set-up pages | | | | Not started |
+| MultiSync | pageMulti | `screens/MultiSync` | THEME_MULTI_GUIDE.md | Ledger rows; % label windows, so no `xstr` edits |
+| More, Recip, Rose, Greek Key, Program, set-up pages | | | | Not started |
 
 **Made for Ed's RE314.HMI (ELFOS v314).** The pictures match its layout, including his ± buttons
 (`bPlus_N` / `bMinus_N`, 80 × 27) and the 80 px slider columns. Two things to raise with Ed:
