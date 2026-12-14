@@ -504,13 +504,14 @@ void loop()
 	const char* rose_D_Char = "d: ";
 	const char* rose_N_Char = "n: ";
 
-	// Serial1 (J20) carries file transfers unless the Nextion is on it. Handle those first, without touching serialId.
-	if (!serial1IsNextion)
+	// Once the Nextion has been heard on another port, Serial1 (J20) carries file transfers. Handle those first,
+	// without touching serialId.
+	if (!serial1MayBeNextion)
 	{
 		ElfosFileRx::poll(Serial1);
 	}
 
-	if (serial1IsNextion && Serial1.available() > 0)
+	if (serial1MayBeNextion && Serial1.available() > 0)
 	{
 		serialId = 1;
 #ifdef DEBUG
@@ -527,6 +528,7 @@ void loop()
 	else if (Serial3.available() > 0)
 	{
 		serialId = 3;
+		serial1MayBeNextion = false;
 #ifdef DEBUG
 		Serial.print("3.serialId: ");
 #endif // Debug
@@ -535,6 +537,7 @@ void loop()
 	else if (Serial4.available() > 0)
 	{
 		serialId = 4;
+		serial1MayBeNextion = false;
 #ifdef DEBUG
 		Serial.print("3.serialId: ");
 #endif // Debug
@@ -544,7 +547,7 @@ void loop()
 	// All Nextion incoming data packets are terminated with one 0xFF byte
 
 	int serialPortAvailable = 0;
-	if ((serial1IsNextion && Serial1.available() > 0) || (Serial3.available() > 0))
+	if ((serial1MayBeNextion && Serial1.available() > 0) || (Serial3.available() > 0))
 	{
 		serialPortAvailable = 1;
 	}
