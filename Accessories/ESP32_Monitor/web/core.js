@@ -340,8 +340,10 @@
             if (!blank(s.size)) indexSize = num(s.size);
             if (!blank(s.run) && num(s.run) !== 0) {
               if (indexSize && indexType !== null) {
-                const deg = indexType === 1 ? indexSize : 360 / indexSize;
-                a += deg * (num(s.run) < 0 ? -1 : 1);
+                // The spindle turns with the cutter where it is: if it's still in the work, this cuts an arc.
+                const deg = (indexType === 1 ? indexSize : 360 / indexSize) * (num(s.run) < 0 ? -1 : 1);
+                segs.push({ a0: a, c0: c, a1: a + deg, c1: c, step: i, pen, pass: p });
+                a += deg;
               } else unknownRuns = true;
             }
             if (p === 0) marks.push({ a, c, step: i, label: 'N' });
@@ -430,7 +432,7 @@
       name: 'Rose, then index (page commands)',
       prog: {
         settings: base('ROSEIDX.TXT', { units: 'act', count: 24, patterns: 24, view: 'face' }),
-        steps: parse(';Rose then index 15 deg\n;Check values first\nRN3\nRD1\nRS1\nRA1\nRR1\nNJ1\nNT1\nND15\nNN1\nE\n').steps
+        steps: parse(';Rose then index 15 deg\n;Check values first\nRN3\nRD1\nRS1\nRA1\nRR1\nO1\nNJ1\nNT1\nND15\nNN1\nI1\nE\n').steps
       }
     },
   ];

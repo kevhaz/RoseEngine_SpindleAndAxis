@@ -128,7 +128,8 @@ t('preview: axial mode swaps the axes', () => {
 
 t('preview: index runs turn the spindle by the set size', () => {
   const tr = C.tracePhysical(prog('NJ1\nNT0\nND24\nNN1\nS0.0001\nE', { units: 'act', patterns: 1 }));
-  assert.ok(Math.abs(tr.segs[0].a0 - 15) < 1e-9);
+  assert.ok(Math.abs(tr.segs[0].a1 - 15) < 1e-9 && tr.segs[0].c1 === 0);   // the index itself is a 15-degree move
+  assert.ok(Math.abs(tr.segs[1].a0 - 15) < 1e-9);
 });
 
 t('preview: a rose follows the firmware formula', () => {
