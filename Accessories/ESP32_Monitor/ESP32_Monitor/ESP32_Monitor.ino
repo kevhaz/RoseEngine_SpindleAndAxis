@@ -190,6 +190,10 @@ static void wifiTick(uint32_t now) {
   switch (picker->tick(now, connected, phones)) {
     case NetPicker::Do::Try: {
       const WifiNet &w = nets[picker->index()];
+      // Stop any attempt still going on the previous network first: the ESP32 refuses new settings while it is
+      // connecting ("sta is connecting, cannot set config") and would carry on with the old network instead.
+      WiFi.disconnect(false, false);
+      delay(100);
       WiFi.mode(picker->ownNetworkUp() ? WIFI_AP_STA : WIFI_STA);   // keep our own network up while looking
       WiFi.begin(w.ssid, w.pass);
       Serial.printf("Wi-Fi: trying %s\n", w.ssid);
