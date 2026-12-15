@@ -80,10 +80,10 @@ Dir button (bt1200 to bt1204):
 Do the **bco2** ones first: `bco` is the start of `bco2`, so replacing `bco` first leaves `630872`. For example,
 `n10.bco=bt1201.bco2` becomes `n10.bco=53015`, and `n10.bco=bt1201.bco` becomes `n10.bco=63387`.
 
-**Lines that set a picture button's bco** (`bt2.bco=11825`, and `bt1000.bco=50712` … `bt1004.bco=50712`):
-- Leave them if the compiler accepts them; the picture covers the colour anyway.
-- If it reports them as invalid, delete them. They only changed the colour of buttons that are now pictures, so
-  nothing is lost.
+**Delete these 6 lines** in bt1's Touch Release event: `bt2.bco=11825`, `bt1000.bco=50712`, `bt1001.bco=50712`,
+`bt1002.bco=50712`, `bt1003.bco=50712` and `bt1004.bco=50712`.
+Those buttons are pictures now, with their labels in the picture, so they have no bco and the compiler rejects the
+lines. Nothing is lost.
 
 **No `xstr` changes** on this page (see above).
 

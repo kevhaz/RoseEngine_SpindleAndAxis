@@ -7,9 +7,13 @@ A steampunk re-skin of the ELFOS Nextion interface. It's designed for the 7" Int
 - oxblood/green Enable plates
 - top-bar icons drawn to match
 
-The theme only adds **pictures and attribute changes**. It doesn't change behaviour. Where Ed's code signals by
-changing a background colour (`bco`), the guides change it to a text colour (`pco`), because a picture-backed
-component ignores `bco`.
+The theme only adds **pictures and attribute changes**. It doesn't change behaviour. A picture-backed component
+has no background colour (`bco`/`bco2`), and the Nextion Editor won't compile a line that sets or reads one. So
+where Ed's code signals by changing a background colour, the guides change it to a text colour (`pco`); where the
+button's label is in the picture, the guides say to delete the line.
+
+`tools/audit_colours.py` checks this across the whole HMI. It lists every line, on every page, that touches a colour
+a themed component no longer has. Each one should appear in that page's guide.
 
 ## Status
 

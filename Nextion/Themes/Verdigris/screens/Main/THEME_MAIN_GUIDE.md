@@ -79,8 +79,8 @@ picc / picc2. Either way, the first is the normal state and the second the press
 
 ## 3. Code changes (pageMain only)
 
-A picture-backed component ignores its background colour (bco), so wherever Ed changes a background colour
-as a signal, it becomes a text colour (pco) instead. Use **Ctrl+F** to find each one.
+A picture-backed component has no background colour (bco): the compiler rejects any line that sets or reads one.
+So wherever Ed changes a background colour as a signal, it becomes a text colour (pco) instead. Use **Ctrl+F** to find each one.
 
 **a) E-stop reset: the Touch Release Events of bt1 and of bt7.** Each has a block of `btN.bco=1048` lines.
 

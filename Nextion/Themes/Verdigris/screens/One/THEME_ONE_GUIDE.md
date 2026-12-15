@@ -45,7 +45,9 @@ Same idea as Main: background colours used as signals become text colours.
 | **Page Preinitialize**, **r0** (Touch Release) | `t2.bco=64918` (2 lines) | `t2.pco=43008` |
 | | `t2.bco=65395` (2 lines) | `t2.pco=10433` |
 
-`bt8.bco=11825` and `r3.bco=…` can stay. A picture button ignores bco, and the radios keep their colour.
+**Delete the 5 `bt8.bco=11825` lines** (one in the Touch Release event of each radio, r0 to r4). bt8 is a picture
+button now, so it has no bco and the compiler rejects them; its label is in the picture anyway. `r3.bco=…` stays:
+radios keep their colours.
 
 **The "%" labels:** every `xstr` on pageOne paints a beige box (11 lines: Page Pre/Postinitialize, sliders h0/h1, radios
 r0–r4). In each, replace `63253,1,1,1` with `ONE_NORMAL,1,1,0`, using your picture ID. If you made the Osw24 font,

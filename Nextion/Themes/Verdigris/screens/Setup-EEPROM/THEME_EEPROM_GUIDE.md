@@ -32,10 +32,10 @@ Background colours used as signals become text colours.
 
 | Change | To | Where |
 |---|---|---|
-| `b0.bco=9563` | leave (a picture button ignores bco) | b1 Touch Release |
-| `b0.bco=63680` | leave (a picture button ignores bco) | b1 Touch Press |
-| `b1.bco=9563` | leave (a picture button ignores bco) | b0 Touch Release |
-| `b1.bco=63680` | leave (a picture button ignores bco) | b0 Touch Press |
+| `b0.bco=9563` | **delete the line** (its label is in the picture, and a picture button has no bco) | b1 Touch Release |
+| `b0.bco=63680` | **delete the line** (its label is in the picture, and a picture button has no bco) | b1 Touch Press |
+| `b1.bco=9563` | **delete the line** (its label is in the picture, and a picture button has no bco) | b0 Touch Release |
+| `b1.bco=63680` | **delete the line** (its label is in the picture, and a picture button has no bco) | b0 Touch Press |
 
 ## 4. Teensy firmware
 
