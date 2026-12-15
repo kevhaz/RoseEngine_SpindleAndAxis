@@ -31,7 +31,7 @@ None: nothing on this page changes a themed component's background colour.
 
 ## 4. Teensy firmware
 
-The firmware writes these colours to this page: `bt1.bco`. The Nextion rejects a `bco` write to a picture-backed component at run time (it has no effect); the E-stop grey-out of the big buttons needs the separate glyph-tint firmware change.
+The firmware writes these colours to this page: `bt1.bco`. The Nextion rejects a `bco` write to a picture-backed component at run time (it has no effect).
 
 ## 5. Check in Debug
 

@@ -79,7 +79,9 @@ Leave the lines ending `,1,1,3` or `,1,3,3`: they're already transparent.
 ## 4. Teensy firmware
 
 The firmware sets `pageSync.b5.pco=0` / `b6.pco=0` to clear the direction marking. That still works on the brass
-plates. As elsewhere, the E-stop grey-out of the big buttons needs the separate glyph-tint firmware change.
+plates.
+
+**E-stop and limit warnings:** build the Teensy firmware with `ESTOP_TEXT_COLOUR` switched on (in `5Rose_C_Defines.h`; it's already on in the `esp32-monitor` build). The big buttons' text then turns red during an E-stop or limit warning, since a picture button can't show a red background, and pressing Stop sets it back.
 
 ## 5. Check in Debug
 
