@@ -33,9 +33,9 @@ Background colours used as signals become text colours.
 
 | Change | To | Where |
 |---|---|---|
-| `bt0.bco=34913` | leave (a picture button ignores bco) | bt1 Touch Release |
-| `bt2.bco=34913` | leave (a picture button ignores bco) | bt1 Touch Release |
-| `bt3.bco=34913` | leave (a picture button ignores bco) | bt1 Touch Release |
+| `bt0.bco=34913` | `bt0.pco=10433` | bt1 Touch Release |
+| `bt2.bco=34913` | `bt2.pco=10433` | bt1 Touch Release |
+| `bt3.bco=34913` | `bt3.pco=10433` | bt1 Touch Release |
 
 **No `xstr` changes:** the pictures have a window drawn exactly where each of this page's `xstr` lines paints its box, in the same colour.
 

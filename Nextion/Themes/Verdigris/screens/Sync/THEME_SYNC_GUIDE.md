@@ -59,8 +59,9 @@ Reuse THUMB, PROG_EMPTY and PROG_FULL from the other pages.
 | **Page Preinitialize** | `t2.bco=64918` | `t2.pco=43008` |
 | | `t2.bco=65395` | `t2.pco=10433` |
 
-`bt8.bco=…` and `r3.bco=…` stay as they are. A picture button ignores bco, and r3's rust square still shows when
-Synchro locks M3.
+**Delete the 4 `bt8.bco=…` lines** in bt8's Touch Release event (`bt8.bco=55715` twice, `bt8.bco=52356` twice).
+bt8 is a picture button now, so it has no bco and the compiler rejects them. Its pressed picture already shows when
+Synchro is on. `r3.bco=…` stays: r3's rust square still shows when Synchro locks M3.
 
 **The "%" labels:** 15 `xstr` lines paint a beige box.
 - If a line has `63253,1,1,1`, change it to `SYNC_NORMAL,1,1,0`.

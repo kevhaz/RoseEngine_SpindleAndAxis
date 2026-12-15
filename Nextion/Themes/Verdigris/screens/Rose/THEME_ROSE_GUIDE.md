@@ -43,8 +43,8 @@ Background colours used as signals become text colours.
 | `bt1.bco=22551` | `bt1.pco=65468` | bt1 Touch Release |
 | `bt2.bco=22551` | `bt2.pco=10433` | bt1 Touch Release |
 | `bt3.bco=22551` | `bt3.pco=10433` | bt1 Touch Release |
-| `bt8.bco=22551` | leave (a picture button ignores bco) | bt8 Touch Release (2 lines) |
-| `bt8.bco=55715` | leave (a picture button ignores bco) | bt8 Touch Release (2 lines) |
+| `bt8.bco=22551` | **delete the line** (its label is in the picture, and a picture button has no bco) | bt8 Touch Release (2 lines) |
+| `bt8.bco=55715` | **delete the line** (its label is in the picture, and a picture button has no bco) | bt8 Touch Release (2 lines) |
 | `n51.bco=65501` | `n51.pco=10433` | bt8 Touch Release |
 | `t2.bco=64918` | `t2.pco=43008` | pageRose Preinitialize |
 | `t2.bco=65395` | `t2.pco=10433` | pageRose Preinitialize |

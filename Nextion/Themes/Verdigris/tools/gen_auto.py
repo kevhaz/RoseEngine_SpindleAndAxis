@@ -510,6 +510,22 @@ def recolour(v, role):
     return ENGRAVE565 if role == 'label' else INK565
 
 
+def theme_pco(c):
+    """The text colour a picture button is given in the guide, or None if it shows no text of its own.
+    A crop-image button has no bco/bco2, so Ed's lines that set them must become pco (or go)."""
+    r = c['role']
+    keep = not c['draw_label'] and (c['txt'] or c['dyn'])
+    if not keep or (r == 'nav' and c['txt'] in NAV_ICONS):
+        return None
+    if r == 'big':
+        return 65468 if (c['txt'].strip() == 'X') else INK565
+    if r == 'enable':
+        return 65468
+    if r in ('button', 'pm') or (r == 'toggle' and not c['inverted']):
+        return INK565
+    return None
+
+
 def guide(pg, prefix, title):
     P = prefix.upper()
     rows, notes = [], []
@@ -584,7 +600,9 @@ def guide(pg, prefix, title):
             if v == 55715:
                 to = f'`{n}.pco=55715`'
         elif c['role'] in ('button', 'nav', 'side', 'enable', 'toggle', 'pm'):
-            to = 'leave (a picture button ignores bco)'
+            col = theme_pco(c)
+            to = (f'`{n}.pco={col}`' if col is not None else
+                  '**delete the line** (its label is in the picture, and a picture button has no bco)')
         else:
             to = f'`{n}.pco={recolour(v, c["role"])}`'
         uniq = sorted(set(where))
@@ -651,7 +669,7 @@ def guide(pg, prefix, title):
     L.append('## 4. Teensy firmware\n')
     if fw:
         L.append('The firmware writes these colours to this page: ' + ', '.join(f'`{n}.{a}`' for n, a in fw) +
-                 '. Writes to a `bco` are ignored by picture-backed components; the E-stop grey-out of the big buttons needs '
+                 '. The Nextion rejects a `bco` write to a picture-backed component at run time (it has no effect); the E-stop grey-out of the big buttons needs '
                  'the separate glyph-tint firmware change.\n')
     elif any(c['role'] == 'big' for c in pg.comps):
         L.append('Everything works with Ed\'s v314 firmware except the E-stop grey-out of the big buttons, which needs the '
