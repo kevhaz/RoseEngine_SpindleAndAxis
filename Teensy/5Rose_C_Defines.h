@@ -8,6 +8,15 @@
 #define VERBOSE
 //#define TEENSY_32
 #define ESTOP_ENABLED
+// Themed touchscreens (such as the Verdigris theme) draw their buttons as pictures, which have no background colour.
+// Define ESTOP_TEXT_COLOUR for those: an E-stop or limit switch then turns the buttons' text red instead of their
+// background. Leave it undefined for the standard ELFOS screens.
+//#define ESTOP_TEXT_COLOUR
+#ifdef ESTOP_TEXT_COLOUR
+#define WARN_ATTR "pco"
+#else
+#define WARN_ATTR "bco"
+#endif
 //==================================================================
 // Pin assignments
 //==================================================================

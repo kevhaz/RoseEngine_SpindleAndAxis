@@ -3185,7 +3185,7 @@ void Main_TwoSteppers(
 					}
 
 					// Change Btn color on Nextion
-					SerialPrint("pageMain.bt5.bco=55715");
+					SerialPrint("pageMain.bt5." WARN_ATTR "=55715");
 					SerialPrint("\xFF\xFF\xFF");
 					MilliDelay(10);
 					SerialPrint("pageMain.bt5.val=0");
@@ -25827,11 +25827,11 @@ void SetEStopColors(uint32_t page)
 {
 	String pageName = "";
 	String printString = "";
-	String bt0_bco = "bt0.bco=55715";
+	String bt0_bco = "bt0." WARN_ATTR "=55715";
 	String bt0_val = "bt0.val=0";
-	String bt2_bco = "bt2.bco=55715";
+	String bt2_bco = "bt2." WARN_ATTR "=55715";
 	String bt2_val = "bt2.val=0";
-	String bt3_bco = "bt3.bco=55715";
+	String bt3_bco = "bt3." WARN_ATTR "=55715";
 	String bt3_val = "bt3.val=0";
 	String nextionEnd = "\xFF\xFF\xFF";
 	eStopTriggered = true;
@@ -25839,49 +25839,49 @@ void SetEStopColors(uint32_t page)
 	if (page == PAGE_MAIN)
 	{
 		// Change Btn color on Nextion
-		SerialPrint("pageMain.bt4.bco=55715");
+		SerialPrint("pageMain.bt4." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMain.bt4.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMain.bt5.bco=55715");
+		SerialPrint("pageMain.bt5." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMain.bt5.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMain.bt6.bco=55715");
+		SerialPrint("pageMain.bt6." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMain.bt6.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMain.bt7.bco=55715");
+		SerialPrint("pageMain.bt7." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMain.bt7.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMain.bt0.bco=55715");
+		SerialPrint("pageMain.bt0." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMain.bt0.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMain.bt1.bco=55715");
+		SerialPrint("pageMain.bt1." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMain.bt1.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMain.bt2.bco=55715");
+		SerialPrint("pageMain.bt2." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMain.bt2.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMain.bt3.bco=55715");
+		SerialPrint("pageMain.bt3." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMain.bt3.val=0");
@@ -25894,49 +25894,49 @@ void SetEStopColors(uint32_t page)
 	else if (page == PAGE_MULTI)
 	{
 		// Change Btn color on Nextion
-		SerialPrint("pageMulti.bt1001.bco=55715");
+		SerialPrint("pageMulti.bt1001." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMulti.bt1001.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMulti.bt1002.bco=55715");
+		SerialPrint("pageMulti.bt1002." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMulti.bt1002.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMulti.bt1003.bco=55715");
+		SerialPrint("pageMulti.bt1003." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMulti.bt1003.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMulti.bt1004.bco=55715");
+		SerialPrint("pageMulti.bt1004." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMulti.bt1004.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMulti.bt1000.bco=55715");
+		SerialPrint("pageMulti.bt1000." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMulti.bt1000.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMulti.bt0.bco=55715");
+		SerialPrint("pageMulti.bt0." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMulti.bt0.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMulti.bt1.bco=55715");
+		SerialPrint("pageMulti.bt1." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMulti.bt1.val=0");
 		SerialPrint(nextionEnd);
 
-		SerialPrint("pageMulti.bt2.bco=55715");
+		SerialPrint("pageMulti.bt2." WARN_ATTR "=55715");
 		SerialPrint(nextionEnd);
 		MilliDelay(10);
 		SerialPrint("pageMulti.bt2.val=0");
@@ -26040,9 +26040,9 @@ void SetLimitColors(uint32_t page, int direction)
 	String pageName = "";
 	String printString = "";
 
-	String bt2_bco = "bt2.bco=55715";
+	String bt2_bco = "bt2." WARN_ATTR "=55715";
 	String bt2_val = "bt2.val=0";
-	String bt3_bco = "bt3.bco=55715";
+	String bt3_bco = "bt3." WARN_ATTR "=55715";
 	String bt3_val = "bt3.val=0";
 	String nextionEnd = "\xFF\xFF\xFF";
 	limitTriggered = true;
@@ -26053,7 +26053,7 @@ void SetLimitColors(uint32_t page, int direction)
 		{
 			case DIR_CCW:
 			{
-				SerialPrint("pageMain.bt5.bco=55715");
+				SerialPrint("pageMain.bt5." WARN_ATTR "=55715");
 				SerialPrint(nextionEnd);
 				MilliDelay(10);
 				SerialPrint("pageMain.bt5.val=0");
@@ -26062,7 +26062,7 @@ void SetLimitColors(uint32_t page, int direction)
 			}
 			case DIR_CW:
 			{
-				SerialPrint("pageMain.bt6.bco=55715");
+				SerialPrint("pageMain.bt6." WARN_ATTR "=55715");
 				SerialPrint(nextionEnd);
 				MilliDelay(10);
 				SerialPrint("pageMain.bt6.val=0");
