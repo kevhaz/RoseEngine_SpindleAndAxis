@@ -179,6 +179,32 @@ static int netCount = 0;
 static NetPicker *picker = nullptr;
 static bool wasOnline = false;
 
+// Why the last attempt failed, in words, for the Serial Monitor.
+static const char *dropReason(int r) {
+  switch (r) {
+    case 2: return "authentication expired";
+    case 15: return "4-way handshake timeout: usually a wrong password";
+    case 200: return "beacon timeout: signal too weak";
+    case 201: return "network not found on 2.4 GHz (out of range, hidden, or 5 GHz only)";
+    case 202: return "authentication failed: wrong password or unsupported security (e.g. WPA3 only)";
+    case 203: return "association failed";
+    case 204: return "handshake timeout: usually a wrong password";
+    case 205: return "connection failed";
+    default: return "see the ESP32 wifi_err_reason_t list";
+  }
+}
+
+// List the networks the ESP32 itself can hear, so a missing or weak one shows up straight away.
+static void listNetworks() {
+  WiFi.mode(WIFI_STA);
+  int n = WiFi.scanNetworks();
+  Serial.printf("Wi-Fi networks this board can hear (%d):\n", n < 0 ? 0 : n);
+  for (int i = 0; i < n; i++)
+    Serial.printf("  %-32s  signal %4d dBm  channel %2d%s\n", WiFi.SSID(i).c_str(), WiFi.RSSI(i), WiFi.channel(i),
+                  WiFi.encryptionType(i) == WIFI_AUTH_WPA3_PSK ? "  (WPA3 only: not supported)" : "");
+  WiFi.scanDelete();
+}
+
 static void restartMdns() {
   MDNS.end();
   MDNS.begin("elfos-monitor");
@@ -192,9 +218,16 @@ static void wifiTick(uint32_t now) {
       const WifiNet &w = nets[picker->index()];
       // Stop any attempt still going on the previous network first: the ESP32 refuses new settings while it is
       // connecting ("sta is connecting, cannot set config") and would carry on with the old network instead.
-      WiFi.disconnect(false, false);
-      delay(100);
+      // Switching the radio off is the sure way; with our own network up only the station side is stopped
+      // (NetPicker only retries when no phone is on it).
+      if (picker->ownNetworkUp()) {
+        WiFi.disconnect(false, false);
+      } else {
+        WiFi.mode(WIFI_OFF);
+      }
+      delay(150);
       WiFi.mode(picker->ownNetworkUp() ? WIFI_AP_STA : WIFI_STA);   // keep our own network up while looking
+      WiFi.setHostname("elfos-monitor");
       WiFi.begin(w.ssid, w.pass);
       Serial.printf("Wi-Fi: trying %s\n", w.ssid);
       break;
@@ -234,6 +267,11 @@ void setup() {
   for (const WifiNet &w : ALL_NETS)
     if (strlen(w.ssid)) nets[netCount++] = w;
   picker = new NetPicker(netCount);
+  WiFi.onEvent([](WiFiEvent_t, WiFiEventInfo_t info) {
+    Serial.printf("Wi-Fi: dropped, reason %d (%s)\n", info.wifi_sta_disconnected.reason,
+                  dropReason(info.wifi_sta_disconnected.reason));
+  }, ARDUINO_EVENT_WIFI_STA_DISCONNECTED);
+  listNetworks();
   WiFi.mode(WIFI_STA);
   WiFi.setHostname("elfos-monitor");
   WiFi.setAutoReconnect(true);
