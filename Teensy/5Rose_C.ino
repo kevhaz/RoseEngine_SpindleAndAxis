@@ -9,8 +9,8 @@
 #include "stdint.h"
 #include "math.h"
 #include <string>
-//#include <EEPROM.h>
-#include "C:\Users\etfre\AppData\Local\Arduino15\packages\teensy\hardware\avr\1.59.0\libraries\EEPROM\EEPROM.h"
+#include <EEPROM.h>   // Kevin's build: the portable form (Ed's points at his own PC: C:\Users\etfre\...)
+//#include "C:\Users\etfre\AppData\Local\Arduino15\packages\teensy\hardware\avr\1.59.0\libraries\EEPROM\EEPROM.h"
 //#include "C:\arduino\hardware\teensy\avr\libraries\EEPROM\EEPROM.h"
 #include "5Rose_C_Defines.h"
 //#include "C:\arduino\hardware\teensy\avr\libraries\SD\src\SD.h"
