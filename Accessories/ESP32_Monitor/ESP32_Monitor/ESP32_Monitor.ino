@@ -25,10 +25,15 @@
 #warning "No secrets.h: using secrets_example.h, so the monitor starts its own ELFOS-Monitor network"
 #include "secrets_example.h"
 #endif
+#ifndef WIFI_SSID_2       // older secrets.h files have only one network
+#define WIFI_SSID_2 ""
+#define WIFI_PASSWORD_2 ""
+#endif
 #include "page.h"        // the web page (HTML in a string)
 #include "builder_page.h" // the Program Builder, gzipped (made by web/build.py)
 #include "display_page.h" // the workshop display, gzipped (made by web/build.py)
 #include "ElfosLink.h"    // the J20 file link to the Teensy
+#include "NetPicker.h"    // which Wi-Fi network to use
 
 // ---- pins (Heltec Wireless Stick Lite V1) ----
 // GPIO13 is free on the V1 (the LoRa radio uses 5, 14, 18, 19, 26, 27) and is not a start-up strapping pin.
@@ -166,6 +171,53 @@ static void sendGz(const uint8_t *gz, size_t len, const char *etag) {
 void handleBuilder() { sendGz(BUILDER_GZ, BUILDER_GZ_LEN, BUILDER_ETAG); }
 void handleDisplay() { sendGz(DISPLAY_GZ, DISPLAY_GZ_LEN, DISPLAY_ETAG); }
 
+// ---- Wi-Fi ---------------------------------------------------------------------------------------------------
+struct WifiNet { const char *ssid, *pass; };
+static const WifiNet ALL_NETS[] = {{WIFI_SSID, WIFI_PASSWORD}, {WIFI_SSID_2, WIFI_PASSWORD_2}};
+static WifiNet nets[2];
+static int netCount = 0;
+static NetPicker *picker = nullptr;
+static bool wasOnline = false;
+
+static void restartMdns() {
+  MDNS.end();
+  MDNS.begin("elfos-monitor");
+}
+
+static void wifiTick(uint32_t now) {
+  bool connected = WiFi.status() == WL_CONNECTED;
+  int phones = picker->ownNetworkUp() ? WiFi.softAPgetStationNum() : 0;
+  switch (picker->tick(now, connected, phones)) {
+    case NetPicker::Do::Try: {
+      const WifiNet &w = nets[picker->index()];
+      WiFi.mode(picker->ownNetworkUp() ? WIFI_AP_STA : WIFI_STA);   // keep our own network up while looking
+      WiFi.begin(w.ssid, w.pass);
+      Serial.printf("Wi-Fi: trying %s\n", w.ssid);
+      break;
+    }
+    case NetPicker::Do::StartAP:
+      WiFi.disconnect();
+      WiFi.mode(WIFI_AP);
+      WiFi.softAP("ELFOS-Monitor", "rosette1");
+      Serial.println("No Wi-Fi found: made network ELFOS-Monitor (password rosette1): http://192.168.4.1/");
+      restartMdns();
+      break;
+    case NetPicker::Do::StopAP:
+      WiFi.softAPdisconnect(true);
+      WiFi.mode(WIFI_STA);
+      break;
+    case NetPicker::Do::Nothing:
+      break;
+  }
+  bool online = picker->current() == NetPicker::State::Online;
+  if (online && !wasOnline) {
+    Serial.printf("Wi-Fi connected to %s: http://%s/  or  http://elfos-monitor.local/\n", WiFi.SSID().c_str(),
+                  WiFi.localIP().toString().c_str());
+    restartMdns();
+  }
+  wasOnline = online;
+}
+
 void setup() {
   Serial.begin(115200);
   pinMode(PIN_LED, OUTPUT);
@@ -173,20 +225,18 @@ void setup() {
   Tap.setRxBufferSize(16384);
   Tap.begin(TAP_BAUD, SERIAL_8N1, PIN_TAP_RX, -1);   // -1: no TX pin, listen only
 
+  // Wi-Fi: try each network in secrets.h in turn, else make our own (see NetPicker.h). Wait here for the first
+  // answer, so the address is printed before anything else; after that wifiTick() keeps it going from loop().
+  for (const WifiNet &w : ALL_NETS)
+    if (strlen(w.ssid)) nets[netCount++] = w;
+  picker = new NetPicker(netCount);
   WiFi.mode(WIFI_STA);
   WiFi.setHostname("elfos-monitor");
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
-  uint32_t t0 = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - t0 < 20000) delay(250);
-  if (WiFi.status() == WL_CONNECTED) {
-    Serial.printf("Wi-Fi connected: http://%s/  or  http://elfos-monitor.local/\n", WiFi.localIP().toString().c_str());
-  } else {
-    // No workshop Wi-Fi: make our own network so a phone can still join it and see the page at 192.168.4.1
-    WiFi.mode(WIFI_AP);
-    WiFi.softAP("ELFOS-Monitor", "rosette1");
-    Serial.println("Access point ELFOS-Monitor (password rosette1): http://192.168.4.1/");
+  WiFi.setAutoReconnect(true);
+  while (picker->current() == NetPicker::State::Trying) {
+    wifiTick(millis());
+    delay(100);
   }
-  MDNS.begin("elfos-monitor");
 
   server.on("/", [] { server.send(200, "text/html", PAGE_HTML); });
   server.on("/status", handleStatus);
@@ -202,6 +252,7 @@ void setup() {
 
 void loop() {
   uint32_t now = millis();
+  wifiTick(now);
   int n = 0;
   while (Tap.available() && n < 2048) {
     tap.feed((uint8_t)Tap.read(), now);

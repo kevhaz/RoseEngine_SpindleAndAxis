@@ -115,14 +115,17 @@ through, holds the Heltec, and brings in J20 for sending files. `hardware/stripb
    **80 MHz**. On the V1 board, other CPU speeds gave garbage in the Serial Monitor and no Wi-Fi; 80 MHz fixed both.
    (Heltec's V1 boards have a 26 MHz crystal rather than the usual 40 MHz, which is probably why.) 80 MHz is plenty
    for the monitor and uses less power.
-2. **Add your Wi-Fi details.** Copy `secrets_example.h` to `secrets.h` in the sketch folder and put in your
-   workshop Wi-Fi name and password. `secrets.h` is kept out of git.
+2. **Add your Wi-Fi details.** Copy `secrets_example.h` to `secrets.h` in the sketch folder and fill in up to two
+   networks: `WIFI_SSID` / `WIFI_PASSWORD` is tried first, then `WIFI_SSID_2` / `WIFI_PASSWORD_2` (leave those two
+   as `""` if you only have one). Put the network where the rose engine lives first. `secrets.h` is kept out of git.
 3. **Upload** `ESP32_Monitor.ino`. The Serial Monitor (115200) prints the address.
 4. **Open the page.** On your phone, open **http://elfos-monitor.local/**, or the IP address the Serial Monitor
    showed (some Android phones need the IP). Add it to your home screen for one-tap access.
 
-If the board can't join your Wi-Fi, it starts its own network: **ELFOS-Monitor**, password **rosette1**. Join that
-and open **http://192.168.4.1/**.
+If neither network answers (12 seconds each), the board starts its own network: **ELFOS-Monitor**, password
+**rosette1**. Join that and open **http://192.168.4.1/**. It keeps looking for your networks every 2 minutes while no
+phone is connected to it, so a router that's slow to start after a power cut is still found. If a connection drops
+for more than 30 seconds, it works through the list again. The Serial Monitor shows each step (`Wi-Fi: trying …`).
 
 ## Phone notifications (optional)
 
@@ -161,3 +164,11 @@ against the monitor's sender (`ElfosLink.h`) over a simulated serial line with a
 ```
 g++ -std=c++17 -pthread -Itest/link_mock -IESP32_Monitor test/link_test.cpp -o link_test && ./link_test
 ```
+
+`test/net_test.cpp` checks the Wi-Fi choices (`NetPicker.h`): first network, second network, its own network, finding
+a router that comes up later, waiting while a phone is connected, recovering from a drop, and the timer rolling over:
+
+```
+g++ -std=c++17 -IESP32_Monitor test/net_test.cpp -o net_test && ./net_test
+```
+
