@@ -1068,6 +1068,7 @@ void loop()
 		{
 			configSetup.eStop = (int)GetSerialFloat(serialId);
 			EEPROM.put(eePromAddress_Setup, configSetup);
+			ApplyLimitPinModes(); // the new pin works straight away, no restart needed
 #ifdef DEBUG
 			Serial.print("eStop:  ");
 			Serial.println(configSetup.eStop);
@@ -2182,6 +2183,7 @@ void loop()
 #endif // DEBUG
 
 			EEPROM.put(eePromAddress_Setup, configSetup);
+			ApplyLimitPinModes(); // the new pin works straight away, no restart needed
 
 			const char* pageLimits_c2_0 = "pageLimits.c2.val=0";
 			const char* pageLimits_c2_1 = "pageLimits.c2.val=1";
@@ -2325,6 +2327,7 @@ void loop()
 				configSetup.limit_Max_M4 = 56;
 			}
 			EEPROM.put(eePromAddress_Setup, configSetup);
+			ApplyLimitPinModes(); // the new pin works straight away, no restart needed
 #ifdef DEBUG
 			Serial.print(m4_LimitMax_Char);
 			Serial.println(configSetup.limit_Max_Z);
@@ -2339,6 +2342,7 @@ void loop()
 				configSetup.limit_Min_M4 = 55;
 			}
 			EEPROM.put(eePromAddress_Setup, configSetup);
+			ApplyLimitPinModes(); // the new pin works straight away, no restart needed
 #ifdef DEBUG
 			Serial.print(m4_LimitMin_Char);
 			Serial.println(configSetup.limit_Min_Z);
@@ -3680,6 +3684,7 @@ void loop()
 				configSetup.limit_Min_Z = 57;
 			}
 			EEPROM.put(eePromAddress_Setup, configSetup);
+			ApplyLimitPinModes(); // the new pin works straight away, no restart needed
 #ifdef DEBUG
 			Serial.print(z_LimitMin_Char);
 			Serial.println(configSetup.limit_Min_Z);
@@ -3694,6 +3699,7 @@ void loop()
 				configSetup.limit_Max_Z = 57;
 			}
 			EEPROM.put(eePromAddress_Setup, configSetup);
+			ApplyLimitPinModes(); // the new pin works straight away, no restart needed
 #ifdef DEBUG
 			Serial.print(z_LimitMax_Char);
 			Serial.println(configSetup.limit_Max_Z);
@@ -3708,6 +3714,7 @@ void loop()
 				configSetup.limit_Min_X = 57;
 			}
 			EEPROM.put(eePromAddress_Setup, configSetup);
+			ApplyLimitPinModes(); // the new pin works straight away, no restart needed
 #ifdef DEBUG
 			Serial.print(x_LimitMin_Char);
 			Serial.println(configSetup.limit_Min_X);
@@ -3722,6 +3729,7 @@ void loop()
 				configSetup.limit_Max_X = 57;
 			}
 			EEPROM.put(eePromAddress_Setup, configSetup);
+			ApplyLimitPinModes(); // the new pin works straight away, no restart needed
 #ifdef DEBUG
 			Serial.print(x_LimitMax_Char);
 			Serial.println(configSetup.limit_Max_X);
@@ -3736,6 +3744,7 @@ void loop()
 				configSetup.limit_Min_M3 = 57;
 			}
 			EEPROM.put(eePromAddress_Setup, configSetup);
+			ApplyLimitPinModes(); // the new pin works straight away, no restart needed
 #ifdef DEBUG
 			Serial.print(m3_LimitMin_Char);
 			Serial.println(configSetup.limit_Min_M3);
@@ -3750,6 +3759,7 @@ void loop()
 				configSetup.limit_Max_M3 = 57;
 			}
 			EEPROM.put(eePromAddress_Setup, configSetup);
+			ApplyLimitPinModes(); // the new pin works straight away, no restart needed
 #ifdef DEBUG
 			Serial.print(m3_LimitMax_Char);
 			Serial.println(configSetup.limit_Max_M3);

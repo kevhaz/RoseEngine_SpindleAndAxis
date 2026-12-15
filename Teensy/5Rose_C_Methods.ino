@@ -25404,6 +25404,27 @@ void LoadSettings_PagePreferences()
 /// Load ini file settings for Limits page
 /// </comment>
 /// <returns></returns>
+/// <summary>
+/// Set up the E-stop and limit-switch inputs exactly as setup() does: input with pull-up, then write the NC/NO
+/// value (on a Teensy, writing to an input pin turns its pull-up on or off). Called whenever one of those settings
+/// changes, so a new pin works straight away instead of only after a restart.
+/// </summary>
+void ApplyLimitPinModes()
+{
+	const uint32_t pins[] = {
+		configSetup.limit_Min_Z, configSetup.limit_Max_Z, configSetup.limit_Min_X, configSetup.limit_Max_X,
+		configSetup.limit_Min_M3, configSetup.limit_Max_M3, configSetup.limit_Min_M4, configSetup.limit_Max_M4,
+		configSetup.eStop };
+	for (uint32_t pin : pins)
+	{
+		if (pin > 9 && pin < 40)
+		{
+			pinMode(pin, INPUT_PULLUP);
+			digitalWrite(pin, configSetup.limit_NCorNO);
+		}
+	}
+}
+
 void LoadSettings_PageLimits()
 {
 	const char* iniKey = "Limits";
@@ -25534,6 +25555,7 @@ void LoadSettings_PageLimits()
 
 	EEPROM.put(eePromAddress_Setup, configSetup);
 	EEPROM.put(eePromAddress_Ind_Prime, configIndex_Prime);
+	ApplyLimitPinModes();
 }
 
 /// <summary>
