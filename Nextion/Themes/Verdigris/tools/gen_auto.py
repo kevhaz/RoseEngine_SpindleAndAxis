@@ -510,6 +510,9 @@ def recolour(v, role):
     return ENGRAVE565 if role == 'label' else INK565
 
 
+ESTOP_NOTE = "**E-stop and limit warnings:** build the Teensy firmware with `ESTOP_TEXT_COLOUR` switched on (in `5Rose_C_Defines.h`; it's already on in the `esp32-monitor` build). The big buttons' text then turns red during an E-stop or limit warning, since a picture button can't show a red background, and pressing Stop sets it back."
+
+
 def theme_pco(c):
     """The text colour a picture button is given in the guide, or None if it shows no text of its own.
     A crop-image button has no bco/bco2, so Ed's lines that set them must become pco (or go)."""
@@ -669,11 +672,11 @@ def guide(pg, prefix, title):
     L.append('## 4. Teensy firmware\n')
     if fw:
         L.append('The firmware writes these colours to this page: ' + ', '.join(f'`{n}.{a}`' for n, a in fw) +
-                 '. The Nextion rejects a `bco` write to a picture-backed component at run time (it has no effect); the E-stop grey-out of the big buttons needs '
-                 'the separate glyph-tint firmware change.\n')
+                 '. The Nextion rejects a `bco` write to a picture-backed component at run time (it has no effect).\n')
+        if any(c['role'] == 'big' for c in pg.comps):
+            L.append(ESTOP_NOTE + '\n')
     elif any(c['role'] == 'big' for c in pg.comps):
-        L.append('Everything works with Ed\'s v314 firmware except the E-stop grey-out of the big buttons, which needs the '
-                 'separate glyph-tint firmware change (as on the other pages).\n')
+        L.append(ESTOP_NOTE + '\n')
     else:
         L.append('No firmware changes needed for this page.\n')
     L.append('## 5. Check in Debug\n')

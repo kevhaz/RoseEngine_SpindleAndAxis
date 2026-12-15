@@ -53,7 +53,7 @@ Background colours used as signals become text colours.
 
 ## 4. Teensy firmware
 
-Everything works with Ed's v314 firmware except the E-stop grey-out of the big buttons, which needs the separate glyph-tint firmware change (as on the other pages).
+**E-stop and limit warnings:** build the Teensy firmware with `ESTOP_TEXT_COLOUR` switched on (in `5Rose_C_Defines.h`; it's already on in the `esp32-monitor` build). The big buttons' text then turns red during an E-stop or limit warning, since a picture button can't show a red background, and pressing Stop sets it back.
 
 ## 5. Check in Debug
 

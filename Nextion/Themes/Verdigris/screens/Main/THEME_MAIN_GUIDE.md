@@ -116,10 +116,7 @@ Leave all the other `xstr` lines alone; they already draw with a transparent bac
 
 ## 4. Teensy firmware
 
-During an E-stop or limit warning the Teensy greys the big buttons by changing their background colour (`bco`).
-A picture-backed button can't show a background colour, so with Ed's v314 firmware everything works except that
-grey-out. The fix (tint the arrow glyph instead: `btN.pco=55715`) is a small firmware change, to be offered to Ed as
-its own pull request.
+**E-stop and limit warnings:** build the Teensy firmware with `ESTOP_TEXT_COLOUR` switched on (in `5Rose_C_Defines.h`; it's already on in the `esp32-monitor` build). The big buttons' text then turns red during an E-stop or limit warning, since a picture button can't show a red background, and pressing Stop sets it back.
 
 ## 5. Compile and check in Debug
 

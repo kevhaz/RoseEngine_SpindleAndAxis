@@ -90,8 +90,8 @@ lines. Nothing is lost.
 ## 4. Teensy firmware
 
 Two things for the firmware list:
-- **E-stop grey-out:** as elsewhere, the E-stop grey-out of the big buttons needs the separate glyph-tint change.
-- **Bug in Ed's v314 (not caused by the theme):** in `5Rose_C_Methods.ino`, the code that resets the enable buttons
+- **E-stop and limit warnings:** build the Teensy firmware with `ESTOP_TEXT_COLOUR` switched on (in `5Rose_C_Defines.h`; it's already on in the `esp32-monitor` build). The big buttons' text then turns red during an E-stop or limit warning, since a picture button can't show a red background, and pressing Stop sets it back.
+- **Bug in Ed's v314 (not caused by the theme), now fixed in Ed's master (pull request #23):** in `5Rose_C_Methods.ino`, the code that resets the enable buttons
   after a multi-axis run uses `pageMulti.bt1404` for M4. There's no such component; it should be `bt1304`. As written,
   M4's Enable button doesn't drop back to "Disabled" and the Nextion receives an invalid-component command. That's
   worth a one-line pull request to Ed.

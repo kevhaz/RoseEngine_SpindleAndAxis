@@ -50,8 +50,10 @@ a themed component no longer has. Each one should appear in that page's guide.
 **Made for Ed's RE314.HMI (ELFOS v314).** The pictures match its layout, including his ± buttons
 (`bPlus_N` / `bMinus_N`, 80 × 27) and the 80 px slider columns. Two things to raise with Ed:
 
-- **E-stop grey-out on themed pages:** the firmware greys the big buttons with `bco`, which a picture-backed button
-  can't show. Tinting the glyph (`pco`) instead is a small firmware change, best offered as its own pull request.
+- **E-stop and limit warnings on themed pages:** the firmware turns the buttons red with `bco`, which a picture
+  button can't show. The `estop-text-colour` branch adds a firmware setting, `ESTOP_TEXT_COLOUR`, that turns the
+  buttons' text red instead (`pco`). It's off by default, so Ed's standard screens are unchanged; it's on in the
+  `esp32-monitor` build.
 - **% labels:** the `xstr` lines still use the 95 px column positions (x = 23 and 728), so in the 80 px column the
   labels sit 13 px right of centre. Changing them to x = 10 and 730 centres them, with or without the theme.
 
