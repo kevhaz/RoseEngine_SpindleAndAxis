@@ -275,6 +275,10 @@ void setup() {
   WiFi.mode(WIFI_STA);
   WiFi.setHostname("elfos-monitor");
   WiFi.setAutoReconnect(true);
+  // With several access points of the same name (a mesh, or a shed extender), join the strongest one rather than
+  // the first one heard.
+  WiFi.setScanMethod(WIFI_ALL_CHANNEL_SCAN);
+  WiFi.setSortMethod(WIFI_CONNECT_AP_BY_SIGNAL);
   while (picker->current() == NetPicker::State::Trying) {
     wifiTick(millis());
     delay(100);
