@@ -9,3 +9,6 @@
 // ntfy topic for phone notifications: install the free ntfy app, subscribe to a hard-to-guess topic name
 // (anyone who knows the name can read it), and put the same name here. Leave "" for no notifications.
 #define NTFY_TOPIC ""
+// Password for updating the monitor over Wi-Fi (the "Update the monitor" link on its page; user name "elfos").
+// Leave "" to keep updating over Wi-Fi switched off.
+#define OTA_PASSWORD ""

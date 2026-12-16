@@ -25,6 +25,9 @@
 #warning "No secrets.h: using secrets_example.h, so the monitor starts its own ELFOS-Monitor network"
 #include "secrets_example.h"
 #endif
+#ifndef OTA_PASSWORD      // older secrets.h files: updating over Wi-Fi stays off until a password is added
+#define OTA_PASSWORD ""
+#endif
 #ifndef WIFI_SSID_2       // older secrets.h files have only one network
 #define WIFI_SSID_2 ""
 #define WIFI_PASSWORD_2 ""
@@ -34,6 +37,8 @@
 #include "display_page.h" // the workshop display, gzipped (made by web/build.py)
 #include "ElfosLink.h"    // the J20 file link to the Teensy
 #include "NetPicker.h"    // which Wi-Fi network to use
+#include "update_page.h"  // the "Update monitor" page
+#include <Update.h>
 
 // ---- pins (Heltec Wireless Stick Lite V1) ----
 // GPIO13 is free on the V1 (the LoRa radio uses 5, 14, 18, 19, 26, 27) and is not a start-up strapping pin.
@@ -171,6 +176,76 @@ static void sendGz(const uint8_t *gz, size_t len, const char *etag) {
 void handleBuilder() { sendGz(BUILDER_GZ, BUILDER_GZ_LEN, BUILDER_ETAG); }
 void handleDisplay() { sendGz(DISPLAY_GZ, DISPLAY_GZ_LEN, DISPLAY_ETAG); }
 
+// ---- Updating the monitor over Wi-Fi -------------------------------------------------------------------------
+// /update asks for the password (user name "elfos", password OTA_PASSWORD from secrets.h), then takes the .bin file
+// from Arduino's "Export Compiled Binary". It is written to the spare half of the flash; only when the whole file
+// has arrived and checks out does the ESP32 switch to it and restart. Anything less leaves the old version running.
+static const char *OTA_USER = "elfos";
+static const char *BUILD_STAMP = __DATE__ " " __TIME__;
+static bool otaAllowed = false;    // this upload passed the password check
+static String otaError;
+static uint32_t restartAt = 0;     // millis() when to restart after a good update (0 = not pending)
+
+static bool otaAuth() {
+  if (strlen(OTA_PASSWORD) == 0) {
+    server.send(403, "text/plain",
+                "Updating over Wi-Fi is off: add #define OTA_PASSWORD \"...\" to secrets.h and upload once by USB.");
+    return false;
+  }
+  if (!server.authenticate(OTA_USER, OTA_PASSWORD)) {
+    server.requestAuthentication(BASIC_AUTH, "ELFOS monitor update");
+    return false;
+  }
+  return true;
+}
+
+static void handleUpdatePage() {
+  if (!otaAuth()) return;
+  String html = UPDATE_HTML;
+  html.replace("%BUILD%", BUILD_STAMP);
+  server.send(200, "text/html", html);
+}
+
+// Called for each piece of the uploaded file, before handleUpdateDone.
+static void handleUpdateUpload() {
+  HTTPUpload &up = server.upload();
+  if (up.status == UPLOAD_FILE_START) {
+    otaError = "";
+    otaAllowed = strlen(OTA_PASSWORD) && server.authenticate(OTA_USER, OTA_PASSWORD);
+    if (!otaAllowed) { otaError = "wrong password"; return; }
+    Serial.printf("Update: receiving %s\n", up.filename.c_str());
+    if (!Update.begin(UPDATE_SIZE_UNKNOWN, U_FLASH)) otaError = Update.errorString();
+  } else if (!otaAllowed || otaError.length()) {
+    if (up.status == UPLOAD_FILE_ABORTED || up.status == UPLOAD_FILE_END) Update.abort();
+    return;
+  } else if (up.status == UPLOAD_FILE_WRITE) {
+    if (Update.write(up.buf, up.currentSize) != up.currentSize) { otaError = Update.errorString(); Update.abort(); }
+  } else if (up.status == UPLOAD_FILE_END) {
+    if (!Update.end(true)) otaError = Update.errorString();
+    else Serial.printf("Update: %u bytes written, restarting\n", up.totalSize);
+  } else if (up.status == UPLOAD_FILE_ABORTED) {
+    Update.abort();
+    otaError = "upload interrupted";
+  }
+}
+
+static void handleUpdateDone() {
+  bool allowed = otaAllowed;
+  otaAllowed = false;   // each upload is checked afresh
+  if (!allowed) {
+    server.requestAuthentication(BASIC_AUTH, "ELFOS monitor update");
+    return;
+  }
+  if (otaError.length() || !Update.isFinished()) {
+    Serial.printf("Update failed: %s\n", otaError.length() ? otaError.c_str() : "incomplete file");
+    server.send(500, "text/plain", otaError.length() ? otaError : String("incomplete file"));
+    return;
+  }
+  server.sendHeader("Connection", "close");
+  server.send(200, "text/plain", "ok");
+  restartAt = millis() + 1500;   // give the reply time to reach the browser
+}
+
 // ---- Wi-Fi ---------------------------------------------------------------------------------------------------
 struct WifiNet { const char *ssid, *pass; };
 static const WifiNet ALL_NETS[] = {{WIFI_SSID, WIFI_PASSWORD}, {WIFI_SSID_2, WIFI_PASSWORD_2}};
@@ -291,6 +366,8 @@ void setup() {
   server.on("/api/link", HTTP_GET, handleLink);
   server.on("/api/exists", HTTP_GET, handleExists);
   server.on("/api/send", HTTP_POST, handleSend);
+  server.on("/update", HTTP_GET, handleUpdatePage);
+  server.on("/update", HTTP_POST, handleUpdateDone, handleUpdateUpload);
   const char* keep[] = {"If-None-Match"};
   server.collectHeaders(keep, 1);
   server.begin();
@@ -324,4 +401,5 @@ void loop() {
   s.evStarted = false;
 
   server.handleClient();
+  if (restartAt && (int32_t)(millis() - restartAt) >= 0) ESP.restart();
 }

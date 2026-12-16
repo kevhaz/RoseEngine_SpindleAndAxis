@@ -127,6 +127,24 @@ If neither network answers (12 seconds each), the board starts its own network: 
 phone is connected to it, so a router that's slow to start after a power cut is still found. If a connection drops
 for more than 30 seconds, it works through the list again. The Serial Monitor shows each step (`Wi-Fi: trying …`).
 
+## Updating over Wi-Fi
+
+Once the monitor is shut in its box, you can update it without a USB lead.
+
+1. **Once, by USB:** add a password to `secrets.h`, `#define OTA_PASSWORD "something-only-you-know"`, and upload as
+   usual. Without a password, updating over Wi-Fi stays switched off.
+2. **Each time after that:** in the Arduino IDE choose **Sketch → Export Compiled Binary**. It puts
+   **ESP32_Monitor.ino.bin** in the sketch's **build** folder (ignore the `bootloader`, `partitions` and `merged`
+   files).
+3. On the monitor page, tap **Update the monitor** at the bottom. Log in with user name **elfos** and your
+   password, pick the `.bin` file and press **Install**. The monitor restarts in about 15 seconds. The top of the
+   update page shows the date and time the running version was compiled, so you can see the new one took.
+
+The new version goes into the spare half of the ESP32's flash and is only switched to once the whole file has
+arrived and checks out, so a dropped connection just leaves the old version running. Only the monitor restarts;
+the rose engine isn't affected. This needs the board's normal partition layout, which keeps room for two copies of
+the program: when you compile, the IDE should say the maximum is **1310720 bytes**, and the sketch must fit in it.
+
 ## Phone notifications (optional)
 
 1. Install the free **ntfy** app (iPhone or Android) and subscribe to a topic with a hard-to-guess name, e.g.
