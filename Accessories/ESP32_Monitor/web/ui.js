@@ -68,7 +68,19 @@
   segButtons('sMode', () => st().mode, v => { snapshot(); st().mode = v; changed(true); });
   segButtons('sUnits', () => st().units, v => { snapshot(); st().units = v; renderSettings(); changed(false); });
   segButtons('sAxis', () => st().axis, v => { snapshot(); st().axis = v; changed(true); });
-  segButtons('sLU', () => st().lunit || 'mm', v => { snapshot(); st().lunit = v; renderSettings(); changed(false); });
+  // Switching units keeps the same physical sizes: Length and Work diameter are converted (25.4 mm to the inch).
+  segButtons('sLU', () => st().lunit || 'mm', v => {
+    const from = st().lunit === 'in' ? 'in' : 'mm';
+    if (v === from) return;
+    snapshot();
+    const f = v === 'in' ? 1 / 25.4 : 25.4, dp = v === 'in' ? 5 : 3;   // 5 places in inches, so mm → in → mm comes back exact
+    const conv = x => +(C.num(x) * f).toFixed(dp);
+    if (C.num(st().length) > 0) st().length = conv(st().length);
+    if (C.num(st().diam) > 0) st().diam = conv(st().diam);
+    st().lunit = v;
+    renderSettings(); changed(false);
+    toast(`Length and diameter converted to ${v === 'in' ? 'inches' : 'mm'}.`);
+  });
   segButtons('pView', () => st().view, v => { st().view = v; changed(false); });
   segButtons('dGrid', () => grid, v => { grid = +v; drawGrid(); });
 
