@@ -15,6 +15,12 @@ It runs in two places (only the copy on the monitor can send files straight to t
 1. **Settings.** Choose what you'll set on the Program page: Radial or Axial, Segments or Actual, the axis, and for
    the preview the segment Length, Count per 360° and Patterns. None of these go in the file. The builder uses them
    to draw the preview and to check the pattern will repeat properly.
+
+   **Axis units** (mm or inch) are whatever your rose engine's axes are set up in. **Work diameter** is for the
+   preview only: with it, the Cylinder preview shows the true shape. A line under the settings says what one grid
+   square becomes on the work, for example "10° around (4.363 mm on Ø50 mm) × 2 mm along", and whether squares come out
+   square. **Make squares square** sets the Length that makes them square on that diameter. Set the same Length on
+   the Program page.
 2. **Draw.** Drag from anywhere on the grid and let go on a point. The builder adds a move from the brass pen to that
    point:
    - straight across adds an **S** move;

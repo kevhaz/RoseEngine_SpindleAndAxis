@@ -81,6 +81,9 @@ canvas{display:block;width:100%;touch-action:none;border-radius:9px}
 .readout{font-size:13px;min-height:19px}
 .dsum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;padding:7px 10px;border-radius:9px;background:#fffaf0;border:1.5px solid #c9b78c;font-size:13px}
 .dsum:empty{display:none}
+.sq{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.sq:empty{display:none}
+.sq .warnTxt{color:#7a2a10;font-weight:600}
 .dsum b{color:#1d4f45}
 .btn.ghost.off{opacity:.7}
 input[type=range]{width:100%;accent-color:#1d6a5a}
@@ -139,10 +142,13 @@ input[type=range]{width:100%;accent-color:#1d6a5a}
     <div class="fl">Program page: pattern runs<div class="seg" id="sMode"><button data-v="radial">Radial</button><button data-v="axial">Axial</button></div></div>
     <div class="fl">Values in the file are<div class="seg" id="sUnits"><button data-v="seg">Segments</button><button data-v="act">Actual</button></div></div>
     <div class="fl">Program page axis<div class="seg" id="sAxis"><button data-v="Z">Z</button><button data-v="X">X</button><button data-v="B">M3</button><button data-v="D">M4</button></div></div>
-    <label id="lLen">Length (one segment)<input type="number" id="sLen" step="any" min="0"></label>
+    <div class="fl">Axis units<div class="seg" id="sLU"><button data-v="mm">mm</button><button data-v="in">inch</button></div></div>
+    <label id="lLen"><span>Length (one segment, <span class="uName">mm</span>)</span><input type="number" id="sLen" step="any" min="0"></label>
     <label>Count per 360°<input type="number" id="sCount" step="1" min="1"></label>
     <label>Patterns to cut<input type="number" id="sPat" step="1" min="1"></label>
+    <label><span>Work diameter (<span class="uName">mm</span>)</span><input type="number" id="sDiam" step="any" min="0" placeholder="for the true shape"></label>
    </div>
+   <div class="sq" id="sqBox"></div>
    <div class="hint">These are set on the Nextion's Program page, not in the file. The builder uses them for the preview and the checks.</div>
   </details>
 

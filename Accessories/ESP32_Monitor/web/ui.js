@@ -40,6 +40,7 @@
   function changed(structural) {
     if (structural) renderSteps();
     renderSettingsSummary();
+    renderScale();
     renderFile();
     drawGrid();
     renderPreview(true);
@@ -67,6 +68,7 @@
   segButtons('sMode', () => st().mode, v => { snapshot(); st().mode = v; changed(true); });
   segButtons('sUnits', () => st().units, v => { snapshot(); st().units = v; renderSettings(); changed(false); });
   segButtons('sAxis', () => st().axis, v => { snapshot(); st().axis = v; changed(true); });
+  segButtons('sLU', () => st().lunit || 'mm', v => { snapshot(); st().lunit = v; renderSettings(); changed(false); });
   segButtons('pView', () => st().view, v => { st().view = v; changed(false); });
   segButtons('dGrid', () => grid, v => { grid = +v; drawGrid(); });
 
@@ -74,7 +76,9 @@
     const s = st();
     $('sFile').value = s.filename || '';
     $('sLen').value = s.length; $('sCount').value = s.count; $('sPat').value = s.patterns;
-    ['sMode', 'sUnits', 'sAxis', 'pView', 'dGrid'].forEach(id => $(id).sync());
+    $('sDiam').value = s.diam > 0 ? s.diam : '';
+    document.querySelectorAll('.uName').forEach(e => e.textContent = unitName());
+    ['sMode', 'sUnits', 'sAxis', 'sLU', 'pView', 'dGrid'].forEach(id => $(id).sync());
     $('lLen').classList.toggle('hidden', s.units === 'act');
     $('sFile').classList.toggle('bad', !C.validFilename(s.filename));
     renderSettingsSummary();
@@ -95,6 +99,48 @@
     $(id).addEventListener('focus', snapshot);
     $(id).addEventListener('input', e => { if (e.target.value !== '') { st()[k] = +e.target.value; changed(false); } });
   }
+  // Work diameter: only for the preview and the square-shape check, never written to the file. Blank = unknown.
+  $('sDiam').addEventListener('focus', snapshot);
+  $('sDiam').addEventListener('input', e => { st().diam = e.target.value === '' ? 0 : Math.max(0, +e.target.value); changed(false); });
+
+  // ---- scale: what one grid square means on the work --------------------------------------------------------
+  const unitName = () => (st().lunit === 'in' ? 'in' : 'mm');
+  function scale() {
+    const s = st(), seg = s.units !== 'act', axial = s.mode === 'axial';
+    const c = C.segmentCounts(prog.steps);
+    const w = Math.max(1, Math.round(axial ? c.wa : c.ws) || 1);
+    const deg = seg ? 360 / (Math.max(1, C.num(s.count) || 12) * w) : 1;   // one square of turn
+    const len = seg ? C.num(s.length) || 0 : 1;                            // one square of axis travel
+    const D = C.num(s.diam) > 0 ? C.num(s.diam) : 0;
+    const arc = D ? Math.PI * D * deg / 360 : 0;                            // that turn, measured on the surface
+    return { seg, axial, deg, len, D, arc };
+  }
+  const fmtL = v => C.fmt(+v.toFixed(unitName() === 'in' ? 4 : 3));
+  // One line saying what a square is, plus how far from square it comes out, and the fix.
+  function renderScale() {
+    const k = scale(), u = unitName();
+    const turn = `${C.fmt(+k.deg.toFixed(4))}° around` + (k.D ? ` (${fmtL(k.arc)} ${u} on Ø${C.fmt(k.D)} ${u})` : '');
+    const along = `${fmtL(k.len)} ${u} along`;
+    let line = `One square = ${k.axial ? along + ' × ' + turn : turn + ' × ' + along}.`;
+    let extra = '', btn = '';
+    if (!k.D) extra = ' Enter the work diameter to see the true shape.';
+    else if (k.len > 0 && k.arc > 0) {
+      const r = k.len / k.arc;                 // how much longer the axis side is than the turn side
+      // Radial: across = turn, up = axis. Axial: across = axis, up = turn.
+      const tall = k.axial ? r < 1 : r > 1, f = r > 1 ? r : 1 / r;
+      if (Math.abs(r - 1) > 0.02) extra = ` <span class="warnTxt">Squares come out ${C.fmt(+f.toFixed(2))}× ${tall ? 'taller than wide' : 'wider than tall'}.</span>`;
+      else extra = ' Squares come out square.';
+      if (k.seg && Math.abs(r - 1) > 0.02) btn = `<button class="btn small" id="bSquare">Make squares square (Length ${fmtL(k.arc)} ${u})</button>`;
+    }
+    $('sqBox').innerHTML = `<span style="flex:1;min-width:200px">${line}${extra}</span>${btn}`;
+  }
+  $('sqBox').addEventListener('click', e => {
+    if (!e.target.closest('#bSquare')) return;
+    const k = scale(); if (!k.arc) return;
+    snapshot(); st().length = +k.arc.toFixed(unitName() === 'in' ? 4 : 3);
+    renderSettings(); changed(false);
+    toast(`Length set to ${C.fmt(st().length)} ${unitName()}. Set the same on the Program page.`);
+  });
 
   // ---- tabs --------------------------------------------------------------------------------------
   $('tabs').addEventListener('click', e => {
@@ -649,10 +695,13 @@
     for (const s of tr.segs) { cMin = Math.min(cMin, s.c0, s.c1); cMax = Math.max(cMax, s.c0, s.c1); }
     if (cMax - cMin < 1e-9) { cMin -= 1; cMax += 1; }
     let H;
+    const D = C.num(st().diam) > 0 ? C.num(st().diam) : 0;
+    const unitsPerDeg = D ? Math.PI * D / 360 : 0;    // surface distance per degree of turn, in axis units
     if (face) H = Math.min(w, 460);
     else {
-      const sx = (w - 38) / 360, natural = st().units === 'act' ? 220 : (cMax - cMin) * sx * tr.degPerSeg / tr.len + 36;
-      H = Math.max(110, Math.min(320, natural + 24));
+      const sx = (w - 38) / 360;
+      const natural = D ? (cMax - cMin) * sx / unitsPerDeg + 36 : st().units === 'act' ? 220 : (cMax - cMin) * sx * tr.degPerSeg / tr.len + 36;
+      H = Math.max(110, Math.min(D ? 420 : 320, natural + 24));
     }
     const { g, h } = fitCanvas(cv, H);
     g.clearRect(0, 0, w, h);
@@ -662,10 +711,18 @@
     const colour = (s, k) => s.step === sel && sel >= 0 ? '#ff6a3d' : (k > upto ? '#f7e3ad30' : (s.pen ? '#f7e3ad' : '#9cc7b8'));
     if (!face) {
       const m = 28, top = 14, bot = 22;
-      const sx = (w - m - 10) / 360;
+      let sx = (w - m - 10) / 360;
       const fit = (h - top - bot) / (cMax - cMin);
-      // Segments: draw a segment the same size both ways, so the pattern keeps its true shape.
-      const sy = st().units === 'act' ? fit : Math.min(fit, sx * tr.degPerSeg / tr.len);
+      let sy;
+      if (D) {
+        // Diameter known: draw in real units both ways (the true shape). If it's too tall to fit, shrink both,
+        // so the 360° band gets narrower rather than the pattern squashed.
+        sy = Math.min(fit, sx / unitsPerDeg);
+        sx = sy * unitsPerDeg;
+      } else {
+        // No diameter: draw a segment the same size both ways, so the pattern keeps its drawn shape.
+        sy = st().units === 'act' ? fit : Math.min(fit, sx * tr.degPerSeg / tr.len);
+      }
       const cMid = (cMin + cMax) / 2, yMid = (h - bot + top) / 2;
       const X = a => m + a * sx, Y = c => yMid - (c - cMid) * sy;
       // ruler
@@ -689,7 +746,7 @@
       if (pv.t >= 1 && tr.segs.length) { const s = tr.segs[tr.segs.length - 1]; cur = [s.a1, s.c1]; }
       if (cur) { const a = ((cur[0] % 360) + 360) % 360; dot(g, X(a), Y(cur[1])); }
       if (h >= 170) { g.fillStyle = '#9cc7b8'; g.save(); g.translate(11, h / 2 + 30); g.rotate(-Math.PI / 2);
-      g.fillText(st().units === 'act' ? 'along the axis' : `along the axis (×${C.fmt(tr.len)})`, 0, 0); g.restore(); }
+      g.fillText(D ? `along the axis (${unitName()}, true shape)` : st().units === 'act' ? 'along the axis' : `along the axis (×${C.fmt(tr.len)})`, 0, 0); g.restore(); }
     } else {
       const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 12, r0 = R * 0.38;
       const rr = c => r0 + (c - cMin) / (cMax - cMin) * (R - r0);
@@ -718,7 +775,8 @@
     if (!pv.playing && sel < 0) {
       const c = lastEmit ? lastEmit.counts : C.segmentCounts(prog.steps);
       $('pRead').textContent = tr.segs.length
-        ? `${tr.passes} repeat${tr.passes === 1 ? '' : 's'}` + (st().units === 'act' ? '.' : `; one segment = ${C.fmt(tr.degPerSeg)}° around and ${C.fmt(tr.len)} along.`)
+        ? `${tr.passes} repeat${tr.passes === 1 ? '' : 's'}` + (st().units === 'act' ? '.' : `; one segment = ${C.fmt(tr.degPerSeg)}° around and ${C.fmt(tr.len)} ${unitName()} along.`)
+          + (D ? '' : ' Shape shown as drawn: enter the work diameter for the true shape.')
         : '';
     }
   }
