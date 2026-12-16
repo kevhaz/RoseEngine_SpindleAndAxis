@@ -412,6 +412,18 @@
     $('bSend').classList.remove('hidden'); $('bSend2').classList.remove('hidden');
     $('bSend').onclick = $('bSend2').onclick = sendToEngine;
     $('sdHint').textContent = 'Send to rose engine saves it straight to the controller’s microSD card (the Teensy must be idle). Or download it and copy it to the card yourself.';
+  } else {
+    // This copy can't reach the rose engine (it isn't served by the monitor), but show the button anyway, so it's
+    // clear the feature exists and where to find it.
+    for (const id of ['bSend', 'bSend2']) { $(id).classList.remove('hidden'); $(id).classList.add('ghost', 'off'); }
+    $('bSend').onclick = $('bSend2').onclick = () => {
+      $('notesTitle').textContent = 'Sending to the rose engine';
+      $('notesList').innerHTML = `<li>Only the copy of this page on the Wi-Fi monitor can send files to the rose engine. This copy can’t reach your workshop network.</li>
+        <li>On a phone or computer on the same Wi-Fi as the monitor, open <b>http://elfos-monitor.local/builder</b> (or the monitor’s IP address followed by <b>/builder</b>), or tap <b>Program Builder</b> at the bottom of the monitor page.</li>
+        <li>To take this program with you: <b>File → Copy text</b> here, then <b>Edit as text…</b> there and paste it in. Or use <b>Download</b> and copy the file to the microSD card yourself.</li>`;
+      open('shNotes');
+    };
+    $('sdHint').textContent = 'Copy the file to the microSD card, then choose it from the Program page’s file list. To send it over Wi-Fi instead, use the copy of this page on the monitor (press Send to rose engine for how).';
   }
   $('bCopy').onclick = async () => {
     const t = C.emit(normalised()).text;
@@ -567,7 +579,21 @@
     const net = `This repeat ends at S ${C.fmt(tr.x)}, A ${C.fmt(tr.y)}.`;
     const c = C.segmentCounts(prog.steps);
     $('dRead').textContent = tr.segs.length ? `${net} Segment counts: WS${c.wsFile}, WA${c.waFile}.` : 'Nothing drawn yet: start from the brass pen.';
+    drawSummary();
   }
+  // Under the drawing: make it plain that the drawing already IS the program, and where to see it.
+  function drawSummary() {
+    const drawn = prog.steps.filter(s => s.kind === 'move' && 'SAC'.includes(s.axis) || s.kind === 'diag').length;
+    const all = prog.steps.length, others = all - drawn;
+    const box = $('dSum');
+    if (!all) { box.innerHTML = ''; return; }
+    const what = drawn
+      ? `Your drawing is <b>${drawn} step${drawn === 1 ? '' : 's'}</b> of the program${others ? `, plus ${others} other step${others === 1 ? '' : 's'} (cutter, pauses, pages…)` : ''}. Nothing to convert: the program updates as you draw.`
+      : `The program has ${others} step${others === 1 ? '' : 's'} but no drawn moves yet.`;
+    box.innerHTML = `<span style="flex:1;min-width:180px">${what}</span>
+      <button class="btn small ghost" data-go="steps">Steps ▸</button><button class="btn small" data-go="file">View the file ▸</button>`;
+  }
+  $('dSum').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) showTab(b.dataset.go); });
   function moveLabel(dx, dy) {
     const f = C.fmt;
     if (Math.abs(dy) < 1e-9) return `S${f(dx)}`;

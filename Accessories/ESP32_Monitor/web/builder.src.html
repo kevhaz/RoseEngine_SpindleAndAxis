@@ -79,6 +79,10 @@ canvas{display:block;width:100%;touch-action:none;border-radius:9px}
 .file div.sel{background:#2d5b51}
 .file div.err{background:#5a1a10}
 .readout{font-size:13px;min-height:19px}
+.dsum{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;padding:7px 10px;border-radius:9px;background:#fffaf0;border:1.5px solid #c9b78c;font-size:13px}
+.dsum:empty{display:none}
+.dsum b{color:#1d4f45}
+.btn.ghost.off{opacity:.7}
 input[type=range]{width:100%;accent-color:#1d6a5a}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:6px}
 .legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
@@ -156,6 +160,7 @@ input[type=range]{width:100%;accent-color:#1d6a5a}
    </div>
    <canvas id="draw"></canvas>
    <div class="readout" id="dRead"></div>
+   <div class="dsum" id="dSum"></div>
    <div class="hint">Drag from anywhere and let go on a grid point to add a move from the brass pen to that point: straight across is <b>S</b>, straight up or down is <b>A</b>, anything else is a diagonal <b>H/V</b>. The faint copies show the repeats either side, so you can see where the next one joins.</div>
   </div>
 
