@@ -6,9 +6,9 @@ For Ed's `RE314.HMI` (ELFOS v314). Work in your themed copy, e.g. `RE314_Verdigr
 
 | Picture | ID |
 |---|---|
-| `zaxis_base.png` → ZAXIS_BASE | ___ |
-| `zaxis_normal.png` → ZAXIS_NORMAL | ___ |
-| `zaxis_pressed.png` → ZAXIS_PRESSED | ___ |
+| `zaxis_base.png` → ZAXIS_BASE | 65 |
+| `zaxis_normal.png` → ZAXIS_NORMAL | 63 |
+| `zaxis_pressed.png` → ZAXIS_PRESSED | 64 |
 
 ## 2. Attributes on pageZ
 

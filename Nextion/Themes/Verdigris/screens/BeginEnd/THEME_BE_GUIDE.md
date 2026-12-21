@@ -6,10 +6,11 @@ For Ed's `RE314.HMI` (ELFOS v314). Work in your themed copy, e.g. `RE314_Verdigr
 
 | Picture | ID |
 |---|---|
-| `be_base.png` → BE_BASE | ___ |
-| `be_normal.png` → BE_NORMAL | ___ |
-| `be_pressed.png` → BE_PRESSED | ___ |
-| `thumb_95x22.png` → THUMB_95X22 | ___ |
+| `be_base.png` → BE_BASE | 44 |
+| `be_normal.png` → BE_NORMAL | 45 |
+| `be_pressed.png` → BE_PRESSED | 46 |
+| `thumb_95x22.png` → THUMB_95X22 | 47
+ |
 
 ## 2. Attributes on pageBE
 
@@ -33,9 +34,9 @@ Background colours used as signals become text colours.
 
 | Change | To | Where |
 |---|---|---|
-| `bt0.bco=34913` | `bt0.pco=10433` | bt1 Touch Release |
-| `bt2.bco=34913` | `bt2.pco=10433` | bt1 Touch Release |
-| `bt3.bco=34913` | `bt3.pco=10433` | bt1 Touch Release |
+| `bt0.bco=34913` | leave (a picture button ignores bco) | bt1 Touch Release |
+| `bt2.bco=34913` | leave (a picture button ignores bco) | bt1 Touch Release |
+| `bt3.bco=34913` | leave (a picture button ignores bco) | bt1 Touch Release |
 
 **No `xstr` changes:** the pictures have a window drawn exactly where each of this page's `xstr` lines paints its box, in the same colour.
 

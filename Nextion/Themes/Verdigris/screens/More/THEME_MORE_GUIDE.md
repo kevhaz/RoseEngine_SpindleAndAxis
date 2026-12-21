@@ -6,10 +6,10 @@ For Ed's `RE314.HMI` (ELFOS v314). Work in your themed copy, e.g. `RE314_Verdigr
 
 | Picture | ID |
 |---|---|
-| `more_base.png` → MORE_BASE | ___ |
-| `more_normal.png` → MORE_NORMAL | ___ |
-| `more_pressed.png` → MORE_PRESSED | ___ |
-| `thumb_22x39.png` → THUMB_22X39 | ___ |
+| `more_base.png` → MORE_BASE | 59 |
+| `more_normal.png` → MORE_NORMAL | 60 |
+| `more_pressed.png` → MORE_PRESSED | 61 |
+| `thumb_22x39.png` → THUMB_22X39 | 62 |
 
 ## 2. Attributes on pageMore
 

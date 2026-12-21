@@ -6,9 +6,9 @@ For Ed's `RE314.HMI` (ELFOS v314). Work in your themed copy, e.g. `RE314_Verdigr
 
 | Picture | ID |
 |---|---|
-| `xaxis_base.png` → XAXIS_BASE | ___ |
-| `xaxis_normal.png` → XAXIS_NORMAL | ___ |
-| `xaxis_pressed.png` → XAXIS_PRESSED | ___ |
+| `xaxis_base.png` → XAXIS_BASE | 66 |
+| `xaxis_normal.png` → XAXIS_NORMAL | 67 |
+| `xaxis_pressed.png` → XAXIS_PRESSED | 68 |
 
 ## 2. Attributes on pageX
 

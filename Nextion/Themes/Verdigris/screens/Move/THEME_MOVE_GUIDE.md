@@ -13,9 +13,9 @@ For Ed's `RE314.HMI` (ELFOS v314). Work in your themed copy, e.g. `RE314_Verdigr
 
 | Picture | ID |
 |---|---|
-| `move_base.png` → MOVE_BASE | ___ |
-| `move_normal.png` → MOVE_NORMAL | ___ |
-| `move_pressed.png` → MOVE_PRESSED | ___ |
+| `move_base.png` → MOVE_BASE | 35   |
+| `move_normal.png` → MOVE_NORMAL | 36 |
+| `move_pressed.png` → MOVE_PRESSED | 37 |
 
 THUMB, PROG_EMPTY and PROG_FULL are already in the project from the other pages. Reuse their IDs.
 
@@ -60,7 +60,8 @@ your picture ID.
 
 ## 4. Teensy firmware
 
-**E-stop and limit warnings:** build the Teensy firmware with `ESTOP_TEXT_COLOUR` switched on (in `5Rose_C_Defines.h`; it's already on in the `esp32-monitor` build). The big buttons' text then turns red during an E-stop or limit warning, since a picture button can't show a red background, and pressing Stop sets it back.
+As on the other pages, the E-stop grey-out of the big buttons won't show until the firmware tints the glyph (`pco`)
+instead of the background. Everything else works with Ed's v314 firmware.
 
 ## 5. Check in Debug
 

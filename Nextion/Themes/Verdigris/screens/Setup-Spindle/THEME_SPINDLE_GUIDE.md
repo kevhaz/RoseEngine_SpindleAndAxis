@@ -7,8 +7,8 @@ For Ed's `RE314.HMI` (ELFOS v314). Work in your themed copy, e.g. `RE314_Verdigr
 | Picture | ID |
 |---|---|
 | `spindle_base.png` → SPINDLE_BASE | ___ |
-| `spindle_normal.png` → SPINDLE_NORMAL | ___ |
-| `spindle_pressed.png` → SPINDLE_PRESSED | ___ |
+| `spindle_normal.png` → SPINDLE_NORMAL | 57 |
+| `spindle_pressed.png` → SPINDLE_PRESSED | 58 |
 
 ## 2. Attributes on pageSpindle
 

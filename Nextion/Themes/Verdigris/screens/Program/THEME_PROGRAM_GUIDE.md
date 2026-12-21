@@ -6,9 +6,9 @@ For Ed's `RE314.HMI` (ELFOS v314). Work in your themed copy, e.g. `RE314_Verdigr
 
 | Picture | ID |
 |---|---|
-| `program_base.png` → PROGRAM_BASE | ___ |
-| `program_normal.png` → PROGRAM_NORMAL | ___ |
-| `program_pressed.png` → PROGRAM_PRESSED | ___ |
+| `program_base.png` → PROGRAM_BASE | 54 |
+| `program_normal.png` → PROGRAM_NORMAL | 55 |
+| `program_pressed.png` → PROGRAM_PRESSED | 56 |
 
 THUMB, PROG_EMPTY, PROG_FULL are already in the project from the other pages. Reuse their IDs.
 

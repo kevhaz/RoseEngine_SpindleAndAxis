@@ -15,9 +15,9 @@ For Ed's `RE314.HMI` (ELFOS v314). Work in your themed copy, e.g. `RE314_Verdigr
 
 | Picture | ID |
 |---|---|
-| `sync_base.png` → SYNC_BASE | ___ |
-| `sync_normal.png` → SYNC_NORMAL | ___ |
-| `sync_pressed.png` → SYNC_PRESSED | ___ |
+| `sync_base.png` → SYNC_BASE | 38 |
+| `sync_normal.png` → SYNC_NORMAL | 39 |
+| `sync_pressed.png` → SYNC_PRESSED | 40 |
 
 Reuse THUMB, PROG_EMPTY and PROG_FULL from the other pages.
 
@@ -59,9 +59,8 @@ Reuse THUMB, PROG_EMPTY and PROG_FULL from the other pages.
 | **Page Preinitialize** | `t2.bco=64918` | `t2.pco=43008` |
 | | `t2.bco=65395` | `t2.pco=10433` |
 
-**Delete the 4 `bt8.bco=…` lines** in bt8's Touch Release event (`bt8.bco=55715` twice, `bt8.bco=52356` twice).
-bt8 is a picture button now, so it has no bco and the compiler rejects them. Its pressed picture already shows when
-Synchro is on. `r3.bco=…` stays: r3's rust square still shows when Synchro locks M3.
+`bt8.bco=…` and `r3.bco=…` stay as they are. A picture button ignores bco, and r3's rust square still shows when
+Synchro locks M3.
 
 **The "%" labels:** 15 `xstr` lines paint a beige box.
 - If a line has `63253,1,1,1`, change it to `SYNC_NORMAL,1,1,0`.
@@ -79,9 +78,7 @@ Leave the lines ending `,1,1,3` or `,1,3,3`: they're already transparent.
 ## 4. Teensy firmware
 
 The firmware sets `pageSync.b5.pco=0` / `b6.pco=0` to clear the direction marking. That still works on the brass
-plates.
-
-**E-stop and limit warnings:** build the Teensy firmware with `ESTOP_TEXT_COLOUR` switched on (in `5Rose_C_Defines.h`; it's already on in the `esp32-monitor` build). The big buttons' text then turns red during an E-stop or limit warning, since a picture button can't show a red background, and pressing Stop sets it back.
+plates. As elsewhere, the E-stop grey-out of the big buttons needs the separate glyph-tint firmware change.
 
 ## 5. Check in Debug
 
