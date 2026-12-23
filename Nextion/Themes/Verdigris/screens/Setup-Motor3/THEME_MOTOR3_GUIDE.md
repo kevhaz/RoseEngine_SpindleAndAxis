@@ -6,9 +6,9 @@ For Ed's `RE314.HMI` (ELFOS v314). Work in your themed copy, e.g. `RE314_Verdigr
 
 | Picture | ID |
 |---|---|
-| `motor3_base.png` → MOTOR3_BASE | ___ |
-| `motor3_normal.png` → MOTOR3_NORMAL | ___ |
-| `motor3_pressed.png` → MOTOR3_PRESSED | ___ |
+| `motor3_base.png` → MOTOR3_BASE | 69 |
+| `motor3_normal.png` → MOTOR3_NORMAL | 70 |
+| `motor3_pressed.png` → MOTOR3_PRESSED | 71 |
 
 ## 2. Attributes on pageMotor_3
 

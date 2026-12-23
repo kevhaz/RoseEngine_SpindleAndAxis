@@ -6,9 +6,9 @@ For Ed's `RE314.HMI` (ELFOS v314). Work in your themed copy, e.g. `RE314_Verdigr
 
 | Picture | ID |
 |---|---|
-| `limits_base.png` → LIMITS_BASE | ___ |
-| `limits_normal.png` → LIMITS_NORMAL | ___ |
-| `limits_pressed.png` → LIMITS_PRESSED | ___ |
+| `limits_base.png` → LIMITS_BASE | 75 |
+| `limits_normal.png` → LIMITS_NORMAL | 76 |
+| `limits_pressed.png` → LIMITS_PRESSED | 77 |
 
 ## 2. Attributes on pageLimits
 

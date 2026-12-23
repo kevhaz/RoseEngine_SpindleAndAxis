@@ -6,9 +6,9 @@ For Ed's `RE314.HMI` (ELFOS v314). Work in your themed copy, e.g. `RE314_Verdigr
 
 | Picture | ID |
 |---|---|
-| `returns_base.png` → RETURNS_BASE | ___ |
-| `returns_normal.png` → RETURNS_NORMAL | ___ |
-| `returns_pressed.png` → RETURNS_PRESSED | ___ |
+| `returns_base.png` → RETURNS_BASE | 78 |
+| `returns_normal.png` → RETURNS_NORMAL | 79 |
+| `returns_pressed.png` → RETURNS_PRESSED | 80 |
 
 ## 2. Attributes on pageReturns
 
