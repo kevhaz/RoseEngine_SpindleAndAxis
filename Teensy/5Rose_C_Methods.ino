@@ -1913,55 +1913,58 @@ void OneRunStepper(int direction) // pageMulti
 	////digitalWrite(limitPin_Max, configSetup.limit_NCorNO);
 	////digitalWrite(limitPin_Min, configSetup.limit_NCorNO);
 
+	Stepper stepper_One(stepPin, dirPin);
+	stepper_One.setPosition(0);
+	MilliDelay(5);
+
+	// Spindle with M3 synchronised: set up M3 the same way pageMain does, so a Synchro % means the same on both
+	// pages. M3 runs at the spindle's speed x synchro_Ratio (the two motors' steps per turn) x Synchro %, with the
+	// spindle's acceleration scaled by the same ratio, so the two ramp up and down together.
+	bool synchroM3 = (configMulti.axisId == ID_SPINDLE && configMain.synchro_M3_Spindle == 1);
+	float m3Ratio = synchro_Ratio * configMain.synchro_M3_Percentage * 0.01;
+	if (synchroM3)
+	{
+		// If M3 would go faster than its own maximum, slow both motors by the same factor (keeps them in step).
+		float m3Speed = fabs(maxSpd * m3Ratio);
+		if (m3Speed > configMulti.maxSpd_M3 && configMulti.maxSpd_M3 > 0)
+		{
+			maxSpd = (int)(maxSpd * configMulti.maxSpd_M3 / m3Speed);
+		}
+		speed_M3 = round(maxSpd * direction * m3Ratio);
+	}
+
 	maxSpeedAndDirection = maxSpd * direction;
 	Serial.print("maxSpeedAndDirection");
 	Serial.println(maxSpeedAndDirection);
 
-	Stepper stepper_One(stepPin, dirPin);
-	stepper_One.setPosition(0);
-	MilliDelay(5);
 	stepper_One
 		.setMaxSpeed(maxSpd * direction)
 		.setAcceleration(accel);
 
 	SetEnable(configMulti.axisId, true, true);
 
-	if (configMulti.axisId == ID_SPINDLE)
+	if (synchroM3)
 	{
-		if (configMain.synchro_M3_Spindle == 1)//Synchronized M3 and Spindle
-		{
-			stepperId_2 = ID_AXIS_3;
-			stepper2_step = PIN_AXIS_3_STEP;
-			stepper2_dir = PIN_AXIS_3_DIR;
-			speed_M3 = round((maxSpd * direction) * configMain.synchro_M3_Percentage * .01); // * synchro_Ratio
-			if (speed_M3 > configMain.maxSpd_M3)
-			{
-				maxSpd = maxSpd / (configMain.synchro_M3_Percentage * .01);
-				speed_M3 = configMain.maxSpd_M3 * direction;
-			}
+		stepperId_2 = ID_AXIS_3;
+		stepper2_step = PIN_AXIS_3_STEP;
+		stepper2_dir = PIN_AXIS_3_DIR;
 
-			SetEnable(ID_AXIS_3, true, true);
-			stepperAxis_M3.setPosition(0);
-			stepperAxis_M3
-				.setMaxSpeed(speed_M3)
-				.setAcceleration(configRec.accel_Spindle);
-			MilliDelay(5);
+		SetEnable(ID_AXIS_3, true, true);
+		stepperAxis_M3.setPosition(0);
+		stepperAxis_M3
+			.setMaxSpeed(speed_M3)
+			.setAcceleration(max(1, (int)round(accel * fabs(m3Ratio))));
+		MilliDelay(5);
 
-			rotateController.rotateAsync(stepper_One, stepperAxis_M3);
-		}
-		else
-		{
-			rotateController.rotateAsync(stepper_One);
-			MilliDelay(5);
-			rotateController.overrideSpeed(currentSpeedPercent);
-		}
+		rotateController.rotateAsync(stepper_One, stepperAxis_M3);
 	}
 	else
 	{
 		rotateController.rotateAsync(stepper_One);
-		MilliDelay(5);
-		rotateController.overrideSpeed(currentSpeedPercent);
 	}
+	MilliDelay(5);
+	// The speed slider applies with or without Synchro (it scales both motors together).
+	rotateController.overrideSpeed(currentSpeedPercent);
 
 	while (rotateController.isRunning())
 	{
