@@ -130,8 +130,9 @@ def build(kind):
     big(s, BIG, STOP, p)
     enable_plates(s, ENABLE, p)
     x, y, w, h = SYNC
-    plate(s, x, y, w, h, LIT if p else BRASS, rx=8)
-    text(s, x + w / 2, y + 32, 'Synchro', 16, INK)
+    # Synchro lit = green, as on the rule-themed pages (Recip, Greek Key, Program, Rose)
+    plate(s, x, y, w, h, GREEN if p else BRASS, rx=8)
+    text(s, x + w / 2, y + 32, 'Synchro', 16, '#fff6e0' if p else INK)
     dial(s, T2)
     slider_column(s, NUMS, SLIDERS, PM, p)
     for k, (x, y, w, h, d) in DIR.items():

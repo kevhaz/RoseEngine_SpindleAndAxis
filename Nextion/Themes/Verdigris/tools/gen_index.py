@@ -156,8 +156,9 @@ def foreground(s, p):
     for k, (x, y, w, h) in ENABLE.items():
         plate(s, x, y, w, h, GREEN if p else OX, rx=8, rim=BRASS[1])
     x, y, w, h = SYNC
-    plate(s, x, y, w, h, ('#fff0b8', '#ffc94a', '#b8740e') if p else BRASS, rx=8)
-    text(s, x + w / 2, y + 32, 'Synchro', 16, INK)
+    # Synchro lit = green, as on the rule-themed pages (Recip, Greek Key, Program, Rose)
+    plate(s, x, y, w, h, GREEN if p else BRASS, rx=8)
+    text(s, x + w / 2, y + 32, 'Synchro', 16, '#fff6e0' if p else INK)
     for k, (x, y, w, h) in PM.items():
         plate(s, x, y, w, h, BRASS_DN if p else BRASS, rx=6, pressed=p, inset=2)
 

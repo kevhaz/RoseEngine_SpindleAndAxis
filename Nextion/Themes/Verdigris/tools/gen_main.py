@@ -190,8 +190,9 @@ def foreground(s, state):
         plate(s, x, y, w, h, GREEN if p else OX, rx=8, rim=BRASS[1])
     # synchro
     x, y, w, h = SYNC
-    plate(s, x, y, w, h, ('#fff0b8', '#ffc94a', '#b8740e') if p else BRASS, rx=8, pressed=False)
-    text(s, x + w / 2, y + 32, 'Synchro', 16, INK)
+    # Synchro lit = green, as on the rule-themed pages (Recip, Greek Key, Program, Rose)
+    plate(s, x, y, w, h, GREEN if p else BRASS, rx=8, pressed=False)
+    text(s, x + w / 2, y + 32, 'Synchro', 16, '#fff6e0' if p else INK)
     # synchro % dial (t2)
     x, y, w, h = T2
     s.add(f'<rect x="{x+3}" y="{y+3}" width="{w-6}" height="{h-6}" rx="8" fill="{s.grad(rg([(0, IVORY[0]), (1, IVORY[1])], .5, .3, .8))}" stroke="{BRASS[1]}" stroke-width="3"/>')
