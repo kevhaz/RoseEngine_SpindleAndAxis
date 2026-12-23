@@ -6213,6 +6213,25 @@ void Index(int directionAxis)
 #ifdef DEBUG
 			Serial.print("stepsToMove_Spindle: ");
 			Serial.println(stepsToMove_Spindle);
+			// Kevin's build: the settings that decide whether the spindle moves at all
+			Serial.print("Index spindle: indexSize ");
+			Serial.print(indexSize);
+			Serial.print(degreesOrDivisions == BY_DEGREES ? " degrees" : " divisions");
+			Serial.print(", steps/rev ");
+			Serial.print(stepsPerRevolution_Spindle);
+			Serial.print(", maxSpd ");
+			Serial.print(configIndex_Prime.maxSpd_Spindle);
+			Serial.print(" x ");
+			Serial.print(configIndex_Prime.speedPercent_Spindle);
+			Serial.print("% = ");
+			Serial.print(maxSpeed);
+			Serial.print(" steps/s, accel ");
+			Serial.print(accel);
+			Serial.print(", synchro ");
+			Serial.print(configIndex_Prime.synchro_M3_Spindle);
+			Serial.print(" at ");
+			Serial.print(configIndex_Prime.synchro_M3_Percentage);
+			Serial.println("%");
 			Serial.println("-----------------------------");
 #endif // DEBUG
 			if (configIndex_Prime.synchro_M3_Spindle == 1)//Synchronized M3 and Spindle
