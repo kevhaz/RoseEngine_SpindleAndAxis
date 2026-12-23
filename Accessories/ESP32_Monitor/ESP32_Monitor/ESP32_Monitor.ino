@@ -57,17 +57,38 @@ int linkWay = 0;   // 0 = not found yet, 1 = TX on A, 2 = TX on B
 elfos::Tap tap;
 WebServer server(80);
 
-static void notify(const char *title, const char *msg, const char *tags) {
-  if (strlen(NTFY_TOPIC) == 0 || WiFi.status() != WL_CONNECTED) return;
-  WiFiClientSecure tls;
-  tls.setInsecure();   // ntfy.sh over HTTPS without pinning its certificate; the message is not sensitive
-  HTTPClient http;
-  String url = String("https://ntfy.sh/") + NTFY_TOPIC;
-  if (!http.begin(tls, url)) return;
-  http.addHeader("Title", title);
-  http.addHeader("Tags", tags);
-  http.POST((uint8_t *)msg, strlen(msg));
-  http.end();
+// Send a phone notification through ntfy. Returns what happened, in words, for the Serial Monitor and the
+// test button ("sent" when ntfy accepted it).
+static String notify(const char *title, const char *msg, const char *tags) {
+  String result;
+  if (strlen(NTFY_TOPIC) == 0) result = "no NTFY_TOPIC in secrets.h";
+  else if (WiFi.status() != WL_CONNECTED) result = "not on a Wi-Fi network with internet (only the monitor's own network)";
+  else {
+    WiFiClientSecure tls;
+    tls.setInsecure();   // ntfy.sh over HTTPS without pinning its certificate; the message is not sensitive
+    HTTPClient http;
+    http.setTimeout(8000);
+    String url = String("https://ntfy.sh/") + NTFY_TOPIC;
+    if (!http.begin(tls, url)) result = "couldn't start the connection to ntfy.sh";
+    else {
+      http.addHeader("Title", title);
+      http.addHeader("Tags", tags);
+      int code = http.POST((uint8_t *)msg, strlen(msg));
+      if (code == 200) result = "sent";
+      else if (code > 0) result = "ntfy.sh answered " + String(code);
+      else result = "couldn't reach ntfy.sh (" + http.errorToString(code) + ")";
+      http.end();
+    }
+  }
+  Serial.printf("Notification \"%s\": %s\n", title, result.c_str());
+  return result;
+}
+
+// The "Send a test notification" link on the monitor page.
+static void handleTestNotify() {
+  String r = notify("ELFOS: test", "Test notification from the rose engine monitor", "bell");
+  server.send(200, "text/plain", r == "sent" ? String("Sent. It should appear on your phone within a few seconds.")
+                                             : "Not sent: " + r + ".");
 }
 
 static void handleStatus() {
@@ -367,6 +388,7 @@ void setup() {
   server.on("/api/exists", HTTP_GET, handleExists);
   server.on("/api/send", HTTP_POST, handleSend);
   server.on("/update", HTTP_GET, handleUpdatePage);
+  server.on("/api/testnotify", HTTP_POST, handleTestNotify);
   server.on("/update", HTTP_POST, handleUpdateDone, handleUpdateUpload);
   const char* keep[] = {"If-None-Match"};
   server.collectHeaders(keep, 1);

@@ -154,6 +154,10 @@ the program: when you compile, the IDE should say the maximum is **1310720 bytes
 You'll then get "Rose cut finished" or "Rose stopped at 63 %: E-stop or limit switch" on your phone, even when
 you're away from the workshop Wi-Fi. This needs the workshop Wi-Fi to reach the internet.
 
+Notifications are only sent for runs the monitor can follow with a progress bar, when one finishes or is stopped
+by the E-stop or a limit switch. To check the set-up without cutting anything, tap **Send a test notification**
+at the bottom of the monitor page. If it fails, the page says why (no topic, no internet, ntfy.sh unreachable).
+
 ## Testing
 
 `test/host_test.cpp` tests the decoder on a PC against recorded-style ELFOS traffic:

@@ -29,7 +29,12 @@ static const char PAGE_HTML[] = R"HTML(<!DOCTYPE html>
 <div class="plate"><div class="pct" id="pct">--</div><div class="bar"><div class="fill" id="fill"></div></div></div>
 <div class="small" id="info">Connecting...</div>
 <p style="text-align:center;margin-top:22px"><a href="/builder" style="color:#f3d78a;font-variant:small-caps;font-size:17px;letter-spacing:1px">Program Builder ▸</a> &nbsp;·&nbsp; <a href="/display" style="color:#f3d78a;font-variant:small-caps;font-size:17px;letter-spacing:1px">Workshop display ▸</a></p>
-<p style="text-align:center;margin-top:6px"><a href="/update" style="color:#cfe3d8;font-size:13px">Update the monitor</a></p>
+<p style="text-align:center;margin-top:6px;font-size:13px"><a href="#" id="testNtfy" style="color:#cfe3d8">Send a test notification</a> &nbsp;·&nbsp; <a href="/update" style="color:#cfe3d8">Update the monitor</a></p>
+<p id="ntfyMsg" style="text-align:center;font-size:13px;color:#f3d78a;min-height:1em"></p>
+<script>
+document.getElementById('testNtfy').onclick=e=>{e.preventDefault();const m=document.getElementById('ntfyMsg');m.textContent='Sending...';
+ fetch('/api/testnotify',{method:'POST'}).then(r=>r.text()).then(t=>m.textContent=t).catch(()=>m.textContent='The monitor did not answer.');};
+</script>
 </div><script>
 const $=id=>document.getElementById(id);
 async function poll(){
